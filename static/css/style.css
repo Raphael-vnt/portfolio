@@ -419,6 +419,55 @@ table.W0 caption {
   margin-top: 30px;
 }
 
+/* ---------- Tableau style LaTeX (booktabs) ---------- */
+/* Usage : <table class="latex"> avec <thead>, <tbody> et <caption> */
+
+table.latex {
+  margin: 1.5rem auto;
+  border-collapse: collapse;
+  border-top: 2px solid #1a1a1a;      /* \toprule */
+  border-bottom: 2px solid #1a1a1a;   /* \bottomrule */
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+table.latex thead th {
+  font-weight: 600;
+  border-bottom: 1px solid #1a1a1a;   /* \midrule */
+  vertical-align: bottom;
+}
+
+table.latex th,
+table.latex td {
+  padding: 0.45rem 1rem;
+}
+
+table.latex tbody th {              /* intitulés de ligne */
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+table.latex tbody tr:first-child > * {
+  padding-top: 0.6rem;              /* respiration après \midrule */
+}
+
+table.latex tbody tr:last-child > * {
+  padding-bottom: 0.6rem;           /* respiration avant \bottomrule */
+}
+
+table.latex caption {
+  caption-side: bottom;
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+/* Défilement horizontal sur petits écrans */
+.table-wrap {
+  overflow-x: auto;
+}
+
 /* ---------- Pseudo-code ---------- */
 
 .pseudo-code {

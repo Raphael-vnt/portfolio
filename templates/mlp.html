@@ -187,7 +187,7 @@
        \]
 
       Si \( \mathcal{S} \) est linéairement séparable, i.e. \( \gamma > 0 \), alors l'algorithme 1 s'arrête après au plus \( (R / \gamma)^2 \) mises à jour
-      du vecteur \( \mathbf{w} \) (i.e. au plus \( (R / \gamma)^2 \) erreurs de classification rencontrées, et non itérations de la boucle).
+      du vecteur \( \mathbf{w} \) (i.e. au plus \( (R / \gamma)^2 \) erreurs de classification rencontrées).
       Réciproquement, si l'algorithme 1 s'arrête, le vecteur \( \mathbf{w} \) renvoyé vérifie \( y_i \langle \mathbf{w} , \mathbf{x}_i \rangle > 0 \)
       pour tout \( i \in [\![1,n]\!] \) : \( \mathcal{S} \) est donc linéairement séparable. L'algorithme converge ainsi si et seulement si
       \( \mathcal{S} \) est linéairement séparable.
@@ -195,8 +195,8 @@
     </p>
 
     <p>
-      L'une des principales limites du perceptron est son incapacité à séparer des données qui ne sont pas linéairement séparables par un hyperplan. 
-      Un échantillon de données de type XOR suffit à entraîner une non-convergence de l'algorithme, et une précision de prédiction médiocre.
+      La principale limite du perceptron étant son incapacité à séparer des données non séparables par un hyperplan, 
+      un échantillon de données de type XOR suffit à entraîner une non-convergence de l'algorithme, et une précision de prédiction médiocre.
     </p>
 
     <figure style="text-align:center; margin-left:0;">
@@ -228,7 +228,7 @@
 
       <ul>
         <li>
-           La couche d’entrée qui reçoit les données d'entrée du modèle. Chaque neurone de cette couche correspond à une variable ; 
+           La couche d’entrée qui reçoit les données d'entrée. Chaque neurone de cette couche correspond à une variable ; 
         <li>
           La ou les couches cachées qui permettent au réseau d’apprendre des relations complexes entre variables d’entrée grâce à des transformations successives ;
         </li>
@@ -691,7 +691,7 @@
 
     <p>
       Jusqu'ici, chaque batch \( \mathcal{B}_t \) était tiré indépendamment et aléatoirement dans \( [\![1,N]\!] \), sans garantie que l'ensemble des observations soit parcouru équitablement. 
-      En pratique, l'entraînement d'un MLP est structuré en <b>epochs</b> : une epoch désigne un passage complet sur les \(N\) observations d'entraînement, réalisé en les partitionnant en batches disjoints.
+      Généralement, l'entraînement d'un MLP est divisé en <b>epochs</b> : une epoch désigne un passage complet sur les \(N\) observations d'entraînement, réalisé via une partition en batches disjoints.
     </p>
 
     <p>
@@ -740,7 +740,7 @@
     <h4 id="2.3.1">Position du problème</h4>
 
     <p>
-      Traitons maintenant un cas concret, très fréquent pour les tâches de classification multi-classe : une couche de sortie softmax, associée à la fonction de coût cross-entropy. On pose \(C := d_L\) le nombre de classes, et \(\mathbf{y}_n \in \{0,1\}^C\) le vecteur one-hot du label de l'observation \(n\), i.e \(y_{i,n} = 1\) si \(n\) appartient à la classe \(i\), \(0\) sinon, avec \(\sum_{i=1}^{C} y_{i,n} = 1\). La fonction de coût pour une observation \(n\) s'écrit :
+      Prenons comme exemple un cas concret et très fréquent pour de la classification multi-classe : une couche de sortie softmax, associée à la fonction de coût cross-entropy. On pose \(C := d_L\) le nombre de classes, et \(\mathbf{y}_n \in \{0,1\}^C\) le vecteur one-hot du label de l'observation \(n\), i.e \(y_{i,n} = 1\) si \(n\) appartient à la classe \(i\), \(0\) sinon, avec \(\sum_{i=1}^{C} y_{i,n} = 1\). La fonction de coût pour une observation \(n\) s'écrit :
       \[
         \mathcal{L}_n = -\sum_{i=1}^{C} y_{i,n} \, \log\big(a_{i,n}^{(L)}\big).
         \tag{20}
@@ -804,8 +804,8 @@
     </p>
 
     <p>
-      La combinaison softmax + cross-entropy conduit donc à une expression de \(\boldsymbol{\delta}_n^{(L)}\) très simple, ce qui explique en grande partie pourquoi ce couple activation et coût est
-       devenu un standard pour la classification multi-classe.
+      La combinaison softmax + cross-entropy nous donne une expression de \(\boldsymbol{\delta}_n^{(L)}\) très simple, ce qui explique en grande partie pourquoi ce couple activation et coût est
+       devenu un standard pour la classification.
     </p>
 
     
