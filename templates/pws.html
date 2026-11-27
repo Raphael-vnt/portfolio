@@ -147,13 +147,16 @@
       le champ vaut  : 
 
       \[
-        \vec{E} = \cfrac{q_1}{4 \pi \,  \epsilon_0 \,  \lVert \overrightarrow{OM} \rVert_2^2 } \vec{u} \,,
+        \vec{E}(M) = \cfrac{q_1}{4 \pi \,  \epsilon_0 \,  \lVert \overrightarrow{OM} \rVert^2 } \vec{u} \,,
       \]
     </p>
 
     <ul>
       <li>
-        \( \vec{E} \, \) le champ électrostatique en volt par mètre \( (\text{V}.\text{m}^{-1} ) \) ; 
+        \( (O,M) \in \mathbb{R}^d \times \mathbb{R}^d \)
+      </li>
+      <li>
+        \( \vec{E}(M) \, \) le champ électrostatique en volt par mètre \( (\text{V}.\text{m}^{-1} ) \) ; 
       </li>
       <li>
         \(\epsilon_0 \, \) la  permittivité du vide ; 
@@ -162,29 +165,58 @@
         \(q_1 \) la charge électrique au point \(O\), en Coulomb (\(\text{C})\);
       </li>
       <li>
-        \(\lVert \overrightarrow{OM} \rVert_2 \, \) la norme euclidienne de \(\overrightarrow{OM}\) en mètres;
+        \(\lVert \overrightarrow{OM} \rVert \, \) la norme euclidienne de \(\overrightarrow{OM}\) en mètres;
       </li>
       <li>
-        \( \vec{u} = \cfrac{\overrightarrow{OM}}{\lVert \overrightarrow{OM} \rVert_2 \,} \) le vecteur unitaire, donnant la direction du champ;
+        \( \vec{u} = \cfrac{\overrightarrow{OM}}{\lVert \overrightarrow{OM} \rVert \,} \) le vecteur unitaire, donnant la direction du champ;
       </li>
     </ul>
 
     <p>
-      Le champ est donc radial : en tout point \(M\), \(\vec{E}\) est porté par la droite \((OM)\), dirigé vers l'extérieur si \(q_1 > 0\)
-      (vers \(O\) si \(q_1 < 0\)), et sa norme décroît en \(1 / \lVert \overrightarrow{OM} \rVert_2^2\). La figure 2 illustre ce comportement dans \(\mathbb{R}^2\)
-      pour \(q_1 > 0\) : le point \(M\) parcourt une spirale autour de \(O\) et la longueur de la flèche est proportionnelle à \(\lVert \vec{E}(M) \rVert_2\).
+      Le champ est radial : en tout point \(M\), \(\vec{E}\) est porté par la droite \((OM)\), dirigé vers l'extérieur si \(q_1 > 0\). La figure 2 illustre ce comportement dans \(\mathbb{R}^2\)
+      pour \(q_1 > 0\) : le point \(M\) parcourt une spirale autour de \(O\) avec la longueur de la flèche proportionnelle à \(\lVert \vec{E}(M) \rVert^2\).
     </p>
 
     <figure style="text-align:center;">
       <img src="{{ url_for('static', filename='images/PWS/champ_charge_unique.gif') }}" alt="champ_charge_unique" width="470">
-      <figcaption><strong>Figure 2.</strong> Champ électrostatique \(\vec{E}(M)\) créé par une charge \(q_1 > 0\) placée en \(O\), lorsque \(M\) parcourt une spirale</figcaption>
+      <figcaption><strong>Figure 2.</strong> Champ électrostatique \(\vec{E}(M)\) dans \( \mathbb{R}^2\) créé par une charge \(q_1 > 0\) en \(O\)</figcaption>
     </figure>
 
-    
+    <h4 id="1.2.1">I.2.1 Champ électrostatique créé par un ensemble fini de charges </h4>
 
+    <p>
+      On définit une distribution discrète de charges, un ensemble fini de charges dans l'espace.
+    </p>
 
+    <p>
+      <b>Le théorème de superposition </b> permet de dire pour \(q_1, \dots, q_N\) un ensemble de taille \(N\) charges, le champ électrostatique totale \(\vec{E}\) est la somme vectorielle des champs électrostatique 
+      \(\vec{E_i}\) i.e crées par chacune des charges individuelles. Pour chaque particule \(q_i\) en \(O_i\), le champ \(\vec{E}\) vaut alors au point \(M\) : 
+      \[
+        \vec{E}(M) = \sum_{i=1}^{N} \vec{E_i}(M) =  \sum_{i=1}^{N} \cfrac{q_i}{4 \pi \,  \epsilon_0 \,  \lVert \overrightarrow{O_iM} \rVert^2 } \, \cfrac{\overrightarrow{O_iM}}{\lVert \overrightarrow{O_iM} \rVert}
+      \]
+    </p>
 
-  
+    <h4 id="1.2.1">I.2.1 Champ électrostatique créé des distributions continues</h4>
+
+    <p>
+      Dans le cas continu, on suppose que les charges électriques sont infiniment proches les unes des autres. On utilise généralement 3 types de distributions continues : 
+      <ul>
+        <li>
+          <b>Les distributions linéiques</b>, où les charges sont réparties sur une ligne portant une densité linéique de charge que l'on note \( \lambda \) et d'unité \(\text{C}.\text{m}^{-1}\).
+          Un morceau infinitésimal de cette ligne \(\text{d}l\) porte une charge \(\text{d}q = \lambda \, \text{d}l \).
+        </li>
+        <li>
+          <b>Les distributions surfaciques</b>, où les charges sont réparties sur une surface portant une densité surfacique de charge que l'on note \( \sigma \) et d'unité \(\text{C}.\text{m}^{-2}\).
+          Un morceau infinitésimal de cette surface \(\text{d}S\) porte une charge \(\text{d}q = \sigma \, \text{d}S \).
+        </li>
+         <li>
+          <b>Les distributions volumiques</b>, où les charges sont réparties sur une surface portant une densité volumique de charge que l'on note \( \rho \) et d'unité \(\text{C}.\text{m}^{-3}\).
+          Un morceau infinitésimal de ce volume \(\text{d}V\) porte une charge \(\text{d}q = \rho \, \text{d}V \).
+        </li>
+      </ul>
+
+    </p>
+
 
     
 
