@@ -1,0 +1,277 @@
+    <!-- ===================== Figure 3 : widget interactif dE ===================== -->
+    <style>
+      .dE-widget { max-width: 860px; margin: 1.5em auto 0.5em auto; }
+      .dE-widget canvas {
+        display: block; width: 100%; aspect-ratio: 2 / 1;
+        background: #f9f9f9; border: 1px solid #e2e2e2; border-radius: 6px;
+        touch-action: none; cursor: crosshair;
+      }
+      .dE-controls {
+        display: grid; grid-template-columns: max-content min(260px, 40vw) 3.5em; justify-content: start;
+        gap: 0.35em 0.9em; align-items: center; margin-top: 0.8em; font-size: 0.95em;
+      }
+      .dE-controls input[type=range] { width: 100%; accent-color: #c0392b; }
+      .dE-controls .val { text-align: right; font-variant-numeric: tabular-nums; color: #444; }
+      .dE-bottom {
+        display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6em 1.5em;
+        margin-top: 0.7em; font-size: 0.92em;
+      }
+      .dE-legend span.item { display: inline-flex; align-items: center; gap: 0.45em; margin-right: 1.2em; }
+      .dE-info { color: #333; font-variant-numeric: tabular-nums; }
+      .dE-info div { white-space: nowrap; }
+      .dE-note { color: #777; font-size: 0.85em; margin-top: 0.3em; }
+    </style>
+
+    <figure style="text-align:center;">
+      <div class="dE-widget" id="dE-widget">
+        <canvas id="dE-canvas" aria-label="Champ élémentaire créé par une portion de fil sinusoïdal chargé"></canvas>
+
+        <div class="dE-controls" style="text-align:left;">
+          <label for="dE-pos">Position de \(P\) sur \(\mathcal{C}\)</label>
+          <input type="range" id="dE-pos" min="0" max="1" step="0.001" value="0.5">
+          <span class="val" id="dE-pos-val"></span>
+
+          <label for="dE-dl">Longueur \(\text{d}l\)</label>
+          <input type="range" id="dE-dl" min="0.1" max="3" step="0.05" value="1">
+          <span class="val" id="dE-dl-val"></span>
+        </div>
+
+        <div class="dE-bottom" style="text-align:left;">
+          <div class="dE-legend">
+            <span class="item">
+              <svg width="34" height="12"><line x1="2" y1="6" x2="32" y2="6" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/></svg>
+              portion \(\text{d}l\) centrée en \(P\), de charge \(\text{d}q = \lambda \, \text{d}l\)
+            </span><br>
+            <span class="item">
+              <svg width="34" height="12"><line x1="2" y1="6" x2="24" y2="6" stroke="#1e6bd6" stroke-width="3"/><polygon points="22,1 33,6 22,11" fill="#1e6bd6"/></svg>
+              \(\text{d}\vec{E}(M)\)
+            </span>
+            <span class="item">
+              <svg width="34" height="12"><line x1="2" y1="6" x2="24" y2="6" stroke="#555" stroke-width="2"/><polygon points="22,2 32,6 22,10" fill="#555"/></svg>
+              \(\vec{E}(M)\)
+            </span>
+          </div>
+          <div class="dE-info">
+            <div>\(\lVert \overrightarrow{PM} \rVert_2 = \) <span id="dE-r"></span></div>
+            <div>\(\lVert \text{d}\vec{E}(M) \rVert_2 = \) <span id="dE-ndE"></span></div>
+            <div>\(\lVert \vec{E}(M) \rVert_2 = \) <span id="dE-nE"></span></div>
+          </div>
+        </div>
+        <div class="dE-note" style="text-align:left;">
+           \(\frac{1}{4 \pi \epsilon_0} = 1\), \(\lambda = 1\).
+           \(\text{d}\vec{E}(M)\) est représenté à une échelle 5 fois plus grande que \(\vec{E}(M)\).
+        </div>
+      </div>
+      <figcaption><strong>Figure 3.</strong> Champ élémentaire \(\text{d}\vec{E}(M)\) créé par une portion \(\text{d}l\) d'un fil sinusoïdal \(\mathcal{C}\) uniformément chargé, et champ total \(\vec{E}(M)\) créé par l'ensemble du fil</figcaption>
+    </figure>
+
+    <script>
+    (function () {
+      const canvas = document.getElementById("dE-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const posSlider = document.getElementById("dE-pos");
+      const dlSlider = document.getElementById("dE-dl");
+
+      // ---- Géométrie : fil C : y = A sin(x), x dans [-2 pi, 2 pi] ----
+      const A = 1.2, X0 = -2 * Math.PI, X1 = 2 * Math.PI;
+      const VIEW_W = 14, VIEW_H = 7;              // fenêtre visible (unités monde)
+      const LAMBDA = 1, K = 1;                        // lambda et 1/(4 pi eps0)
+      const N = 2400;
+
+      // Polyligne + abscisse curviligne cumulée
+      const px = new Float64Array(N + 1), py = new Float64Array(N + 1), s = new Float64Array(N + 1);
+      for (let i = 0; i <= N; i++) {
+        const x = X0 + (X1 - X0) * i / N;
+        px[i] = x; py[i] = A * Math.sin(x);
+        if (i > 0) s[i] = s[i - 1] + Math.hypot(px[i] - px[i - 1], py[i] - py[i - 1]);
+      }
+      const S = s[N];
+
+      // Segments pour l'intégration numérique du champ total (règle du point milieu)
+      const mx = new Float64Array(N), my = new Float64Array(N), ds = new Float64Array(N);
+      for (let i = 0; i < N; i++) {
+        mx[i] = (px[i] + px[i + 1]) / 2; my[i] = (py[i] + py[i + 1]) / 2;
+        ds[i] = s[i + 1] - s[i];
+      }
+
+      function pointAt(sv) {              // point de C d'abscisse curviligne sv
+        sv = Math.min(Math.max(sv, 0), S);
+        let lo = 0, hi = N;
+        while (hi - lo > 1) { const m = (lo + hi) >> 1; if (s[m] <= sv) lo = m; else hi = m; }
+        const t = (sv - s[lo]) / ((s[hi] - s[lo]) || 1);
+        return [px[lo] + t * (px[hi] - px[lo]), py[lo] + t * (py[hi] - py[lo]), lo];
+      }
+
+      // ---- État ----
+      let M = [1.0, 2.0];
+      let dragging = false;
+
+      // ---- Repère écran ----
+      let W = 0, H = 0, sc = 1, dpr = 1;
+      const toPx = (x, y) => [W / 2 + x * sc, H / 2 - y * sc];
+      const toWorld = (u, v) => [(u - W / 2) / sc, (H / 2 - v) / sc];
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        dpr = window.devicePixelRatio || 1;
+        W = rect.width; H = rect.height;
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sc = Math.min(W / VIEW_W, H / VIEW_H);
+        draw();
+      }
+
+      function arrow(x0, y0, x1, y1, color, lw, head) {
+        let dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
+        if (L < 1) return;
+        const ux = dx / L, uy = dy / L;
+        // raccourcit la flèche pour que la pointe reste dans le cadre
+        const m = 8;
+        if (ux > 0) L = Math.min(L, (W - m - x0) / ux); else if (ux < 0) L = Math.min(L, (m - x0) / ux);
+        if (uy > 0) L = Math.min(L, (H - m - y0) / uy); else if (uy < 0) L = Math.min(L, (m - y0) / uy);
+        if (L < 1) return;
+        x1 = x0 + ux * L; y1 = y0 + uy * L;
+        const h = Math.min(head, 0.6 * L);
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw; ctx.lineCap = "butt";
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - ux * h * 0.8, y1 - uy * h * 0.8); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1 - ux * h - uy * h * 0.45, y1 - uy * h + ux * h * 0.45);
+        ctx.lineTo(x1 - ux * h + uy * h * 0.45, y1 - uy * h - ux * h * 0.45);
+        ctx.closePath(); ctx.fill();
+      }
+
+      function label(txt, x, y, color, italic) {
+        ctx.fillStyle = color;
+        ctx.font = (italic ? "italic " : "") + "20px NewCM, 'Latin Modern Roman', serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(txt, x, y);
+      }
+
+      const fmt = v => (v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(3));
+
+      function draw() {
+        if (!W) return;
+        const dl = parseFloat(dlSlider.value);
+        const t = parseFloat(posSlider.value);
+        const sP = dl / 2 + t * (S - dl);              // portion toujours entièrement sur C
+        const [Px, Py, iP] = pointAt(sP);
+
+        // Champ élémentaire dE(M) = K dq PM / ||PM||^3
+        const rx = M[0] - Px, ry = M[1] - Py, r = Math.hypot(rx, ry);
+        const dq = LAMBDA * dl;
+        const c = K * dq / (r * r * r);
+        const dEx = c * rx, dEy = c * ry, ndE = Math.hypot(dEx, dEy);
+
+        // Champ total E(M) = somme_i K lambda ds_i (M - P_i) / ||M - P_i||^3
+        let Ex = 0, Ey = 0;
+        for (let i = 0; i < N; i++) {
+          const ax = M[0] - mx[i], ay = M[1] - my[i];
+          const d2 = ax * ax + ay * ay, d = Math.sqrt(d2);
+          const w = K * LAMBDA * ds[i] / (d2 * d);
+          Ex += w * ax; Ey += w * ay;
+        }
+        const nE = Math.hypot(Ex, Ey);
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Axes
+        ctx.strokeStyle = "#dddddd"; ctx.lineWidth = 1;
+        let [a0, b0] = toPx(-VIEW_W, 0), [a1, b1] = toPx(VIEW_W, 0);
+        ctx.beginPath(); ctx.moveTo(0, b0); ctx.lineTo(W, b1); ctx.stroke();
+        [a0, b0] = toPx(0, 0);
+        ctx.beginPath(); ctx.moveTo(a0, 0); ctx.lineTo(a0, H); ctx.stroke();
+
+        // Fil C
+        ctx.strokeStyle = "rgba(192, 57, 43, 0.35)"; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+        ctx.beginPath();
+        for (let i = 0; i <= N; i += 4) {
+          const [u, v] = toPx(px[i], py[i]);
+          if (i === 0) ctx.moveTo(u, v); else ctx.lineTo(u, v);
+        }
+        ctx.stroke();
+        const [cu, cv] = toPx(X1, A * Math.sin(X1));
+        label("\u{1D49E}", cu + 16, cv - 18, "rgba(192, 57, 43, 0.8)", false);
+
+        // Portion dl
+        const [, , i0] = pointAt(sP - dl / 2);
+        const [, , i1] = pointAt(sP + dl / 2);
+        const q0 = pointAt(sP - dl / 2), q1 = pointAt(sP + dl / 2);
+        ctx.strokeStyle = "#c0392b"; ctx.lineWidth = 6.5; ctx.lineCap = "round";
+        ctx.beginPath();
+        let [u, v] = toPx(q0[0], q0[1]); ctx.moveTo(u, v);
+        for (let i = i0 + 1; i <= i1; i++) { [u, v] = toPx(px[i], py[i]); ctx.lineTo(u, v); }
+        [u, v] = toPx(q1[0], q1[1]); ctx.lineTo(u, v);
+        ctx.stroke();
+
+        // Segment PM
+        const [Pu, Pv] = toPx(Px, Py), [Mu, Mv] = toPx(M[0], M[1]);
+        ctx.setLineDash([5, 5]); ctx.strokeStyle = "#777"; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.moveTo(Pu, Pv); ctx.lineTo(Mu, Mv); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Point P (étiquette du côté opposé à M selon la normale à C)
+        ctx.fillStyle = "#c0392b"; ctx.strokeStyle = "white"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(Pu, Pv, 5.5, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+        const tx = px[Math.min(iP + 1, N)] - px[Math.max(iP - 1, 0)];
+        const ty = py[Math.min(iP + 1, N)] - py[Math.max(iP - 1, 0)];
+        const tn = Math.hypot(tx, ty);
+        let nx = -ty / tn, ny = tx / tn;
+        if (nx * rx + ny * ry > 0) { nx = -nx; ny = -ny; }
+        label("P", Pu + nx * 22, Pv - ny * 22, "#c0392b", true);
+
+        // Flèches (longueur proportionnelle à la norme, écrêtée)
+        // longueur proportionnelle à la norme ; dE agrandi d'un facteur ZOOM_DE par rapport à E
+        const LMAX = 2.6 * sc, k = 0.7 * sc, ZOOM_DE = 5;
+        const ldE = Math.min(ZOOM_DE * k * ndE, LMAX), lE = Math.min(k * nE, LMAX);
+        if (nE > 0) arrow(Mu, Mv, Mu + lE * Ex / nE, Mv - lE * Ey / nE, "#555555", 2, 11);
+        if (ndE > 0) arrow(Mu, Mv, Mu + ldE * dEx / ndE, Mv - ldE * dEy / ndE, "#1e6bd6", 3, 14);
+
+        // Point M
+        ctx.fillStyle = "#222"; ctx.strokeStyle = "white"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(Mu, Mv, 6, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+        const mxs = rx / r, mys = ry / r;          // étiquette M décalée perpendiculairement à PM
+        label("M", Mu - mys * 20 - 4, Mv - mxs * 20 - 4, "#222", true);
+
+        // Valeurs
+        document.getElementById("dE-pos-val").textContent = (t * 100).toFixed(0) + " %";
+        document.getElementById("dE-dl-val").textContent = dl.toFixed(2);
+        document.getElementById("dE-r").textContent = r.toFixed(2);
+        document.getElementById("dE-ndE").textContent = fmt(ndE);
+        document.getElementById("dE-nE").textContent = fmt(nE);
+      }
+
+      // ---- Interaction ----
+      function setM(e) {
+        const rect = canvas.getBoundingClientRect();
+        let [x, y] = toWorld(e.clientX - rect.left, e.clientY - rect.top);
+        const xm = W / 2 / sc - 0.15, ym = H / 2 / sc - 0.15;
+        x = Math.min(Math.max(x, -xm), xm); y = Math.min(Math.max(y, -ym), ym);
+        M = [x, y];
+        draw();
+      }
+      canvas.addEventListener("pointerdown", e => {
+        dragging = true; canvas.setPointerCapture(e.pointerId);
+        canvas.style.cursor = "grabbing"; setM(e);
+      });
+      canvas.addEventListener("pointermove", e => {
+        if (dragging) { setM(e); return; }
+        const rect = canvas.getBoundingClientRect();
+        const [Mu, Mv] = toPx(M[0], M[1]);
+        const near = Math.hypot(e.clientX - rect.left - Mu, e.clientY - rect.top - Mv) < 14;
+        canvas.style.cursor = near ? "grab" : "crosshair";
+      });
+      const stop = () => { dragging = false; canvas.style.cursor = "crosshair"; };
+      canvas.addEventListener("pointerup", stop);
+      canvas.addEventListener("pointercancel", stop);
+      posSlider.addEventListener("input", draw);
+      dlSlider.addEventListener("input", draw);
+
+      if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+      window.addEventListener("resize", resize);
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(resize);
+      resize();
+    })();
+    </script>
+    <!-- ========================================================================== -->

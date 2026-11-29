@@ -58,7 +58,9 @@
 
 
     <script>
+    (function () {
         const pre = document.getElementById("donut");
+        if (!pre) return;   // pas de donut sur cette page : on ne lance rien
         const width = 60;   // correspond à la largeur du <pre>
         const height = 30;  // hauteur du <pre>
         const chars = ".,-~:;=!*#$@";
@@ -134,6 +136,7 @@
         }
 
         render();
+    })();
         </script>
 
 

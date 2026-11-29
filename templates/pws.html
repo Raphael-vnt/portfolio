@@ -16,6 +16,9 @@
           <li><a href="#1.1">I.1 Loi de Coulomb, force électrostatique</a></li>
           <li><a href="#1.2">I.2 Champ électrostatique</a></li>
           <li><a href="#1.2.1">I.2.1 Champ électrostatique créé par une charge unique</a></li>
+          <li><a href="#1.2.2">I.2.2 Champ électrostatique créé par un ensemble fini de charges</a></li>
+          <li><a href="#1.2.3">I.2.3 Champ électrostatique créé par des distributions continues</a></li>
+          <li><a href="#1.2.4">I.2.4 Visualisation du champ électrostatique</a></li>
         </ul>
       </li>
     </ul>
@@ -182,39 +185,123 @@
       <figcaption><strong>Figure 2.</strong> Champ électrostatique \(\vec{E}(M)\) dans \( \mathbb{R}^2\) créé par une charge \(q_1 > 0\) en \(O\)</figcaption>
     </figure>
 
-    <h4 id="1.2.1">I.2.1 Champ électrostatique créé par un ensemble fini de charges </h4>
+    <h4 id="1.2.2">I.2.2 Champ électrostatique créé par un ensemble fini de charges</h4>
 
     <p>
-      On définit une distribution discrète de charges, un ensemble fini de charges dans l'espace.
+      On définit une distribution discrète de charges comme un ensemble fini de charges ponctuelles dans l'espace.
     </p>
 
     <p>
-      <b>Le théorème de superposition </b> permet de dire pour \(q_1, \dots, q_N\) un ensemble de taille \(N\) charges, le champ électrostatique totale \(\vec{E}\) est la somme vectorielle des champs électrostatique 
-      \(\vec{E_i}\) i.e crées par chacune des charges individuelles. Pour chaque particule \(q_i\) en \(O_i\), le champ \(\vec{E}\) vaut alors au point \(M\) : 
+      <b>Le théorème de superposition</b> affirme que, pour un ensemble de \(N\) charges \(q_1, \dots, q_N\), le champ électrostatique total \(\vec{E}\) est la somme vectorielle
+      des champs électrostatiques \(\vec{E}_i\) créés par chacune des charges prises individuellement. Pour chaque charge \(q_i\) placée en \(O_i\), le champ total vaut alors au point \(M\) :
       \[
-        \vec{E}(M) = \sum_{i=1}^{N} \vec{E_i}(M) =  \sum_{i=1}^{N} \cfrac{q_i}{4 \pi \,  \epsilon_0 \,  \lVert \overrightarrow{O_iM} \rVert^2 } \, \cfrac{\overrightarrow{O_iM}}{\lVert \overrightarrow{O_iM} \rVert}
+        \vec{E}(M) = \sum_{i=1}^{N} \vec{E}_i(M) = \sum_{i=1}^{N} \cfrac{q_i}{4 \pi \, \epsilon_0 \, \lVert \overrightarrow{O_iM} \rVert_2^2 } \, \cfrac{\overrightarrow{O_iM}}{\lVert \overrightarrow{O_iM} \rVert_2} \, .
       \]
     </p>
 
-    <h4 id="1.2.1">I.2.1 Champ électrostatique créé des distributions continues</h4>
+    <h4 id="1.2.3">I.2.3 Champ électrostatique créé par des distributions continues</h4>
 
     <p>
-      Dans le cas continu, on suppose que les charges électriques sont infiniment proches les unes des autres. On utilise généralement 3 types de distributions continues : 
-      <ul>
-        <li>
-          <b>Les distributions linéiques</b>, où les charges sont réparties sur une ligne portant une densité linéique de charge que l'on note \( \lambda \) et d'unité \(\text{C}.\text{m}^{-1}\).
-          Un morceau infinitésimal de cette ligne \(\text{d}l\) porte une charge \(\text{d}q = \lambda \, \text{d}l \).
-        </li>
-        <li>
-          <b>Les distributions surfaciques</b>, où les charges sont réparties sur une surface portant une densité surfacique de charge que l'on note \( \sigma \) et d'unité \(\text{C}.\text{m}^{-2}\).
-          Un morceau infinitésimal de cette surface \(\text{d}S\) porte une charge \(\text{d}q = \sigma \, \text{d}S \).
-        </li>
-         <li>
-          <b>Les distributions volumiques</b>, où les charges sont réparties sur une surface portant une densité volumique de charge que l'on note \( \rho \) et d'unité \(\text{C}.\text{m}^{-3}\).
-          Un morceau infinitésimal de ce volume \(\text{d}V\) porte une charge \(\text{d}q = \rho \, \text{d}V \).
-        </li>
-      </ul>
+      Dans le cas continu, on suppose que les charges électriques sont infiniment proches les unes des autres. On utilise généralement 3 types de distributions continues :
+    </p>
 
+    <ul>
+      <li>
+        <b>Les distributions linéiques</b>, où les charges sont réparties sur une ligne portant une densité linéique de charge que l'on note \( \lambda \) et d'unité \(\text{C}.\text{m}^{-1}\).
+        Un morceau infinitésimal de cette ligne, de longueur \(\text{d}l\), porte une charge \(\text{d}q = \lambda \, \text{d}l \).
+      </li>
+      <li>
+        <b>Les distributions surfaciques</b>, où les charges sont réparties sur une surface portant une densité surfacique de charge que l'on note \( \sigma \) et d'unité \(\text{C}.\text{m}^{-2}\).
+        Un morceau infinitésimal de cette surface, d'aire \(\text{d}S\), porte une charge \(\text{d}q = \sigma \, \text{d}S \).
+      </li>
+      <li>
+        <b>Les distributions volumiques</b>, où les charges sont réparties dans un volume portant une densité volumique de charge que l'on note \( \rho \) et d'unité \(\text{C}.\text{m}^{-3}\).
+        Un morceau infinitésimal de ce volume, de volume \(\text{d}V\), porte une charge \(\text{d}q = \rho \, \text{d}V \).
+      </li>
+    </ul>
+
+    <p>
+      Notons \(\mathcal{X}\) l'ensemble (ligne, surface ou volume) qui porte les charges. Chaque portion élémentaire de \(\mathcal{X}\) centrée en un point \(P \in \mathcal{X}\)
+      porte la charge \(\text{d}q\) et crée en un point \(M \notin \mathcal{X}\) un champ élémentaire \(\text{d}\vec{E}(M)\), donné par la formule du champ d'une charge ponctuelle :
+      \[
+        \text{d}\vec{E}(M) = \cfrac{\text{d}q}{4 \pi \, \epsilon_0 \, \lVert \overrightarrow{PM} \rVert_2^2} \, \cfrac{\overrightarrow{PM}}{\lVert \overrightarrow{PM} \rVert_2} \, .
+      \]
+    </p>
+
+    <p>
+      Par le théorème de superposition, le champ total en \(M\) s'obtient en sommant les contributions de toutes les portions élémentaires de \(\mathcal{X}\) :
+      \[
+        \vec{E}(M) = \int_{P \in \mathcal{X}} \text{d}\vec{E}(M) = \int_{P \in \mathcal{X}} \cfrac{\text{d}q}{4 \pi \, \epsilon_0 \, \lVert \overrightarrow{PM} \rVert_2^2} \, \cfrac{\overrightarrow{PM}}{\lVert \overrightarrow{PM} \rVert_2} \, ,
+      \]
+      où \(\text{d}q = \lambda \, \text{d}l\), \(\sigma \, \text{d}S\) ou \(\rho \, \text{d}V\) selon le type de distribution.
+    </p>
+
+    <p>
+      La figure 3 illustre le cas d'une distribution linéique uniforme (\(\lambda > 0\) constante) portée par une sinusoïde \(\mathcal{C}\). Les curseurs permettent de déplacer
+      le centre \(P\) de la portion \(\text{d}l\) le long de \(\mathcal{C}\) et d'en régler la longueur ; le point \(M\) se déplace à la souris. En \(M\) sont représentés
+      le champ élémentaire \(\text{d}\vec{E}(M)\) créé par la portion \(\text{d}l\), et le champ total \(\vec{E}(M)\) créé par toute la courbe \(\mathcal{C}\), calculé par intégration numérique.
+    </p>
+
+    {% include "pws_widget_dE.html" %}
+
+    <h4 id="1.2.4">I.2.4 Visualisation du champ électrostatique</h4>
+
+    <p>
+      On reprend l'exemple de la figure 3 : le fil \(\mathcal{C} = \{ (x, \, A \sin x) \, : \, x \in [-2\pi, 2\pi] \}\), avec \(A = 1,2\), porte une densité linéique
+      de charge \(\lambda > 0\) uniforme. On travaille en unités arbitraires (\(\frac{1}{4 \pi \epsilon_0} = 1\), \(\lambda = 1\)). Le champ est calculé numériquement
+      en découpant \(\mathcal{C}\) en \(n = 4000\) segments de milieux \(P_1, \dots, P_n\) et de longueurs \(\Delta l_1, \dots, \Delta l_n\) :
+      \[
+        \vec{E}(M) \approx \sum_{k=1}^{n} \cfrac{\lambda \, \Delta l_k}{4 \pi \, \epsilon_0 \, \lVert \overrightarrow{P_kM} \rVert_2^2} \, \cfrac{\overrightarrow{P_kM}}{\lVert \overrightarrow{P_kM} \rVert_2} \, .
+      \]
+    </p>
+
+    <p>
+      <b>Lignes de champ.</b> Une ligne de champ est une courbe tangente en chacun de ses points au champ \(\vec{E}\), orientée dans le sens de \(\vec{E}\).
+      Comme \(\lambda > 0\), les lignes de champ partent du fil et s'en éloignent. Sur la figure 4, elles sont toutes tracées avec la même épaisseur ;
+      la norme \(\lVert \vec{E}(M) \rVert_2\) est donnée par la couleur, sur une échelle logarithmique, car elle diverge lorsque \(M\) s'approche de \(\mathcal{C}\).
+    </p>
+
+    <figure style="text-align:center;">
+      <img src="{{ url_for('static', filename='images/PWS/lignes_de_champ.png') }}" alt="lignes_de_champ" width="850">
+      <figcaption><strong>Figure 4.</strong> Lignes de champ du fil sinusoïdal \(\mathcal{C}\) uniformément chargé (\(\lambda > 0\)), colorées selon \(\lVert \vec{E}(M) \rVert_2\)</figcaption>
+    </figure>
+
+    <p>
+      <b>Composantes du champ.</b> Dans la base orthonormée \((\vec{e}_x, \vec{e}_y)\) du plan, on écrit \(\vec{E}(M) = E_x(M) \, \vec{e}_x + E_y(M) \, \vec{e}_y\),
+      où \(E_x(M) = \vec{E}(M) \cdot \vec{e}_x\) et \(E_y(M) = \vec{E}(M) \cdot \vec{e}_y\) sont des réels de signe quelconque. La figure 5 représente ces deux fonctions :
+      en rouge les valeurs positives, en bleu les valeurs négatives, sur une échelle logarithmique symétrique (linéaire pour \(|E_x|, |E_y| < 0,1\)).
+      Le voisinage immédiat de \(\mathcal{C}\), où le champ diverge, est masqué.
+    </p>
+
+    <figure style="text-align:center;">
+      <img src="{{ url_for('static', filename='images/PWS/composantes_Ex_Ey.png') }}" alt="composantes_Ex_Ey" width="900">
+      <figcaption><strong>Figure 5.</strong> Composantes \(E_x(M)\) et \(E_y(M)\) du champ créé par le fil sinusoïdal \(\mathcal{C}\)</figcaption>
+    </figure>
+
+    <p>
+      On y lit plusieurs propriétés du champ :
+    </p>
+
+    <ul>
+      <li>
+        pour \(x \in [-2\pi, 2\pi]\), \(E_y > 0\) au-dessus de \(\mathcal{C}\) et \(E_y < 0\) en dessous : le champ s'éloigne du fil de part et d'autre ;
+      </li>
+      <li>
+        \(\mathcal{C}\) est invariante par la symétrie centrale de centre \(O\) (\(\sin\) est impaire et l'intervalle \([-2\pi, 2\pi]\) est symétrique), donc
+        \(\vec{E}(-M) = -\vec{E}(M)\) : \(E_x\) et \(E_y\) sont des fonctions impaires de \(M\) ;
+      </li>
+      <li>
+        loin du fil, le champ se rapproche de celui d'une charge ponctuelle \(Q = \lambda \, L(\mathcal{C})\) placée en \(O\), où \(L(\mathcal{C})\) désigne la longueur de \(\mathcal{C}\).
+      </li>
+    </ul>
+
+    <h3 id="1.2">I.2 Champ électrique en régime harmonique</h3>
+    
+    <p>
+      On s'intéresse désormais au champ électrique \(\vec{E}\) variant dans le temps en régime harmonique. Un tel champ peut s'écrire de la façon suivante : 
+      \[
+        \vec{E}()
+      \]
     </p>
 
 
