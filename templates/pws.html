@@ -295,13 +295,29 @@
       </li>
     </ul>
 
-    <h3 id="1.2">I.2 Champ électrique en régime harmonique</h3>
+    <h3 id="1.3">I.3 Champ électrique en régime harmonique</h3>
+
+    <p>
+      Par la suite, pour désigner un champ électrostatique ou électrique, on notera \( \vec{E} = \mathbf{E} \) pour désigner son champ. <br>
+      Soit le point \(M \in \mathbb{R}^d\). Un champ électrique \(\mathbf{E}(M,t)\) est simplement un champ électrostatique auquel on a rajouté une composante temporelle \(t \in \mathbb{R}\). 
+    </p>
     
     <p>
-      On s'intéresse désormais au champ électrique \(\vec{E}\) variant dans le temps en régime harmonique. Un tel champ peut s'écrire de la façon suivante : 
+      Soit le point \(M \in \mathbb{R}^d\). On s'intéresse désormais au champ électrique \(\mathbf{E}(M,t)\) variant dans le temps en régime harmonique. 
+      Ce champ possède une composante temporelle variant de façon sinusoïdale et avec une pulsation \(\omega \in \mathbb{R}\). 
+      Un tel champ peut s'écrire pour tout point \(M\) :
       \[
-        \vec{E}()
+        \begin{aligned}
+          \mathbf{E}(M, t) &= \mathbf{E}_s(M) \cos\bigl(\omega t + \phi(M)\bigr) \\
+                        &= \operatorname{Re}\left\{ \mathbf{E}_s(M)\, e^{j \phi(M)}\, e^{j \omega t} \right\}.
+        \end{aligned}
       \]
+    </p>
+
+    <p>
+      On note \( \, \tilde{\mathbf{E}}(M)  = \mathbf{E}_s(M)\, e^{j \phi(M)} \, \) la quantité complexe nommée <i>phaseur</i>. Cette quantité nous intéresse particulièrement, car elle permet d'encoder un seul nombre complexe
+      indépendant du temps, 
+      l'amplitude via \( \lvert \tilde{\mathbf{E}}(M) \rvert  = \mathbf{E}_s(M) \) et la phase via \( \, \text{arg} ( \tilde{\mathbf{E}}(M)) = \phi(M) \).    
     </p>
 
 

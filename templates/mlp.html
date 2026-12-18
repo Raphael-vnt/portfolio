@@ -138,11 +138,10 @@
        a_{\mathbf{w}}(\mathbf{X}) = \sigma(\mathbf{X}  \mathbf{w} )
       \tag{2}
       \]
-      L'objectif d'apprentissage du perceptron est de déterminer \( \mathbf{w} \in \mathbb{R}^{d+1}\) minimisant 
-       la fonction de coût ou <i>loss function</i>. <br>
-       Cette fonction pénalise le modèle sur ses erreurs de prédictions. Cette dernière vaut pour le perceptron : 
+      L'objectif d'apprentissage du perceptron est de déterminer \( \mathbf{w} \in \mathbb{R}^{d+1}\) tel que \( y_i  \langle \mathbf{w} , \mathbf{x}_i \rangle > 0  \) pour tout \(i\). Cela est équivalent 
+       à minimiser \(\mathcal{L}(\mathbf{w})\) la fonction de coût ou <i>loss function</i> qui pénalise le modèle sur ses erreurs, et valant : 
 
-       \[ \mathcal{L}(\mathbf{w}) = \sum_{i=1}^n - y_i  \langle \mathbf{w} , \mathbf{x}_i \rangle
+       \[ \mathcal{L}(\mathbf{w}) = \sum_{i=1}^n 
         \mathbb{1}_{ y_i  \langle \mathbf{w} , \mathbf{x}_i \rangle \leq 0}
         \tag{3}
        
