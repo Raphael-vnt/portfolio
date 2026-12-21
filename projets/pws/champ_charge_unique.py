@@ -1,9 +1,9 @@
 """
-GIF : champ électrostatique créé par une charge ponctuelle q_1 > 0 placée en O,
+GIF : champ électrostatique créé par une charge ponctuelle q_1 > 0 placée en P,
 évalué en un point M qui parcourt une spirale dans R^2.
 
 Unités arbitraires : on pose q_1 / (4 pi eps_0) = 1, donc
-    E(M) = OM / ||OM||_2^3,   ||E(M)||_2 = 1 / ||OM||_2^2.
+    E(M) = PM / ||PM||_2^3,   ||E(M)||_2 = 1 / ||PM||_2^2.
 La longueur de la flèche dessinée en M est proportionnelle à ||E(M)||_2.
 """
 from pathlib import Path
@@ -74,7 +74,7 @@ ax.plot(px, py, ls=(0, (2, 3)), color=C_GREY, lw=0.8, alpha=0.7, zorder=2)
 ax.scatter([0], [0], s=420, color=C_CHARGE, zorder=6, edgecolor="white", lw=1.5)
 ax.text(0, 0, "+", color="white", ha="center", va="center",
         fontsize=17, fontweight="bold", zorder=7)
-ax.text(-0.2, -0.38, r"$O$", fontsize=14, ha="right", zorder=7)
+ax.text(-0.2, -0.38, r"$P$", fontsize=14, ha="right", zorder=7)
 ax.text(-0.3, 0.3, r"$q_1$", ha="right", fontsize=15, color=C_CHARGE, zorder=7)
 
 # Éléments animés
@@ -119,7 +119,7 @@ def update(i):
     M_pt.set_offsets([[mx, my]])
     M_label.set_position((mx - 0.28 * uy - 0.1, my + 0.28 * ux - 0.1))
     info.set_text(
-        rf"$\Vert \overrightarrow{{OM}} \Vert_2 = {r:.2f}$" "\n"
+        rf"$\Vert \overrightarrow{{PM}} \Vert_2 = {r:.2f}$" "\n"
         rf"$\Vert \vec{{E}}(M) \Vert_2 = {1 / r**2:.3f}$"
     )
     return om_line, E_arrow, M_pt, M_label, info

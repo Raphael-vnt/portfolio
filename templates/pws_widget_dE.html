@@ -106,6 +106,7 @@
       // ---- État ----
       let M = [1.0, 2.0];
       let dragging = false;
+      let touched = false, hover = false, visible = true, pulsing = false;   // indice « M est déplaçable »
 
       // ---- Repère écran ----
       let W = 0, H = 0, sc = 1, dpr = 1;
@@ -222,6 +223,8 @@
         label("P", Pu + nx * 22, Pv - ny * 22, "#c0392b", true);
 
         // Flèches (longueur proportionnelle à la norme, écrêtée)
+        drawHandle(Mu, Mv);
+
         // longueur proportionnelle à la norme ; dE agrandi d'un facteur ZOOM_DE par rapport à E
         const LMAX = 2.6 * sc, k = 0.7 * sc, ZOOM_DE = 5;
         const ldE = Math.min(ZOOM_DE * k * ndE, LMAX), lE = Math.min(k * nE, LMAX);
@@ -232,7 +235,7 @@
         ctx.fillStyle = "#222"; ctx.strokeStyle = "white"; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(Mu, Mv, 6, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
         const mxs = rx / r, mys = ry / r;          // étiquette M décalée perpendiculairement à PM
-        label("M", Mu - mys * 20 - 4, Mv - mxs * 20 - 4, "#222", true);
+        label("M", Mu - mys * 28 - 4, Mv - mxs * 28 - 4, "#222", true);
 
         // Valeurs
         document.getElementById("dE-pos-val").textContent = (t * 100).toFixed(0) + " %";
@@ -241,6 +244,31 @@
         document.getElementById("dE-ndE").textContent = fmt(ndE);
         document.getElementById("dE-nE").textContent = fmt(nE);
       }
+
+      // Indice visuel : halo qui pulse jusqu'à la première interaction, flèches de déplacement
+      function drawHandle(u, v) {
+        if (!touched) {
+          const k = (performance.now() / 1400) % 1;
+          ctx.strokeStyle = `rgba(30, 107, 214, ${0.6 * (1 - k)})`; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(u, v, 8 + 18 * k, 0, 2 * Math.PI); ctx.stroke();
+        }
+        if (!touched || hover || dragging) {
+          ctx.fillStyle = "rgba(80, 80, 80, 0.7)";
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            ctx.beginPath();
+            ctx.moveTo(u + 20 * dx, v + 20 * dy);
+            ctx.lineTo(u + 14 * dx - 4 * dy, v + 14 * dy + 4 * dx);
+            ctx.lineTo(u + 14 * dx + 4 * dy, v + 14 * dy - 4 * dx);
+            ctx.closePath(); ctx.fill();
+          }
+        }
+      }
+      function pulse() {
+        if (touched || !visible) { pulsing = false; return; }
+        draw();
+        requestAnimationFrame(pulse);
+      }
+      function startPulse() { if (!pulsing && !touched && visible) { pulsing = true; requestAnimationFrame(pulse); } }
 
       // ---- Interaction ----
       function setM(e) {
@@ -252,17 +280,22 @@
         draw();
       }
       canvas.addEventListener("pointerdown", e => {
-        dragging = true; canvas.setPointerCapture(e.pointerId);
+        touched = true; dragging = true; canvas.setPointerCapture(e.pointerId);
         canvas.style.cursor = "grabbing"; setM(e);
       });
       canvas.addEventListener("pointermove", e => {
         if (dragging) { setM(e); return; }
         const rect = canvas.getBoundingClientRect();
         const [Mu, Mv] = toPx(M[0], M[1]);
-        const near = Math.hypot(e.clientX - rect.left - Mu, e.clientY - rect.top - Mv) < 14;
+        const near = Math.hypot(e.clientX - rect.left - Mu, e.clientY - rect.top - Mv) < 22;
         canvas.style.cursor = near ? "grab" : "crosshair";
+        if (near !== hover) { hover = near; draw(); }
       });
-      const stop = () => { dragging = false; canvas.style.cursor = "crosshair"; };
+      const stop = () => { dragging = false; canvas.style.cursor = "crosshair"; draw(); };
+      canvas.addEventListener("pointerleave", () => { if (hover && !dragging) { hover = false; draw(); } });
+      if (window.IntersectionObserver) {
+        new IntersectionObserver(es => { visible = es[0].isIntersecting; startPulse(); }).observe(canvas);
+      }
       canvas.addEventListener("pointerup", stop);
       canvas.addEventListener("pointercancel", stop);
       posSlider.addEventListener("input", draw);
@@ -272,6 +305,7 @@
       window.addEventListener("resize", resize);
       (document.fonts ? document.fonts.ready : Promise.resolve()).then(resize);
       resize();
+      startPulse();
     })();
     </script>
     <!-- ========================================================================== -->

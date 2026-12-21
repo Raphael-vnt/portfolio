@@ -19,6 +19,10 @@
           <li><a href="#1.2.2">I.2.2 Champ électrostatique créé par un ensemble fini de charges</a></li>
           <li><a href="#1.2.3">I.2.3 Champ électrostatique créé par des distributions continues</a></li>
           <li><a href="#1.2.4">I.2.4 Visualisation du champ électrostatique</a></li>
+          <li><a href="#1.3">I.3 Champ électrique en régime harmonique</a></li>
+          <li><a href="#1.3.1">I.3.1 Exemple : fil infini dont la charge oscille</a></li>
+          <li><a href="#1.3.2">I.3.2 Exemple : deux fils en quadrature, polarisation elliptique</a></li>
+          <li><a href="#1.3.3">I.3.3 Limites de ces exemples</a></li>
         </ul>
       </li>
     </ul>
@@ -146,17 +150,17 @@
     <h4 id="1.2.1">I.2.1 Champ électrostatique créé par une charge unique</h4>
 
     <p>
-      La présence d'une seule particule \(q_1\) dans un espace \(\mathbb{R}^d\) suffit à entraîner un champ électrostatique. On suppose une charge \(q_1\) située en \(O\). Au point \(M\)
+      La présence d'une seule particule \(q_1\) dans un espace \(\mathbb{R}^d\) suffit à entraîner un champ électrostatique. On suppose une charge \(q_1\) située en un point \(P\). Au point \(M\)
       le champ vaut  : 
 
       \[
-        \vec{E}(M) = \cfrac{q_1}{4 \pi \,  \epsilon_0 \,  \lVert \overrightarrow{OM} \rVert^2 } \vec{u} \,,
+        \vec{E}(M) = \cfrac{q_1}{4 \pi \,  \epsilon_0 \,  \lVert \overrightarrow{PM} \rVert^2 } \vec{u} \,,
       \]
     </p>
 
     <ul>
       <li>
-        \( (O,M) \in \mathbb{R}^d \times \mathbb{R}^d \)
+        \( (P,M) \in \mathbb{R}^d \times \mathbb{R}^d \), avec \(M \neq P\) ;
       </li>
       <li>
         \( \vec{E}(M) \, \) le champ électrostatique en volt par mètre \( (\text{V}.\text{m}^{-1} ) \) ; 
@@ -165,24 +169,24 @@
         \(\epsilon_0 \, \) la  permittivité du vide ; 
       </li>
       <li>
-        \(q_1 \) la charge électrique au point \(O\), en Coulomb (\(\text{C})\);
+        \(q_1 \) la charge électrique au point \(P\), en Coulomb (\(\text{C})\);
       </li>
       <li>
-        \(\lVert \overrightarrow{OM} \rVert \, \) la norme euclidienne de \(\overrightarrow{OM}\) en mètres;
+        \(\lVert \overrightarrow{PM} \rVert \, \) la norme euclidienne de \(\overrightarrow{PM}\) en mètres;
       </li>
       <li>
-        \( \vec{u} = \cfrac{\overrightarrow{OM}}{\lVert \overrightarrow{OM} \rVert \,} \) le vecteur unitaire, donnant la direction du champ;
+        \( \vec{u} = \cfrac{\overrightarrow{PM}}{\lVert \overrightarrow{PM} \rVert \,} \) le vecteur unitaire, donnant la direction du champ;
       </li>
     </ul>
 
     <p>
-      Le champ est radial : en tout point \(M\), \(\vec{E}\) est porté par la droite \((OM)\), dirigé vers l'extérieur si \(q_1 > 0\). La figure 2 illustre ce comportement dans \(\mathbb{R}^2\)
-      pour \(q_1 > 0\) : le point \(M\) parcourt une spirale autour de \(O\) avec la longueur de la flèche proportionnelle à \(\lVert \vec{E}(M) \rVert^2\).
+      Le champ est radial : en tout point \(M\), \(\vec{E}\) est porté par la droite \((PM)\), dirigé vers l'extérieur si \(q_1 > 0\). La figure 2 illustre ce comportement dans \(\mathbb{R}^2\)
+      pour \(q_1 > 0\) : le point \(M\) parcourt une spirale autour de \(P\) avec la longueur de la flèche proportionnelle à \(\lVert \vec{E}(M) \rVert\).
     </p>
 
     <figure style="text-align:center;">
       <img src="{{ url_for('static', filename='images/PWS/champ_charge_unique.gif') }}" alt="champ_charge_unique" width="470">
-      <figcaption><strong>Figure 2.</strong> Champ électrostatique \(\vec{E}(M)\) dans \( \mathbb{R}^2\) créé par une charge \(q_1 > 0\) en \(O\)</figcaption>
+      <figcaption><strong>Figure 2.</strong> Champ électrostatique \(\vec{E}(M)\) dans \( \mathbb{R}^2\) créé par une charge \(q_1 > 0\) en \(P\)</figcaption>
     </figure>
 
     <h4 id="1.2.2">I.2.2 Champ électrostatique créé par un ensemble fini de charges</h4>
@@ -193,9 +197,9 @@
 
     <p>
       <b>Le théorème de superposition</b> affirme que, pour un ensemble de \(N\) charges \(q_1, \dots, q_N\), le champ électrostatique total \(\vec{E}\) est la somme vectorielle
-      des champs électrostatiques \(\vec{E}_i\) créés par chacune des charges prises individuellement. Pour chaque charge \(q_i\) placée en \(O_i\), le champ total vaut alors au point \(M\) :
+      des champs électrostatiques \(\vec{E}_i\) créés par chacune des charges prises individuellement. Pour chaque charge \(q_i\) placée en \(P_i\), le champ total vaut alors au point \(M\) :
       \[
-        \vec{E}(M) = \sum_{i=1}^{N} \vec{E}_i(M) = \sum_{i=1}^{N} \cfrac{q_i}{4 \pi \, \epsilon_0 \, \lVert \overrightarrow{O_iM} \rVert_2^2 } \, \cfrac{\overrightarrow{O_iM}}{\lVert \overrightarrow{O_iM} \rVert_2} \, .
+        \vec{E}(M) = \sum_{i=1}^{N} \vec{E}_i(M) = \sum_{i=1}^{N} \cfrac{q_i}{4 \pi \, \epsilon_0 \, \lVert \overrightarrow{P_iM} \rVert_2^2 } \, \cfrac{\overrightarrow{P_iM}}{\lVert \overrightarrow{P_iM} \rVert_2} \, .
       \]
     </p>
 
@@ -287,7 +291,7 @@
         pour \(x \in [-2\pi, 2\pi]\), \(E_y > 0\) au-dessus de \(\mathcal{C}\) et \(E_y < 0\) en dessous : le champ s'éloigne du fil de part et d'autre ;
       </li>
       <li>
-        \(\mathcal{C}\) est invariante par la symétrie centrale de centre \(O\) (\(\sin\) est impaire et l'intervalle \([-2\pi, 2\pi]\) est symétrique), donc
+        \(\mathcal{C}\) est invariante par la symétrie centrale de centre \(O\), l'origine du repère (\(\sin\) est impaire et l'intervalle \([-2\pi, 2\pi]\) est symétrique), donc
         \(\vec{E}(-M) = -\vec{E}(M)\) : \(E_x\) et \(E_y\) sont des fonctions impaires de \(M\) ;
       </li>
       <li>
@@ -298,30 +302,214 @@
     <h3 id="1.3">I.3 Champ électrique en régime harmonique</h3>
 
     <p>
-      Par la suite, pour désigner un champ électrostatique ou électrique, on notera \( \vec{E} = \mathbf{E} \) pour désigner son champ. <br>
-      Soit le point \(M \in \mathbb{R}^d\). Un champ électrique \(\mathbf{E}(M,t)\) est simplement un champ électrostatique auquel on a rajouté une composante temporelle \(t \in \mathbb{R}\). 
+      Par la suite, on notera indifféremment \( \vec{E} = \mathbf{E} \) un champ électrique. Contrairement au champ électrostatique, un champ électrique peut dépendre
+      du temps \(t \in \mathbb{R}\) : on le note \(\mathbf{E}(M,t)\), pour \(M \in \mathbb{R}^d\). En régime variable, il ne découle plus de la seule loi de Coulomb :
+      il est couplé au champ magnétique \(\mathbf{B}\) par les équations de Maxwell, par exemple via \( \nabla \times \mathbf{E} = - \partial_t \mathbf{B} \).
     </p>
-    
+
     <p>
-      Soit le point \(M \in \mathbb{R}^d\). On s'intéresse désormais au champ électrique \(\mathbf{E}(M,t)\) variant dans le temps en régime harmonique. 
-      Ce champ possède une composante temporelle variant de façon sinusoïdale et avec une pulsation \(\omega \in \mathbb{R}\). 
-      Un tel champ peut s'écrire pour tout point \(M\) :
+      Soit \((\vec{e}_1, \dots, \vec{e}_d)\) une base orthonormée de \(\mathbb{R}^d\). On s'intéresse au champ électrique en <b>régime harmonique</b> : chacune de ses composantes
+      varie sinusoïdalement dans le temps, avec une même pulsation \(\omega > 0\) (en \(\text{rad}.\text{s}^{-1}\)), mais avec une amplitude et une phase qui lui sont propres.
+      Un tel champ s'écrit, pour tout point \(M\) :
       \[
         \begin{aligned}
-          \mathbf{E}(M, t) &= \mathbf{E}_s(M) \cos\bigl(\omega t + \phi(M)\bigr) \\
-                        &= \operatorname{Re}\left\{ \mathbf{E}_s(M)\, e^{j \phi(M)}\, e^{j \omega t} \right\}.
+          \mathbf{E}(M, t) &= \sum_{i=1}^{d} E_{s,i}(M) \cos\bigl(\omega t + \phi_i(M)\bigr) \, \vec{e}_i \\
+                           &= \operatorname{Re}\left\{ \left( \sum_{i=1}^{d} E_{s,i}(M)\, e^{j \phi_i(M)} \, \vec{e}_i \right) e^{j \omega t} \right\},
         \end{aligned}
+      \]
+      où, pour tout \(i \in \{1, \dots, d\}\) :
+    </p>
+
+    <ul>
+      <li>
+        \(E_{s,i}(M) \geq 0\) est l'amplitude de la \(i\)-ème composante ;
+      </li>
+      <li>
+        \(\phi_i(M) \in \, ]-\pi, \pi]\) est sa phase à l'origine ;
+      </li>
+      <li>
+        \(j\) désigne l'unité imaginaire, \(j^2 = -1\) ;
+      </li>
+    </ul>
+
+    <p>
+      On note
+      \[
+        \tilde{\mathbf{E}}(M) = \sum_{i=1}^{d} \tilde{E}_i(M) \, \vec{e}_i \, , \qquad \tilde{E}_i(M) = E_{s,i}(M)\, e^{j \phi_i(M)} \, ,
+      \]
+      le <i>phaseur</i> du champ en \(M\), de sorte que \( \mathbf{E}(M,t) = \operatorname{Re}\{ \tilde{\mathbf{E}}(M) \, e^{j \omega t} \} \).
+      Le phaseur est un <b>vecteur complexe</b> \(\tilde{\mathbf{E}}(M) \in \mathbb{C}^d\), indépendant du temps : pour chaque composante, le module donne l'amplitude,
+      \( \lvert \tilde{E}_i(M) \rvert = E_{s,i}(M) \), et l'argument donne la phase, \( \arg \tilde{E}_i(M) = \phi_i(M) \).
+    </p>
+
+    <p>
+      Le phaseur transforme la dérivation temporelle en produit : comme \(\tilde{\mathbf{E}}\) ne dépend pas du temps,
+      \( \partial_t \mathbf{E}(M,t) = \operatorname{Re}\{ j \omega \, \tilde{\mathbf{E}}(M) \, e^{j \omega t} \} \). En notation phaseur, \(\partial_t\) revient à multiplier par \(j\omega\).
+    </p>
+
+    <p>
+      <b>Polarisation.</b> Écrivons \(\tilde{\mathbf{E}}(M) = \tilde{\mathbf{E}}_R(M) + j \, \tilde{\mathbf{E}}_I(M)\), avec \(\tilde{\mathbf{E}}_R(M), \tilde{\mathbf{E}}_I(M) \in \mathbb{R}^d\)
+      les parties réelle et imaginaire du phaseur. D'après Euler, \(e^{j \omega t} = \cos(\omega t) + j \sin(\omega t)\) et en développant :
+      \[
+        \begin{aligned}
+          \tilde{\mathbf{E}}(M) \, e^{j \omega t}
+            &= \bigl( \tilde{\mathbf{E}}_R(M) + j \, \tilde{\mathbf{E}}_I(M) \bigr) \bigl( \cos(\omega t) + j \sin(\omega t) \bigr) \\
+            &= \tilde{\mathbf{E}}_R(M) \cos(\omega t) + j \, \tilde{\mathbf{E}}_R(M) \sin(\omega t) + j \, \tilde{\mathbf{E}}_I(M) \cos(\omega t) + j^2 \, \tilde{\mathbf{E}}_I(M) \sin(\omega t) \\
+            &= \underbrace{\bigl( \tilde{\mathbf{E}}_R(M) \cos(\omega t) - \tilde{\mathbf{E}}_I(M) \sin(\omega t) \bigr)}_{\in \, \mathbb{R}^d}
+               + j \, \underbrace{\bigl( \tilde{\mathbf{E}}_R(M) \sin(\omega t) + \tilde{\mathbf{E}}_I(M) \cos(\omega t) \bigr)}_{\in \, \mathbb{R}^d} \, .
+        \end{aligned}
+      \]
+      Les deux termes entre parenthèses sont des vecteurs réels, puisque \(\tilde{\mathbf{E}}_R(M)\), \(\tilde{\mathbf{E}}_I(M)\), \(\cos(\omega t)\) et \(\sin(\omega t)\) le sont.
+      La partie réelle est donc le premier, et la définition \(\mathbf{E}(M,t) = \operatorname{Re}\{ \tilde{\mathbf{E}}(M) \, e^{j \omega t} \}\) donne :
+      \[
+        \mathbf{E}(M,t) = \tilde{\mathbf{E}}_R(M) \cos(\omega t) - \tilde{\mathbf{E}}_I(M) \sin(\omega t) \, ,
+      \]
+      donc, au cours d'une période \(T = 2\pi / \omega\), l'extrémité de \(\mathbf{E}(M,t)\) décrit une ellipse (éventuellement dégénérée) dont \(\tilde{\mathbf{E}}_R(M)\)
+      et \(\tilde{\mathbf{E}}_I(M)\) sont deux demi-diamètres conjugués. On distingue trois cas :
+    </p>
+
+    <ul>
+      <li>
+        <b>polarisation linéaire</b> si \(\tilde{\mathbf{E}}_R(M)\) et \(\tilde{\mathbf{E}}_I(M)\) sont colinéaires : l'ellipse dégénère en un segment, le champ oscille sur une droite ;
+      </li>
+      <li>
+        <b>polarisation circulaire</b> si \(\tilde{\mathbf{E}}_R(M)\) et \(\tilde{\mathbf{E}}_I(M)\) sont orthogonaux et de même norme : l'ellipse est un cercle ;
+      </li>
+      <li>
+        <b>polarisation elliptique</b> dans tous les autres cas.
+      </li>
+    </ul>
+
+    <h4 id="1.3.1">I.3.1 Exemple : fil infini dont la charge oscille</h4>
+
+    <p>
+      Plaçons-nous dans le plan \(\mathbb{R}^2\), muni d'un repère orthonormé \((O, \vec{e}_x, \vec{e}_y)\), et notons \((x, y)\) les coordonnées du point \(M\).
+      Un fil rectiligne infini, normal au plan et passant par \(O\), porte une densité linéique de charge uniforme \(\lambda_0\).
+      En intégrant les champs élémentaires \(\text{d}\vec{E}\) le long du fil (voir I.2.3), on obtient le champ électrostatique qu'il crée en \(M \neq O\) :
+      \[
+        \mathbf{E}_0(M) = \cfrac{\lambda_0}{2 \pi \, \epsilon_0} \, \cfrac{x \, \vec{e}_x + y \, \vec{e}_y}{x^2 + y^2}
+                       = \cfrac{\lambda_0}{2 \pi \, \epsilon_0 \, \lVert \overrightarrow{OM} \rVert} \, \cfrac{\overrightarrow{OM}}{\lVert \overrightarrow{OM} \rVert} \, .
+      \]
+      C'est un champ réel, indépendant du temps, radial, qui décroît en \(1 / \lVert \overrightarrow{OM} \rVert\) (et non en \(1 / \lVert \overrightarrow{OM} \rVert^2\) comme pour une charge ponctuelle).
+    </p>
+
+    <p>
+      <b>Dépendance temporelle.</b> On fait maintenant osciller la charge du fil : \(\lambda(t) = \lambda_0 \cos(\omega t + \phi)\), avec \(\phi \in \, ]-\pi, \pi]\).
+      On se place en <i>régime quasi-statique</i>, c'est-à-dire à des distances \(\lVert \overrightarrow{OM} \rVert \ll c / \omega\), où \(c\) est la vitesse de la lumière dans le vide
+      (justification en I.3.3). Le champ suit alors la charge instantanément :
+      \[
+        \mathbf{E}(M,t) = \mathbf{E}_0(M) \cos(\omega t + \phi) \, .
+      \]
+      La structure spatiale est inchangée : en chaque point, \(\mathbf{E}(M,t)\) reste porté par la droite \((OM)\), et sa composante selon \(\overrightarrow{OM} / \lVert \overrightarrow{OM} \rVert\)
+      oscille entre \(-\lVert \mathbf{E}_0(M) \rVert\) et \(+\lVert \mathbf{E}_0(M) \rVert\) : le champ change de sens deux fois par période.
+    </p>
+
+    <p>
+      <b>Phaseur.</b> On écrit \(\cos(\omega t + \phi) = \operatorname{Re}\{ e^{j \phi} e^{j \omega t} \}\) et, comme \(\mathbf{E}_0(M)\) est réel,
+      \( \mathbf{E}(M,t) = \operatorname{Re}\{ \mathbf{E}_0(M) \, e^{j \phi} \, e^{j \omega t} \} \), d'où :
+      \[
+        \boxed{ \tilde{\mathbf{E}}(M) = \mathbf{E}_0(M) \, e^{j \phi} = \cfrac{\lambda_0 \, e^{j \phi}}{2 \pi \, \epsilon_0} \, \cfrac{x \, \vec{e}_x + y \, \vec{e}_y}{x^2 + y^2} }
       \]
     </p>
 
     <p>
-      On note \( \, \tilde{\mathbf{E}}(M)  = \mathbf{E}_s(M)\, e^{j \phi(M)} \, \) la quantité complexe nommée <i>phaseur</i>. Cette quantité nous intéresse particulièrement, car elle permet d'encoder un seul nombre complexe
-      indépendant du temps, 
-      l'amplitude via \( \lvert \tilde{\mathbf{E}}(M) \rvert  = \mathbf{E}_s(M) \) et la phase via \( \, \text{arg} ( \tilde{\mathbf{E}}(M)) = \phi(M) \).    
+      Vérifions la règle \(\partial_t \leftrightarrow j \omega\). Directement, \(\partial_t \mathbf{E}(M,t) = - \omega \, \mathbf{E}_0(M) \sin(\omega t + \phi)\). Par le phaseur,
+      \( \operatorname{Re}\{ j \omega \, \tilde{\mathbf{E}}(M) \, e^{j \omega t} \} = \mathbf{E}_0(M) \operatorname{Re}\{ j \omega \, e^{j(\omega t + \phi)} \} = - \omega \, \mathbf{E}_0(M) \sin(\omega t + \phi) \).
+      Les deux coïncident.
     </p>
 
+    <p>
+      Ici, le phaseur est un vecteur réel multiplié par un unique scalaire complexe : \(\tilde{\mathbf{E}}_R(M) = \mathbf{E}_0(M) \cos \phi\) et \(\tilde{\mathbf{E}}_I(M) = \mathbf{E}_0(M) \sin \phi\)
+      sont colinéaires. Les deux composantes \(\tilde{E}_x(M)\) et \(\tilde{E}_y(M)\) ont la même phase (à \(\pi\) près) : la polarisation est <b>linéaire en tout point</b>.
+    </p>
 
-    
+    <p>
+      La figure 6 illustre cet exemple. À gauche, le champ réel \(\mathbf{E}(M,t)\) avec en chaque point le segment qu'il décrit pendant une période.
+      À droite, les phaseurs \(\tilde{E}_x(M) \, e^{j \omega t}\) et \(\tilde{E}_y(M) \, e^{j \omega t}\) du point \(M\) tournent dans le plan complexe ; leurs parties réelles,
+       sont les composantes \(E_x(M,t)\) et \(E_y(M,t)\). Les deux phaseurs restent alignés puisqu'ils ont la même phase à \(\pi\) près.
+    </p>
+
+    {% with ph_mode = 1 %}{% include "pws_widget_phaseur.html" %}{% endwith %}
+
+    <h4 id="1.3.2">I.3.2 Exemple : deux fils en quadrature, polarisation elliptique</h4>
+
+    <p>
+      On considère deux fils infinis parallèles, perpendiculaires au plan et  passant respectivement par \(P_1 = (-d, 0)\) et \(P_2 = (d, 0)\), avec \(d > 0\).
+      Ils sont alimentés en quadrature i.e avec un déphasage de \(\pi / 2\) :
+      \[
+        \lambda_1(t) = \lambda_0 \cos(\omega t) = \operatorname{Re}\{ e^{j \omega t} \} \, \lambda_0 \, , \qquad
+        \lambda_2(t) = \lambda_0 \sin(\omega t) = \operatorname{Re}\{ -j \, e^{j \omega t} \} \, \lambda_0 \, .
+      \]
+      Notons, pour \(k \in \{1, 2\}\), \(\mathbf{E}_k\) le champ électrostatique que créerait le fil \(k\) s'il portait la densité \(\lambda_0\) :
+      \[
+        \mathbf{E}_k(M) = \cfrac{\lambda_0}{2 \pi \, \epsilon_0} \, \cfrac{\overrightarrow{P_kM}}{\lVert \overrightarrow{P_kM} \rVert^2} \, , \qquad M \notin \{P_1, P_2\} \, .
+      \]
+      Par superposition et toujours en régime quasi-statique, le phaseur du champ total et le champ réel valent :
+      \[
+        \tilde{\mathbf{E}}(M) = \mathbf{E}_1(M) - j \, \mathbf{E}_2(M) \, , \qquad \mathbf{E}(M,t) = \mathbf{E}_1(M) \cos(\omega t) + \mathbf{E}_2(M) \sin(\omega t) \, .
+      \]
+      Cette fois, \(\tilde{\mathbf{E}}_R(M) = \mathbf{E}_1(M)\) et \(\tilde{\mathbf{E}}_I(M) = -\mathbf{E}_2(M)\) : la polarisation en \(M\) dépend de la position relative de \(\mathbf{E}_1(M)\) et \(\mathbf{E}_2(M)\).
+    </p>
+
+    <ul>
+      <li>
+        <b>Hors de l'axe \((Ox)\)</b> (\(y \neq 0\)), \(\mathbf{E}_1(M)\) et \(\mathbf{E}_2(M)\) ne sont pas colinéaires : \(\mathbf{E}(M,t)\) décrit une ellipse dont ils sont deux demi-diamètres conjugués.
+        Les composantes \(\tilde{E}_x(M)\) et \(\tilde{E}_y(M)\) n'ont pas la même phase : la polarisation est <b>elliptique</b>.
+      </li>
+      <li>
+        <b>Sur l'axe \((Ox)\)</b> (\(y = 0\)), \(\mathbf{E}_1(M)\) et \(\mathbf{E}_2(M)\) sont tous deux portés par \(\vec{e}_x\) : la polarisation y est <b>linéaire</b>.
+      </li>
+      <li>
+        <b>Sur l'axe \((Oy)\)</b> (\(x = 0\)), on a \(\lVert \overrightarrow{P_1M} \rVert = \lVert \overrightarrow{P_2M} \rVert\), donc \(\lVert \mathbf{E}_1(M) \rVert = \lVert \mathbf{E}_2(M) \rVert\).
+        De plus \(\mathbf{E}_1(M) \cdot \mathbf{E}_2(M)\) est du signe de \((d, y) \cdot (-d, y) = y^2 - d^2\) : les deux vecteurs ne sont orthogonaux qu'en \(y = \pm d\).
+        La polarisation est donc <b>circulaire aux deux points \((0, \pm d)\)</b>, et elliptique ailleurs sur l'axe.
+      </li>
+      <li>
+        <b>Sens de rotation.</b> Comme \(\mathbf{E}(M, 0) = \mathbf{E}_1(M)\) et \(\mathbf{E}(M, T/4) = \mathbf{E}_2(M)\), le sens de parcours de l'ellipse est donné par le signe de
+        \[
+          \det\bigl(\mathbf{E}_1(M), \mathbf{E}_2(M)\bigr) = \left( \cfrac{\lambda_0}{2 \pi \, \epsilon_0} \right)^2 \cfrac{(x + d) \, y - y \, (x - d)}{\lVert \overrightarrow{P_1M} \rVert^2 \, \lVert \overrightarrow{P_2M} \rVert^2}
+          = \left( \cfrac{\lambda_0}{2 \pi \, \epsilon_0} \right)^2 \cfrac{2 d y}{\lVert \overrightarrow{P_1M} \rVert^2 \, \lVert \overrightarrow{P_2M} \rVert^2} \, ,
+        \]
+        soit le sens trigonométrique pour \(y > 0\) et le sens horaire pour \(y < 0\).
+      </li>
+    </ul>
+
+    <p>
+      Toute cette information (forme, orientation et sens de parcours de l'ellipse en chaque point) est contenue dans le seul vecteur \(\tilde{\mathbf{E}}(M) \in \mathbb{C}^2\).
+    </p>
+
+    <p>
+      La figure 7 reprend la construction de la figure 6 pour cet exemple. Cette fois, les deux phaseurs sont déphasés et le champ tourne en décrivant une ellipse pour chaque point.
+     En plaçant \(M\) en \((0, d)\), on observe la polarisation circulaire ; sur l'axe \((Ox)\), on retrouve une polarisation linéaire.
+    </p>
+
+    {% with ph_mode = 2 %}{% include "pws_widget_phaseur.html" %}{% endwith %}
+
+    <h4 id="1.3.3">I.3.3 Limites de ces exemples</h4>
+
+    <p>
+      Le champ \(\mathbf{E}_0(M) \cos(\omega t + \phi)\) n'est pas une solution exacte des équations de Maxwell, pour deux raisons.
+    </p>
+
+    <ul>
+      <li>
+        <b>La propagation est ignorée.</b> L'information se propage à la vitesse \(c\) : le champ en \(M\) à l'instant \(t\) dépend de la charge du fil à des instants antérieurs,
+        avec un retard d'au moins \(\lVert \overrightarrow{OM} \rVert / c\). L'approximation quasi-statique suppose ce retard négligeable devant la période, soit
+        \(\lVert \overrightarrow{OM} \rVert \ll c / \omega = \Lambda / (2 \pi)\), où \(\Lambda = 2 \pi c / \omega\) désigne la longueur d'onde (notée \(\Lambda\) pour éviter la confusion
+        avec la densité linéique \(\lambda\)). Pour une source linéique oscillante, la solution exacte fait intervenir une fonction de Hankel, dont le comportement pour
+        \(\lVert \overrightarrow{OM} \rVert \ll c / \omega\) redonne le champ quasi-statique.
+      </li>
+      <li>
+        <b>La conservation de la charge impose un courant.</b> En notant \(z\) l'abscisse le long du fil et \(I(z,t)\) le courant qui le parcourt, on a
+        \(\partial_t \lambda + \partial_z I = 0\). Une charge qui oscille suppose donc un courant, qui crée un champ magnétique que ces exemples négligent.
+        Pire, si \(\lambda(t)\) est uniforme le long d'un fil infini, \(\partial_z I = - \text{d}\lambda / \text{d}t\) ne dépend pas de \(z\) : le courant croît linéairement avec \(z\).
+        Le modèle est donc une idéalisation, à comprendre comme un fil de longueur finie observé à des distances petites devant sa longueur.
+      </li>
+    </ul>
+
+    <p>
+      Ces exemples servent à illustrer le formalisme des phaseurs. Les solutions qui se propagent réellement, en particulier les ondes planes, sont l'objet de la suite.
+    </p>
 
 
   </div>

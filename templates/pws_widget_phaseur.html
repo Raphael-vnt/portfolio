@@ -1,0 +1,347 @@
+    {# Figure interactive : champ en régime harmonique, phaseurs et polarisation.
+       À inclure avec la variable ph_mode : 1 = un fil (figure 6), 2 = deux fils en quadrature (figure 7). #}
+    <style>
+      .ph-widget { max-width: 980px; margin: 1.5em auto 0.5em auto; text-align: left; }
+      .ph-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em 1.4em; margin-bottom: 0.7em; font-size: 0.95em; }
+      .ph-top label { cursor: pointer; display: inline-flex; align-items: center; gap: 0.35em; }
+      .ph-top input[type=radio] { accent-color: #c0392b; }
+      .ph-btn {
+        font-family: inherit; font-size: 0.9em; padding: 0.25em 0.9em; cursor: pointer;
+        border: 1px solid #ccc; border-radius: 5px; background: white; color: #222;
+      }
+      .ph-btn:hover { background: #f0f0f0; }
+      .ph-panels { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+      .ph-left { flex: 1 1 560px; min-width: 280px; }
+      .ph-right { flex: 0 1 300px; min-width: 240px; }
+      .ph-widget canvas {
+        display: block; width: 100%; background: #f9f9f9;
+        border: 1px solid #e2e2e2; border-radius: 6px; touch-action: none;
+      }
+      .ph-field { aspect-ratio: 3 / 2; cursor: crosshair; }
+      .ph-complex { aspect-ratio: 1 / 1; }
+      .ph-legend { font-size: 0.88em; margin-top: 0.5em; line-height: 1.7; }
+      .ph-legend .sw { display: inline-block; width: 22px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 0.4em; }
+      .ph-time { display: grid; grid-template-columns: max-content min(320px, 45vw) 5.5em max-content; justify-content: start;
+                 gap: 0.35em 0.9em; align-items: center; margin-top: 0.8em; font-size: 0.95em; }
+      .ph-time input[type=range] { width: 100%; accent-color: #c0392b; }
+      .ph-time .val { text-align: right; font-variant-numeric: tabular-nums; color: #444; }
+      .ph-info { margin-top: 0.5em; font-size: 0.92em; color: #333; font-variant-numeric: tabular-nums; }
+      .ph-note { color: #777; font-size: 0.85em; margin-top: 0.4em; }
+    </style>
+
+    <figure style="text-align:center;">
+      <div class="ph-widget" id="ph-widget-{{ ph_mode }}">
+        <div class="ph-panels">
+          <div class="ph-left">
+            <canvas id="ph-field-{{ ph_mode }}" class="ph-field" aria-label="Champ électrique en régime harmonique"></canvas>
+          </div>
+          <div class="ph-right">
+            <canvas id="ph-complex-{{ ph_mode }}" class="ph-complex" aria-label="Phaseurs dans le plan complexe"></canvas>
+            <div class="ph-legend">
+              <span class="sw" style="border-color:#1e6bd6"></span>\(\tilde{E}_x(M) \, e^{j \omega t}\)<br>
+              <span class="sw" style="border-color:#e08a00"></span>\(\tilde{E}_y(M) \, e^{j \omega t}\)
+            </div>
+          </div>
+        </div>
+
+        <div class="ph-time">
+          <label for="ph-t-{{ ph_mode }}">Temps \(\omega t\)</label>
+          <input type="range" id="ph-t-{{ ph_mode }}" min="0" max="6.2832" step="0.005" value="0.6">
+          <span class="val" id="ph-t-val-{{ ph_mode }}"></span>
+          <button type="button" class="ph-btn" id="ph-play-{{ ph_mode }}">▶ Lecture</button>
+        </div>
+
+        <div class="ph-info">
+          Polarisation <b><span id="ph-pol-{{ ph_mode }}"></span></b>
+          &nbsp;·&nbsp; \(E_x(M,t) = \) <span id="ph-ex-{{ ph_mode }}"></span>
+          &nbsp;·&nbsp; \(E_y(M,t) = \) <span id="ph-ey-{{ ph_mode }}"></span>
+        </div>
+        <div class="ph-note">
+          \(\frac{\lambda_0}{2 \pi \epsilon_0} = 1\), {% if ph_mode == 2 %}\(d = 1\), {% endif %}\(\phi = 0\).
+          Phaseurs normalisés par \(\max(\lvert \tilde{E}_x(M) \rvert, \lvert \tilde{E}_y(M) \rvert)\).
+        </div>
+      </div>
+      {% if ph_mode == 1 %}
+      <figcaption><strong>Figure 6.</strong> Champ électrique \(\mathbf{E}(M,t)\) créé par un fil infini dont la charge oscille,
+        et phaseurs en \(M\)</figcaption>
+      {% else %}
+      <figcaption><strong>Figure 7.</strong> Champ électrique \(\mathbf{E}(M,t)\) créé par deux fils alimentés en quadrature,
+        et phaseurs en \(M\)</figcaption>
+      {% endif %}
+    </figure>
+
+    <script>
+    (function () {
+      const MODE = {{ ph_mode }};
+      const $ = id => document.getElementById(id + "-" + MODE);
+      const cF = $("ph-field");
+      const cC = $("ph-complex");
+      if (!cF || !cC) return;
+      const gF = cF.getContext("2d"), gC = cC.getContext("2d");
+      const tSlider = $("ph-t");
+      const playBtn = $("ph-play");
+
+      const BLUE = "#1e6bd6", ORANGE = "#e08a00", RED = "#c0392b", SLATE = "#34495e";
+      const VIEW_W = 7.2, VIEW_H = 4.8, D = 1;
+      const GRID = 0.45;
+
+      const mode = MODE;
+      let wt = parseFloat(tSlider.value), playing = false, lastTs = null;
+      let M = [0.8, 1.15], dragging = false;
+      let touched = false, hover = false, visible = true, pulsing = false;   // indice « M est déplaçable »
+
+      // ---- Champs statiques : fil en c, densité lambda0, unités lambda0/(2 pi eps0) = 1 ----
+      function wireField(px, py, cx, cy) {
+        const dx = px - cx, dy = py - cy, r2 = dx * dx + dy * dy;
+        if (r2 < 1e-9) return [0, 0];
+        return [dx / r2, dy / r2];
+      }
+      // Phaseur E~ = a + j b (a, b vecteurs réels) ; E(t) = a cos(wt) - b sin(wt)
+      function phasor(px, py) {
+        if (mode === 1) {
+          const e0 = wireField(px, py, 0, 0);
+          return { a: e0, b: [0, 0] };
+        }
+        const e1 = wireField(px, py, -D, 0), e2 = wireField(px, py, D, 0);
+        return { a: e1, b: [-e2[0], -e2[1]] };            // E~ = E1 - j E2
+      }
+      const atTime = (p, t) => [p.a[0] * Math.cos(t) - p.b[0] * Math.sin(t),
+                                p.a[1] * Math.cos(t) - p.b[1] * Math.sin(t)];
+      function semiMajor(p) {                                // max_t ||E(t)||
+        const aa = p.a[0] ** 2 + p.a[1] ** 2, bb = p.b[0] ** 2 + p.b[1] ** 2;
+        const ab = p.a[0] * p.b[0] + p.a[1] * p.b[1];
+        return Math.sqrt((aa + bb) / 2 + Math.sqrt(((aa - bb) / 2) ** 2 + ab * ab));
+      }
+      function polarisation(p) {
+        const aa = p.a[0] ** 2 + p.a[1] ** 2, bb = p.b[0] ** 2 + p.b[1] ** 2;
+        const ab = p.a[0] * p.b[0] + p.a[1] * p.b[1];
+        const cr = p.a[0] * p.b[1] - p.a[1] * p.b[0];
+        const s = aa + bb;
+        if (s === 0) return "—";
+        if (Math.abs(cr) < 0.01 * s) return "linéaire";
+        const sens = (-cr > 0) ? "sens trigonométrique" : "sens horaire";   // rotation = signe de det(a, -b)
+        if (Math.abs(aa - bb) < 0.03 * s && Math.abs(ab) < 0.03 * s) return "circulaire, " + sens;
+        return "elliptique";
+      }
+      // Compression de la taille : longueur = L (1 - exp(-A / A_REF)) pour une amplitude A
+      const comp = (A, L) => L * (1 - Math.exp(-A / 0.8));
+
+      // ---- Repères écran ----
+      let WF = 0, HF = 0, sF = 1, WC = 0;
+      const toPx = (x, y) => [WF / 2 + x * sF, HF / 2 - y * sF];
+      const toWorld = (u, v) => [(u - WF / 2) / sF, (HF / 2 - v) / sF];
+
+      function fit(canvas, ctx) {
+        const r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return [r.width, r.height];
+      }
+      function resize() {
+        [WF, HF] = fit(cF, gF); sF = Math.min(WF / VIEW_W, HF / VIEW_H);
+        [WC] = fit(cC, gC);
+        draw();
+      }
+
+      function arrow(g, x0, y0, x1, y1, color, lw, head) {
+        const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
+        if (L < 0.8) return;
+        const ux = dx / L, uy = dy / L, h = Math.min(head, 0.55 * L);
+        g.strokeStyle = color; g.fillStyle = color; g.lineWidth = lw; g.lineCap = "butt";
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1 - ux * h * 0.8, y1 - uy * h * 0.8); g.stroke();
+        g.beginPath(); g.moveTo(x1, y1);
+        g.lineTo(x1 - ux * h - uy * h * 0.45, y1 - uy * h + ux * h * 0.45);
+        g.lineTo(x1 - ux * h + uy * h * 0.45, y1 - uy * h - ux * h * 0.45);
+        g.closePath(); g.fill();
+      }
+      function text(g, s, x, y, color, size, italic, align) {
+        g.fillStyle = color; g.textAlign = align || "center"; g.textBaseline = "middle";
+        g.font = (italic ? "italic " : "") + size + "px NewCM, 'Latin Modern Roman', serif";
+        g.fillText(s, x, y);
+      }
+      function ellipsePath(g, cx, cy, p, k) {               // courbe t -> k E(t), en pixels
+        g.beginPath();
+        for (let i = 0; i <= 48; i++) {
+          const e = atTime(p, 2 * Math.PI * i / 48);
+          const u = cx + k * e[0], v = cy - k * e[1];
+          if (i === 0) g.moveTo(u, v); else g.lineTo(u, v);
+        }
+      }
+      // Indice visuel : halo qui pulse jusqu'à la première interaction, flèches de déplacement
+      function drawHandle(g, u, v) {
+        if (!touched) {
+          const k = (performance.now() / 1400) % 1;
+          g.strokeStyle = `rgba(30, 107, 214, ${0.6 * (1 - k)})`; g.lineWidth = 2;
+          g.beginPath(); g.arc(u, v, 8 + 18 * k, 0, 2 * Math.PI); g.stroke();
+        }
+        if (!touched || hover || dragging) {
+          g.fillStyle = "rgba(80, 80, 80, 0.7)";
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            g.beginPath();
+            g.moveTo(u + 20 * dx, v + 20 * dy);
+            g.lineTo(u + 14 * dx - 4 * dy, v + 14 * dy + 4 * dx);
+            g.lineTo(u + 14 * dx + 4 * dy, v + 14 * dy - 4 * dx);
+            g.closePath(); g.fill();
+          }
+        }
+      }
+      function pulse() {
+        if (touched || !visible) { pulsing = false; return; }
+        if (!playing) draw();
+        requestAnimationFrame(pulse);
+      }
+      function startPulse() { if (!pulsing && !touched && visible) { pulsing = true; requestAnimationFrame(pulse); } }
+
+      function wires() {
+        return mode === 1 ? [{ x: 0, y: 0, q: Math.cos(wt), name: "" }]
+                          : [{ x: -D, y: 0, q: Math.cos(wt), name: "1" }, { x: D, y: 0, q: Math.sin(wt), name: "2" }];
+      }
+
+      function drawField() {
+        const g = gF;
+        g.clearRect(0, 0, WF, HF);
+        // axes
+        g.strokeStyle = "#dddddd"; g.lineWidth = 1;
+        const [ox, oy] = toPx(0, 0);
+        g.beginPath(); g.moveTo(0, oy); g.lineTo(WF, oy); g.moveTo(ox, 0); g.lineTo(ox, HF); g.stroke();
+
+        const W = wires();
+        // grille : ellipses (fond) puis flèches
+        const pts = [];
+        const nx = Math.floor(VIEW_W / 2 / GRID), ny = Math.floor(VIEW_H / 2 / GRID);
+        for (let i = -nx; i <= nx; i++) for (let j = -ny; j <= ny; j++) {
+          const x = i * GRID, y = j * GRID;
+          if (W.some(w => Math.hypot(x - w.x, y - w.y) < 0.3)) continue;
+          const p = phasor(x, y), A = semiMajor(p);
+          if (A === 0) continue;
+          pts.push([x, y, p, comp(A, 0.2 * sF) / A]);
+        }
+        g.strokeStyle = "rgba(90, 105, 125, 0.28)"; g.lineWidth = 1;
+        for (const [x, y, p, k] of pts) { const [u, v] = toPx(x, y); ellipsePath(g, u, v, p, k); g.stroke(); }
+        for (const [x, y, p, k] of pts) {
+          const [u, v] = toPx(x, y), e = atTime(p, wt);
+          arrow(g, u, v, u + k * e[0], v - k * e[1], "#5b6b80", 1.4, 6);
+        }
+
+        // fils
+        for (const w of W) {
+          const [u, v] = toPx(w.x, w.y), a = 0.25 + 0.75 * Math.abs(w.q);
+          g.fillStyle = w.q >= 0 ? `rgba(192, 57, 43, ${a})` : `rgba(52, 73, 94, ${a})`;
+          g.strokeStyle = "white"; g.lineWidth = 1.5;
+          g.beginPath(); g.arc(u, v, 10, 0, 2 * Math.PI); g.fill(); g.stroke();
+          text(g, w.q >= 0 ? "+" : "\u2212", u, v + 0.5, "white", 16, false);
+          const lab = mode === 1 ? "O" : "P" + (w.name === "1" ? "\u2081" : "\u2082");
+          text(g, lab, u - 16, v + 20, "#222", 17, true);
+        }
+
+        // point M : ellipse, composantes et vecteur
+        const p = phasor(M[0], M[1]), A = semiMajor(p);
+        const [mu, mv] = toPx(M[0], M[1]);
+        if (A > 0) {
+          const k = comp(A, 0.95 * sF) / A, e = atTime(p, wt);
+          g.strokeStyle = "rgba(34, 34, 34, 0.55)"; g.lineWidth = 1.4; g.setLineDash([4, 3]);
+          ellipsePath(g, mu, mv, p, k); g.stroke(); g.setLineDash([]);
+          arrow(g, mu, mv, mu + k * e[0], mv, BLUE, 2, 9);
+          arrow(g, mu, mv, mu, mv - k * e[1], ORANGE, 2, 9);
+          arrow(g, mu, mv, mu + k * e[0], mv - k * e[1], "#111111", 2.6, 12);
+        }
+        drawHandle(g, mu, mv);
+        g.fillStyle = "#111"; g.strokeStyle = "white"; g.lineWidth = 1.5;
+        g.beginPath(); g.arc(mu, mv, 5.5, 0, 2 * Math.PI); g.fill(); g.stroke();
+        // étiquette M du côté opposé au vecteur E(M,t)
+        let lx = -0.7, ly = 0.7;
+        if (A > 0) { const e = atTime(p, wt), n = Math.hypot(e[0], e[1]); if (n > 1e-9) { lx = -e[0] / n; ly = -e[1] / n; } }
+        text(g, "M", mu + 28 * lx, mv - 28 * ly, "#111", 18, true);
+        return p;
+      }
+
+      function drawComplex(p) {
+        const g = gC, S = WC;
+        g.clearRect(0, 0, S, S);
+        const c = S / 2, R = 0.8 * S / 2;
+        // phaseurs des composantes : E~x = a_x + j b_x, E~y = a_y + j b_y
+        const zx = [p.a[0], p.b[0]], zy = [p.a[1], p.b[1]];
+        const m = Math.max(Math.hypot(...zx), Math.hypot(...zy)) || 1;
+        // axes
+        g.strokeStyle = "#cccccc"; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(8, c); g.lineTo(S - 8, c); g.moveTo(c, 8); g.lineTo(c, S - 8); g.stroke();
+        text(g, "Re", S - 16, c - 12, "#777", 14, false);
+        text(g, "Im", c + 16, 16, "#777", 14, false);
+        const cw = Math.cos(wt), sw = Math.sin(wt);
+        for (const [z, col] of [[zx, BLUE], [zy, ORANGE]]) {
+          const r = Math.hypot(...z) / m * R;
+          g.strokeStyle = col; g.globalAlpha = 0.25; g.lineWidth = 1;
+          g.beginPath(); g.arc(c, c, r, 0, 2 * Math.PI); g.stroke(); g.globalAlpha = 1;
+          // z e^{j wt}
+          const re = (z[0] * cw - z[1] * sw) / m * R, im = (z[0] * sw + z[1] * cw) / m * R;
+          g.setLineDash([3, 3]); g.strokeStyle = col; g.lineWidth = 1;
+          g.beginPath(); g.moveTo(c + re, c - im); g.lineTo(c + re, c); g.stroke(); g.setLineDash([]);
+          arrow(g, c, c, c + re, c - im, col, 2.4, 10);
+          g.fillStyle = col; g.beginPath(); g.arc(c + re, c, 4.5, 0, 2 * Math.PI); g.fill();
+        }
+      }
+
+      const fmt = v => (Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(3)).replace(".", ",").replace("-", "\u2212");
+
+      function draw() {
+        if (!WF) return;
+        const p = drawField();
+        drawComplex(p);
+        const e = atTime(p, wt);
+        $("ph-t-val").textContent = wt.toFixed(2).replace(".", ",") + " rad";
+        $("ph-pol").textContent = polarisation(p);
+        $("ph-ex").textContent = fmt(e[0]);
+        $("ph-ey").textContent = fmt(e[1]);
+      }
+
+      // ---- Animation ----
+      const PERIOD_S = 6;
+      function step(ts) {
+        if (!playing) { lastTs = null; return; }
+        if (lastTs !== null) {
+          wt = (wt + 2 * Math.PI * (ts - lastTs) / 1000 / PERIOD_S) % (2 * Math.PI);
+          tSlider.value = wt;
+          draw();
+        }
+        lastTs = ts;
+        requestAnimationFrame(step);
+      }
+      playBtn.addEventListener("click", () => {
+        playing = !playing;
+        playBtn.textContent = playing ? "\u275A\u275A Pause" : "\u25B6 Lecture";
+        if (playing) requestAnimationFrame(step);
+      });
+      tSlider.addEventListener("input", () => { wt = parseFloat(tSlider.value); draw(); });
+
+      // ---- Déplacement de M ----
+      function setM(e) {
+        const r = cF.getBoundingClientRect();
+        let [x, y] = toWorld(e.clientX - r.left, e.clientY - r.top);
+        const xm = WF / 2 / sF - 0.1, ym = HF / 2 / sF - 0.1;
+        M = [Math.min(Math.max(x, -xm), xm), Math.min(Math.max(y, -ym), ym)];
+        draw();
+      }
+      cF.addEventListener("pointerdown", e => { touched = true; dragging = true; cF.setPointerCapture(e.pointerId); cF.style.cursor = "grabbing"; setM(e); });
+      cF.addEventListener("pointermove", e => {
+        if (dragging) { setM(e); return; }
+        const r = cF.getBoundingClientRect(), [mu, mv] = toPx(M[0], M[1]);
+        const near = Math.hypot(e.clientX - r.left - mu, e.clientY - r.top - mv) < 22;
+        cF.style.cursor = near ? "grab" : "crosshair";
+        if (near !== hover) { hover = near; if (!playing) draw(); }
+      });
+      const stop = () => { dragging = false; cF.style.cursor = "crosshair"; if (!playing) draw(); };
+      cF.addEventListener("pointerleave", () => { if (hover && !dragging) { hover = false; if (!playing) draw(); } });
+      if (window.IntersectionObserver) {
+        new IntersectionObserver(es => { visible = es[0].isIntersecting; startPulse(); }).observe(cF);
+      }
+      cF.addEventListener("pointerup", stop);
+      cF.addEventListener("pointercancel", stop);
+
+      if (window.ResizeObserver) { new ResizeObserver(resize).observe(cF); new ResizeObserver(resize).observe(cC); }
+      window.addEventListener("resize", resize);
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(resize);
+      resize();
+      startPulse();
+    })();
+    </script>
+    <!-- ========================================================================================= -->
