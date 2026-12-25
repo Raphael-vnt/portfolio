@@ -11,18 +11,44 @@
 
       <li class="collapsible">
         <span class="arrow"></span>
-        <a href="#1">I. Rappels de physique</a>
+        <a href="#1">I. Rappels mathématiques</a>
         <ul>
-          <li><a href="#1.1">I.1 Loi de Coulomb, force électrostatique</a></li>
-          <li><a href="#1.2">I.2 Champ électrostatique</a></li>
-          <li><a href="#1.2.1">I.2.1 Champ électrostatique créé par une charge unique</a></li>
-          <li><a href="#1.2.2">I.2.2 Champ électrostatique créé par un ensemble fini de charges</a></li>
-          <li><a href="#1.2.3">I.2.3 Champ électrostatique créé par des distributions continues</a></li>
-          <li><a href="#1.2.4">I.2.4 Visualisation du champ électrostatique</a></li>
-          <li><a href="#1.3">I.3 Champ électrique en régime harmonique</a></li>
-          <li><a href="#1.3.1">I.3.1 Exemple : fil infini dont la charge oscille</a></li>
-          <li><a href="#1.3.2">I.3.2 Exemple : deux fils en quadrature, polarisation elliptique</a></li>
-          <li><a href="#1.3.3">I.3.3 Limites de ces exemples</a></li>
+          <li><a href="#1.1">I.1 Opérateurs différentiels</a></li>
+          <li><a href="#1.2">I.2 Identités vectorielles</a></li>
+        </ul>
+      </li>
+
+      <li class="collapsible">
+        <span class="arrow"></span>
+        <a href="#2">II. Rappels de physique</a>
+        <ul>
+          <li><a href="#2.1">II.1 Loi de Coulomb, force électrostatique</a></li>
+          <li><a href="#2.2">II.2 Champ électrostatique</a></li>
+          <li><a href="#2.2.1">II.2.1 Champ électrostatique créé par une charge unique</a></li>
+          <li><a href="#2.2.2">II.2.2 Champ électrostatique créé par un ensemble fini de charges</a></li>
+          <li><a href="#2.2.3">II.2.3 Champ électrostatique créé par des distributions continues</a></li>
+          <li><a href="#2.2.4">II.2.4 Visualisation du champ électrostatique</a></li>
+          <li><a href="#2.3">II.3 Champ électrique en régime harmonique</a></li>
+          <li><a href="#2.3.1">II.3.1 Exemple : fil infini dont la charge oscille</a></li>
+          <li><a href="#2.3.2">II.3.2 Exemple : deux fils en quadrature, polarisation elliptique</a></li>
+          <li><a href="#2.3.3">II.3.3 Limites de ces exemples</a></li>
+          <li><a href="#2.4">II.4 Équations de Maxwell en régime harmonique</a></li>
+          <li><a href="#2.4.1">II.4.1 Équations de Maxwell</a></li>
+          <li><a href="#2.4.2">II.4.2 Pourquoi le régime harmonique ?</a></li>
+          <li><a href="#2.4.3">II.4.3 Équations de Maxwell en régime harmonique</a></li>
+          <li><a href="#2.4.4">II.4.4 Équations de Helmholtz</a></li>
+          <li><a href="#2.4.5">II.4.5 Exemple : champs électrique et magnétique d'une onde plane</a></li>
+        </ul>
+      </li>
+
+      <li class="collapsible">
+        <span class="arrow"></span>
+        <a href="#3">III. Représentation par spectre d'ondes planes</a>
+        <ul>
+          <li><a href="#3.1">III.1 Transformée de Fourier à deux dimensions</a></li>
+          <li><a href="#3.2">III.2 Résolution de l'équation de Helmholtz par transformée de Fourier</a></li>
+          <li><a href="#3.3">III.3 Le nombre d'onde longitudinal \(k_z\)</a></li>
+          <li><a href="#3.4">III.4 Propagation d'un plan à un autre</a></li>
         </ul>
       </li>
     </ul>
@@ -44,7 +70,7 @@
     </div>
 
     <p>
-      Cet article a pour but de présenter et mettre en évidence la méthode de représentation du spectre par ondes planes (plane wave spectrum (PWS) en anglais)
+      Cet article a pour but de présenter et mettre en évidence la méthode de représentation du spectre par ondes planes : plane wave spectrum (PWS)
       à destination d'un public n'ayant peu, voire pas, de bases en électromagnétisme.
       La PWS est une méthode physique puissante permettant d'exprimer un champ électromagnétique arbitraire comme une superposition continue 
       d'ondes planes élémentaires se propageant dans différentes directions. 
@@ -57,8 +83,79 @@
 
     
 
-    <h2 id="1">I. Rappels de physique</h2>
-    <h3 id="1.1">I.1 Loi de Coulomb, force électrostatique </h3>
+    <h2 id="1">I. Rappels mathématiques</h2>
+    <h3 id="1.1">I.1 Opérateurs différentiels</h3>
+
+    <p>
+      On se place dans \(\mathbb{R}^3\), muni d'une base orthonormée \((\vec{e}_x, \vec{e}_y, \vec{e}_z)\), et on note \((x, y, z)\) les coordonnées cartésiennes d'un point \(M\).
+      Soit \(f : \mathbb{R}^3 \to \mathbb{R}\) un champ scalaire et \(\mathbf{A} = A_x \, \vec{e}_x + A_y \, \vec{e}_y + A_z \, \vec{e}_z\) un champ de vecteurs, tous deux de classe \(\mathcal{C}^2\).
+      On note \(\partial_x = \partial / \partial x\) la dérivée partielle par rapport à \(x\) (de même pour \(y\) et \(z\)), et \(\nabla = \partial_x \, \vec{e}_x + \partial_y \, \vec{e}_y + \partial_z \, \vec{e}_z\)
+      l'opérateur <i>nabla</i>.
+    </p>
+
+    <p>
+      <b>Gradient.</b> Le gradient de \(f\) est le champ de vecteurs
+      \[
+        \nabla f = \partial_x f \, \vec{e}_x + \partial_y f \, \vec{e}_y + \partial_z f \, \vec{e}_z \, . \tag{1}
+      \]
+      En chaque point, il est dirigé dans la direction où \(f\) croît le plus vite, et sa norme est le taux de croissance de \(f\) dans cette direction.
+    </p>
+
+    <p>
+      <b>Divergence.</b> La divergence de \(\mathbf{A}\) est le champ scalaire
+      \[
+        \nabla \cdot \mathbf{A} = \partial_x A_x + \partial_y A_y + \partial_z A_z \, . \tag{2}
+      \]
+      Elle mesure le flux de \(\mathbf{A}\) sortant d'un petit volume autour de \(M\), par unité de volume : elle est positive là où le champ « diverge » (une source),
+      négative là où il converge (un puits).
+    </p>
+
+    <p>
+      <b>Rotationnel.</b> Le rotationnel de \(\mathbf{A}\) est le champ de vecteurs
+      \[
+        \nabla \times \mathbf{A} = (\partial_y A_z - \partial_z A_y) \, \vec{e}_x + (\partial_z A_x - \partial_x A_z) \, \vec{e}_y + (\partial_x A_y - \partial_y A_x) \, \vec{e}_z \, . \tag{3}
+      \]
+      Il mesure la tendance de \(\mathbf{A}\) à tourner autour de \(M\) : sa composante selon un vecteur unitaire \(\vec{n}\) est la circulation de \(\mathbf{A}\) le long d'un petit contour
+      orthogonal à \(\vec{n}\), par unité de surface.
+    </p>
+
+    <p>
+      <b>Laplacien.</b> Le laplacien scalaire de \(f\) est la divergence de son gradient, et le laplacien vectoriel de \(\mathbf{A}\) s'obtient, en coordonnées cartésiennes,
+      en appliquant le laplacien scalaire à chaque composante :
+      \[
+        \begin{aligned}
+          \Delta f &= \nabla \cdot (\nabla f) \\
+                   &= \partial_x^2 f + \partial_y^2 f + \partial_z^2 f \, , \\
+          \Delta \mathbf{A} &= \Delta A_x \, \vec{e}_x + \Delta A_y \, \vec{e}_y + \Delta A_z \, \vec{e}_z \, .
+        \end{aligned} \tag{4}
+      \]
+    </p>
+
+    <p>
+      Ces opérateurs s'étendent sans changement aux champs à valeurs complexes (\(f : \mathbb{R}^3 \to \mathbb{C}\), \(\mathbf{A} : \mathbb{R}^3 \to \mathbb{C}^3\)), en les appliquant
+      séparément aux parties réelle et imaginaire. C'est le cas des phaseurs utilisés à partir de II.3.
+    </p>
+
+    <h3 id="1.2">I.2 Identités vectorielles</h3>
+
+    <p>
+      Ces opérateurs vérifient de nombreuses identités, recensées sur la page Wikipédia
+      <a href="https://fr.wikipedia.org/wiki/Identit%C3%A9s_vectorielles" target="_blank" rel="noopener">Identités vectorielles</a>.
+      Trois d'entre elles servent dans la suite : pour \(f\) et \(\mathbf{A}\) de classe \(\mathcal{C}^2\),
+      \[
+        \begin{aligned}
+          \nabla \times (\nabla f) &= \mathbf{0} \, , \\
+          \nabla \cdot (\nabla \times \mathbf{A}) &= 0 \, , \\
+          \nabla \times (\nabla \times \mathbf{A}) &= \nabla (\nabla \cdot \mathbf{A}) - \Delta \mathbf{A} \, .
+        \end{aligned} \tag{5}
+      \]
+      Les deux premières (le rotationnel d'un gradient et la divergence d'un rotationnel sont nuls) découlent du théorème de Schwarz, qui assure l'égalité des dérivées
+      croisées, par exemple \(\partial_x \partial_y f = \partial_y \partial_x f\). La troisième, dite du <i>double rotationnel</i>, se vérifie en développant les deux membres
+      composante par composante en coordonnées cartésiennes.
+    </p>
+
+    <h2 id="2">II. Rappels de physique</h2>
+    <h3 id="2.1">II.1 Loi de Coulomb, force électrostatique </h3>
 
     <p>
       Rappelons dans un premier temps que l'interaction électromagnétique est une des quatre interactions fondamentales régissant les phénomènes 
@@ -106,7 +203,7 @@
       La <b>loi de Coulomb</b> décrit la force de liaison électrique qui s'exerce entre deux particules chargées et immobiles. <br>
       On note \( \vec{F}_{1/2} \) la force exercée (\(\text{N})\) par la charge 1 sur la charge 2 et qu'on exprime :
       \[
-          \vec{F}_{1/2} = \cfrac{q_1 q_2}{4 \pi \, \epsilon_0 \, d^2 } \, \vec{u}_{1/2} \, ,
+          \vec{F}_{1/2} = \cfrac{q_1 q_2}{4 \pi \, \epsilon_0 \, d^2 } \, \vec{u}_{1/2} \, , \tag{6}
       \] 
     </p>
 
@@ -139,7 +236,7 @@
       <figcaption> <strong>Figure 1.</strong> Attraction ou répulsion des charges</figcaption>
     </figure>
 
-    <h3 id="1.2">I.2 Champ électrostatique</h3>
+    <h3 id="2.2">II.2 Champ électrostatique</h3>
 
     <p>
       Le champ électrostatique \(\vec{E}\) en un point de l'espace indique la direction et le sens de la force \(\vec{F}\) que subirait une particule
@@ -147,14 +244,14 @@
 
     </p>
 
-    <h4 id="1.2.1">I.2.1 Champ électrostatique créé par une charge unique</h4>
+    <h4 id="2.2.1">II.2.1 Champ électrostatique créé par une charge unique</h4>
 
     <p>
       La présence d'une seule particule \(q_1\) dans un espace \(\mathbb{R}^d\) suffit à entraîner un champ électrostatique. On suppose une charge \(q_1\) située en un point \(P\). Au point \(M\)
       le champ vaut  : 
 
       \[
-        \vec{E}(M) = \cfrac{q_1}{4 \pi \,  \epsilon_0 \,  \lVert \overrightarrow{PM} \rVert^2 } \vec{u} \,,
+        \vec{E}(M) = \cfrac{q_1}{4 \pi \,  \epsilon_0 \,  \lVert \overrightarrow{PM} \rVert^2 } \vec{u} \,, \tag{7}
       \]
     </p>
 
@@ -189,7 +286,7 @@
       <figcaption><strong>Figure 2.</strong> Champ électrostatique \(\vec{E}(M)\) dans \( \mathbb{R}^2\) créé par une charge \(q_1 > 0\) en \(P\)</figcaption>
     </figure>
 
-    <h4 id="1.2.2">I.2.2 Champ électrostatique créé par un ensemble fini de charges</h4>
+    <h4 id="2.2.2">II.2.2 Champ électrostatique créé par un ensemble fini de charges</h4>
 
     <p>
       On définit une distribution discrète de charges comme un ensemble fini de charges ponctuelles dans l'espace.
@@ -199,11 +296,14 @@
       <b>Le théorème de superposition</b> affirme que, pour un ensemble de \(N\) charges \(q_1, \dots, q_N\), le champ électrostatique total \(\vec{E}\) est la somme vectorielle
       des champs électrostatiques \(\vec{E}_i\) créés par chacune des charges prises individuellement. Pour chaque charge \(q_i\) placée en \(P_i\), le champ total vaut alors au point \(M\) :
       \[
-        \vec{E}(M) = \sum_{i=1}^{N} \vec{E}_i(M) = \sum_{i=1}^{N} \cfrac{q_i}{4 \pi \, \epsilon_0 \, \lVert \overrightarrow{P_iM} \rVert_2^2 } \, \cfrac{\overrightarrow{P_iM}}{\lVert \overrightarrow{P_iM} \rVert_2} \, .
+        \begin{aligned}
+          \vec{E}(M) &= \sum_{i=1}^{N} \vec{E}_i(M) \\
+                     &= \sum_{i=1}^{N} \cfrac{q_i}{4 \pi \, \epsilon_0 \, \lVert \overrightarrow{P_iM} \rVert_2^2 } \, \cfrac{\overrightarrow{P_iM}}{\lVert \overrightarrow{P_iM} \rVert_2} \, .
+        \end{aligned} \tag{8}
       \]
     </p>
 
-    <h4 id="1.2.3">I.2.3 Champ électrostatique créé par des distributions continues</h4>
+    <h4 id="2.2.3">II.2.3 Champ électrostatique créé par des distributions continues</h4>
 
     <p>
       Dans le cas continu, on suppose que les charges électriques sont infiniment proches les unes des autres. On utilise généralement 3 types de distributions continues :
@@ -228,14 +328,17 @@
       Notons \(\mathcal{X}\) l'ensemble (ligne, surface ou volume) qui porte les charges. Chaque portion élémentaire de \(\mathcal{X}\) centrée en un point \(P \in \mathcal{X}\)
       porte la charge \(\text{d}q\) et crée en un point \(M \notin \mathcal{X}\) un champ élémentaire \(\text{d}\vec{E}(M)\), donné par la formule du champ d'une charge ponctuelle :
       \[
-        \text{d}\vec{E}(M) = \cfrac{\text{d}q}{4 \pi \, \epsilon_0 \, \lVert \overrightarrow{PM} \rVert_2^2} \, \cfrac{\overrightarrow{PM}}{\lVert \overrightarrow{PM} \rVert_2} \, .
+        \text{d}\vec{E}(M) = \cfrac{\text{d}q}{4 \pi \, \epsilon_0 \, \lVert \overrightarrow{PM} \rVert_2^2} \, \cfrac{\overrightarrow{PM}}{\lVert \overrightarrow{PM} \rVert_2} \, . \tag{9}
       \]
     </p>
 
     <p>
       Par le théorème de superposition, le champ total en \(M\) s'obtient en sommant les contributions de toutes les portions élémentaires de \(\mathcal{X}\) :
       \[
-        \vec{E}(M) = \int_{P \in \mathcal{X}} \text{d}\vec{E}(M) = \int_{P \in \mathcal{X}} \cfrac{\text{d}q}{4 \pi \, \epsilon_0 \, \lVert \overrightarrow{PM} \rVert_2^2} \, \cfrac{\overrightarrow{PM}}{\lVert \overrightarrow{PM} \rVert_2} \, ,
+        \begin{aligned}
+          \vec{E}(M) &= \int_{P \in \mathcal{X}} \text{d}\vec{E}(M) \\
+                     &= \int_{P \in \mathcal{X}} \cfrac{\text{d}q}{4 \pi \, \epsilon_0 \, \lVert \overrightarrow{PM} \rVert_2^2} \, \cfrac{\overrightarrow{PM}}{\lVert \overrightarrow{PM} \rVert_2} \, ,
+        \end{aligned} \tag{10}
       \]
       où \(\text{d}q = \lambda \, \text{d}l\), \(\sigma \, \text{d}S\) ou \(\rho \, \text{d}V\) selon le type de distribution.
     </p>
@@ -248,26 +351,26 @@
 
     {% include "pws_widget_dE.html" %}
 
-    <h4 id="1.2.4">I.2.4 Visualisation du champ électrostatique</h4>
+    <h4 id="2.2.4">II.2.4 Visualisation du champ électrostatique</h4>
 
     <p>
       On reprend l'exemple de la figure 3 : le fil \(\mathcal{C} = \{ (x, \, A \sin x) \, : \, x \in [-2\pi, 2\pi] \}\), avec \(A = 1,2\), porte une densité linéique
-      de charge \(\lambda > 0\) uniforme. On travaille en unités arbitraires (\(\frac{1}{4 \pi \epsilon_0} = 1\), \(\lambda = 1\)). Le champ est calculé numériquement
+      de charge \(\lambda > 0\) uniforme. On travaille via les valeurs de références suivantes : (\\frac{1}{4 \pi \epsilon_0} = 1\), \(\lambda = 1\). Le champ est calculé numériquement
       en découpant \(\mathcal{C}\) en \(n = 4000\) segments de milieux \(P_1, \dots, P_n\) et de longueurs \(\Delta l_1, \dots, \Delta l_n\) :
       \[
-        \vec{E}(M) \approx \sum_{k=1}^{n} \cfrac{\lambda \, \Delta l_k}{4 \pi \, \epsilon_0 \, \lVert \overrightarrow{P_kM} \rVert_2^2} \, \cfrac{\overrightarrow{P_kM}}{\lVert \overrightarrow{P_kM} \rVert_2} \, .
+        \vec{E}(M) \approx \sum_{k=1}^{n} \cfrac{\lambda \, \Delta l_k}{4 \pi \, \epsilon_0 \, \lVert \overrightarrow{P_kM} \rVert_2^2} \, \cfrac{\overrightarrow{P_kM}}{\lVert \overrightarrow{P_kM} \rVert_2} \, . \tag{11}
       \]
     </p>
 
     <p>
       <b>Lignes de champ.</b> Une ligne de champ est une courbe tangente en chacun de ses points au champ \(\vec{E}\), orientée dans le sens de \(\vec{E}\).
-      Comme \(\lambda > 0\), les lignes de champ partent du fil et s'en éloignent. Sur la figure 4, elles sont toutes tracées avec la même épaisseur ;
-      la norme \(\lVert \vec{E}(M) \rVert_2\) est donnée par la couleur, sur une échelle logarithmique, car elle diverge lorsque \(M\) s'approche de \(\mathcal{C}\).
+      Comme \(\lambda > 0\), les lignes de champ partent du fil et s'en éloignent. Ci-dessous dans la figure 4,
+      la norme \(\lVert \vec{E}(M) \rVert_2\) est donnée par la couleur à échelle logarithmique. Cette dernière diverge lorsque \(M\) s'approche de \(\mathcal{C}\).
     </p>
 
     <figure style="text-align:center;">
       <img src="{{ url_for('static', filename='images/PWS/lignes_de_champ.png') }}" alt="lignes_de_champ" width="850">
-      <figcaption><strong>Figure 4.</strong> Lignes de champ du fil sinusoïdal \(\mathcal{C}\) uniformément chargé (\(\lambda > 0\)), colorées selon \(\lVert \vec{E}(M) \rVert_2\)</figcaption>
+      <figcaption><strong>Figure 4.</strong> Lignes de champ du fil sinusoïdal \(\mathcal{C}\) uniformément chargé (\(\lambda > 0\))</figcaption>
     </figure>
 
     <p>
@@ -299,7 +402,7 @@
       </li>
     </ul>
 
-    <h3 id="1.3">I.3 Champ électrique en régime harmonique</h3>
+    <h3 id="2.3">II.3 Champ électrique en régime harmonique</h3>
 
     <p>
       Par la suite, on notera indifféremment \( \vec{E} = \mathbf{E} \) un champ électrique. Contrairement au champ électrostatique, un champ électrique peut dépendre
@@ -315,7 +418,7 @@
         \begin{aligned}
           \mathbf{E}(M, t) &= \sum_{i=1}^{d} E_{s,i}(M) \cos\bigl(\omega t + \phi_i(M)\bigr) \, \vec{e}_i \\
                            &= \operatorname{Re}\left\{ \left( \sum_{i=1}^{d} E_{s,i}(M)\, e^{j \phi_i(M)} \, \vec{e}_i \right) e^{j \omega t} \right\},
-        \end{aligned}
+        \end{aligned} \tag{12}
       \]
       où, pour tout \(i \in \{1, \dots, d\}\) :
     </p>
@@ -335,11 +438,14 @@
     <p>
       On note
       \[
-        \tilde{\mathbf{E}}(M) = \sum_{i=1}^{d} \tilde{E}_i(M) \, \vec{e}_i \, , \qquad \tilde{E}_i(M) = E_{s,i}(M)\, e^{j \phi_i(M)} \, ,
+        \begin{aligned}
+          \tilde{\mathbf{E}}(M) &= \sum_{i=1}^{d} \tilde{E}_i(M) \, \vec{e}_i \, , \\
+          \tilde{E}_i(M) &= E_{s,i}(M)\, e^{j \phi_i(M)} \, ,
+        \end{aligned} \tag{13}
       \]
       le <i>phaseur</i> du champ en \(M\), de sorte que \( \mathbf{E}(M,t) = \operatorname{Re}\{ \tilde{\mathbf{E}}(M) \, e^{j \omega t} \} \).
-      Le phaseur est un <b>vecteur complexe</b> \(\tilde{\mathbf{E}}(M) \in \mathbb{C}^d\), indépendant du temps : pour chaque composante, le module donne l'amplitude,
-      \( \lvert \tilde{E}_i(M) \rvert = E_{s,i}(M) \), et l'argument donne la phase, \( \arg \tilde{E}_i(M) = \phi_i(M) \).
+      Le phaseur est un <b>vecteur complexe</b> \(\tilde{\mathbf{E}}(M) \in \mathbb{C}^d\), indépendant du temps : pour chaque composante, le module donne l'amplitude via
+      \( \lvert \tilde{E}_i(M) \rvert = E_{s,i}(M) \), et l'argument donne la phase via \( \arg \tilde{E}_i(M) = \phi_i(M) \).
     </p>
 
     <p>
@@ -357,14 +463,14 @@
             &= \tilde{\mathbf{E}}_R(M) \cos(\omega t) + j \, \tilde{\mathbf{E}}_R(M) \sin(\omega t) + j \, \tilde{\mathbf{E}}_I(M) \cos(\omega t) + j^2 \, \tilde{\mathbf{E}}_I(M) \sin(\omega t) \\
             &= \underbrace{\bigl( \tilde{\mathbf{E}}_R(M) \cos(\omega t) - \tilde{\mathbf{E}}_I(M) \sin(\omega t) \bigr)}_{\in \, \mathbb{R}^d}
                + j \, \underbrace{\bigl( \tilde{\mathbf{E}}_R(M) \sin(\omega t) + \tilde{\mathbf{E}}_I(M) \cos(\omega t) \bigr)}_{\in \, \mathbb{R}^d} \, .
-        \end{aligned}
+        \end{aligned} \tag{14}
       \]
       Les deux termes entre parenthèses sont des vecteurs réels, puisque \(\tilde{\mathbf{E}}_R(M)\), \(\tilde{\mathbf{E}}_I(M)\), \(\cos(\omega t)\) et \(\sin(\omega t)\) le sont.
       La partie réelle est donc le premier, et la définition \(\mathbf{E}(M,t) = \operatorname{Re}\{ \tilde{\mathbf{E}}(M) \, e^{j \omega t} \}\) donne :
       \[
-        \mathbf{E}(M,t) = \tilde{\mathbf{E}}_R(M) \cos(\omega t) - \tilde{\mathbf{E}}_I(M) \sin(\omega t) \, ,
+        \mathbf{E}(M,t) = \tilde{\mathbf{E}}_R(M) \cos(\omega t) - \tilde{\mathbf{E}}_I(M) \sin(\omega t) \, , \tag{15}
       \]
-      donc, au cours d'une période \(T = 2\pi / \omega\), l'extrémité de \(\mathbf{E}(M,t)\) décrit une ellipse (éventuellement dégénérée) dont \(\tilde{\mathbf{E}}_R(M)\)
+      donc, au cours d'une période \(T = 2\pi / \omega\), l'extrémité de \(\mathbf{E}(M,t)\) décrit une ellipse dont \(\tilde{\mathbf{E}}_R(M)\)
       et \(\tilde{\mathbf{E}}_I(M)\) sont deux demi-diamètres conjugués. On distingue trois cas :
     </p>
 
@@ -380,15 +486,17 @@
       </li>
     </ul>
 
-    <h4 id="1.3.1">I.3.1 Exemple : fil infini dont la charge oscille</h4>
+    <h4 id="2.3.1">II.3.1 Exemple : fil infini dont la charge oscille</h4>
 
     <p>
       Plaçons-nous dans le plan \(\mathbb{R}^2\), muni d'un repère orthonormé \((O, \vec{e}_x, \vec{e}_y)\), et notons \((x, y)\) les coordonnées du point \(M\).
       Un fil rectiligne infini, normal au plan et passant par \(O\), porte une densité linéique de charge uniforme \(\lambda_0\).
-      En intégrant les champs élémentaires \(\text{d}\vec{E}\) le long du fil (voir I.2.3), on obtient le champ électrostatique qu'il crée en \(M \neq O\) :
+      En intégrant les champs élémentaires \(\text{d}\vec{E}\) le long du fil (voir II.2.3), on obtient le champ électrostatique qu'il crée en \(M \neq O\) :
       \[
-        \mathbf{E}_0(M) = \cfrac{\lambda_0}{2 \pi \, \epsilon_0} \, \cfrac{x \, \vec{e}_x + y \, \vec{e}_y}{x^2 + y^2}
-                       = \cfrac{\lambda_0}{2 \pi \, \epsilon_0 \, \lVert \overrightarrow{OM} \rVert} \, \cfrac{\overrightarrow{OM}}{\lVert \overrightarrow{OM} \rVert} \, .
+        \begin{aligned}
+          \mathbf{E}_0(M) &= \cfrac{\lambda_0}{2 \pi \, \epsilon_0} \, \cfrac{x \, \vec{e}_x + y \, \vec{e}_y}{x^2 + y^2} \\
+                          &= \cfrac{\lambda_0}{2 \pi \, \epsilon_0 \, \lVert \overrightarrow{OM} \rVert} \, \cfrac{\overrightarrow{OM}}{\lVert \overrightarrow{OM} \rVert} \, .
+        \end{aligned} \tag{16}
       \]
       C'est un champ réel, indépendant du temps, radial, qui décroît en \(1 / \lVert \overrightarrow{OM} \rVert\) (et non en \(1 / \lVert \overrightarrow{OM} \rVert^2\) comme pour une charge ponctuelle).
     </p>
@@ -396,9 +504,9 @@
     <p>
       <b>Dépendance temporelle.</b> On fait maintenant osciller la charge du fil : \(\lambda(t) = \lambda_0 \cos(\omega t + \phi)\), avec \(\phi \in \, ]-\pi, \pi]\).
       On se place en <i>régime quasi-statique</i>, c'est-à-dire à des distances \(\lVert \overrightarrow{OM} \rVert \ll c / \omega\), où \(c\) est la vitesse de la lumière dans le vide
-      (justification en I.3.3). Le champ suit alors la charge instantanément :
+      (justification en II.3.3). Le champ suit alors la charge instantanément :
       \[
-        \mathbf{E}(M,t) = \mathbf{E}_0(M) \cos(\omega t + \phi) \, .
+        \mathbf{E}(M,t) = \mathbf{E}_0(M) \cos(\omega t + \phi) \, . \tag{17}
       \]
       La structure spatiale est inchangée : en chaque point, \(\mathbf{E}(M,t)\) reste porté par la droite \((OM)\), et sa composante selon \(\overrightarrow{OM} / \lVert \overrightarrow{OM} \rVert\)
       oscille entre \(-\lVert \mathbf{E}_0(M) \rVert\) et \(+\lVert \mathbf{E}_0(M) \rVert\) : le champ change de sens deux fois par période.
@@ -408,7 +516,12 @@
       <b>Phaseur.</b> On écrit \(\cos(\omega t + \phi) = \operatorname{Re}\{ e^{j \phi} e^{j \omega t} \}\) et, comme \(\mathbf{E}_0(M)\) est réel,
       \( \mathbf{E}(M,t) = \operatorname{Re}\{ \mathbf{E}_0(M) \, e^{j \phi} \, e^{j \omega t} \} \), d'où :
       \[
-        \boxed{ \tilde{\mathbf{E}}(M) = \mathbf{E}_0(M) \, e^{j \phi} = \cfrac{\lambda_0 \, e^{j \phi}}{2 \pi \, \epsilon_0} \, \cfrac{x \, \vec{e}_x + y \, \vec{e}_y}{x^2 + y^2} }
+        \boxed{
+          \begin{aligned}
+            \tilde{\mathbf{E}}(M) &= \mathbf{E}_0(M) \, e^{j \phi} \\
+                                  &= \cfrac{\lambda_0 \, e^{j \phi}}{2 \pi \, \epsilon_0} \, \cfrac{x \, \vec{e}_x + y \, \vec{e}_y}{x^2 + y^2}
+          \end{aligned}
+        } \tag{18}
       \]
     </p>
 
@@ -431,22 +544,29 @@
 
     {% with ph_mode = 1 %}{% include "pws_widget_phaseur.html" %}{% endwith %}
 
-    <h4 id="1.3.2">I.3.2 Exemple : deux fils en quadrature, polarisation elliptique</h4>
+    <h4 id="2.3.2">II.3.2 Exemple : deux fils en quadrature, polarisation elliptique</h4>
 
     <p>
       On considère deux fils infinis parallèles, perpendiculaires au plan et  passant respectivement par \(P_1 = (-d, 0)\) et \(P_2 = (d, 0)\), avec \(d > 0\).
       Ils sont alimentés en quadrature i.e avec un déphasage de \(\pi / 2\) :
       \[
-        \lambda_1(t) = \lambda_0 \cos(\omega t) = \operatorname{Re}\{ e^{j \omega t} \} \, \lambda_0 \, , \qquad
-        \lambda_2(t) = \lambda_0 \sin(\omega t) = \operatorname{Re}\{ -j \, e^{j \omega t} \} \, \lambda_0 \, .
+        \begin{aligned}
+          \lambda_1(t) &= \lambda_0 \cos(\omega t) \\
+                       &= \operatorname{Re}\{ \lambda_0 \, e^{j \omega t} \} \, , \\
+          \lambda_2(t) &= \lambda_0 \sin(\omega t) \\
+                       &= \operatorname{Re}\{ -j \, \lambda_0 \, e^{j \omega t} \} \, .
+        \end{aligned} \tag{19}
       \]
       Notons, pour \(k \in \{1, 2\}\), \(\mathbf{E}_k\) le champ électrostatique que créerait le fil \(k\) s'il portait la densité \(\lambda_0\) :
       \[
-        \mathbf{E}_k(M) = \cfrac{\lambda_0}{2 \pi \, \epsilon_0} \, \cfrac{\overrightarrow{P_kM}}{\lVert \overrightarrow{P_kM} \rVert^2} \, , \qquad M \notin \{P_1, P_2\} \, .
+        \mathbf{E}_k(M) = \cfrac{\lambda_0}{2 \pi \, \epsilon_0} \, \cfrac{\overrightarrow{P_kM}}{\lVert \overrightarrow{P_kM} \rVert^2} \, , \qquad M \notin \{P_1, P_2\} \, . \tag{20}
       \]
       Par superposition et toujours en régime quasi-statique, le phaseur du champ total et le champ réel valent :
       \[
-        \tilde{\mathbf{E}}(M) = \mathbf{E}_1(M) - j \, \mathbf{E}_2(M) \, , \qquad \mathbf{E}(M,t) = \mathbf{E}_1(M) \cos(\omega t) + \mathbf{E}_2(M) \sin(\omega t) \, .
+        \begin{aligned}
+          \tilde{\mathbf{E}}(M) &= \mathbf{E}_1(M) - j \, \mathbf{E}_2(M) \, , \\
+          \mathbf{E}(M,t) &= \mathbf{E}_1(M) \cos(\omega t) + \mathbf{E}_2(M) \sin(\omega t) \, .
+        \end{aligned} \tag{21}
       \]
       Cette fois, \(\tilde{\mathbf{E}}_R(M) = \mathbf{E}_1(M)\) et \(\tilde{\mathbf{E}}_I(M) = -\mathbf{E}_2(M)\) : la polarisation en \(M\) dépend de la position relative de \(\mathbf{E}_1(M)\) et \(\mathbf{E}_2(M)\).
     </p>
@@ -467,9 +587,11 @@
       <li>
         <b>Sens de rotation.</b> Comme \(\mathbf{E}(M, 0) = \mathbf{E}_1(M)\) et \(\mathbf{E}(M, T/4) = \mathbf{E}_2(M)\), le sens de parcours de l'ellipse est donné par le signe de
         \[
-          \det\bigl(\mathbf{E}_1(M), \mathbf{E}_2(M)\bigr) = \left( \cfrac{\lambda_0}{2 \pi \, \epsilon_0} \right)^2 \cfrac{(x + d) \, y - y \, (x - d)}{\lVert \overrightarrow{P_1M} \rVert^2 \, \lVert \overrightarrow{P_2M} \rVert^2}
-          = \left( \cfrac{\lambda_0}{2 \pi \, \epsilon_0} \right)^2 \cfrac{2 d y}{\lVert \overrightarrow{P_1M} \rVert^2 \, \lVert \overrightarrow{P_2M} \rVert^2} \, ,
-        \]
+        \begin{aligned}
+          \det\bigl(\mathbf{E}_1(M), \mathbf{E}_2(M)\bigr) &= \left( \cfrac{\lambda_0}{2 \pi \, \epsilon_0} \right)^2 \cfrac{(x + d) \, y - y \, (x - d)}{\lVert \overrightarrow{P_1M} \rVert^2 \, \lVert \overrightarrow{P_2M} \rVert^2} \\
+                                                          &= \left( \cfrac{\lambda_0}{2 \pi \, \epsilon_0} \right)^2 \cfrac{2 d y}{\lVert \overrightarrow{P_1M} \rVert^2 \, \lVert \overrightarrow{P_2M} \rVert^2} \, ,
+        \end{aligned} \tag{22}
+      \]
         soit le sens trigonométrique pour \(y > 0\) et le sens horaire pour \(y < 0\).
       </li>
     </ul>
@@ -485,7 +607,7 @@
 
     {% with ph_mode = 2 %}{% include "pws_widget_phaseur.html" %}{% endwith %}
 
-    <h4 id="1.3.3">I.3.3 Limites de ces exemples</h4>
+    <h4 id="2.3.3">II.3.3 Limites de ces exemples</h4>
 
     <p>
       Le champ \(\mathbf{E}_0(M) \cos(\omega t + \phi)\) n'est pas une solution exacte des équations de Maxwell, pour deux raisons.
@@ -509,6 +631,592 @@
 
     <p>
       Ces exemples servent à illustrer le formalisme des phaseurs. Les solutions qui se propagent réellement, en particulier les ondes planes, sont l'objet de la suite.
+    </p>
+
+    <h3 id="2.4">II.4 Équations de Maxwell en régime harmonique</h3>
+
+    <p>
+      Les exemples de la section II.3 reposaient sur une approximation quasi-statique. Pour décrire des champs qui se propagent, il faut partir des équations de Maxwell.
+      Cette section les présente, explique pourquoi on les étudie en régime harmonique, puis en déduit l'équation de Helmholtz, qui régit le champ électrique dans un milieu à pertes.
+    </p>
+
+    <h4 id="2.4.1">II.4.1 Équations de Maxwell</h4>
+
+    <p>
+      On se place désormais dans \(\mathbb{R}^3\), muni d'une base orthonormée \((\vec{e}_x, \vec{e}_y, \vec{e}_z)\). En tout point \(M \in \mathbb{R}^3\) et à tout instant \(t \in \mathbb{R}\), on considère :
+    </p>
+
+    <ul>
+      <li>\(\mathbf{E}(M,t)\) le champ électrique, en \(\text{V}.\text{m}^{-1}\) ;</li>
+      <li>\(\mathbf{H}(M,t)\) le champ magnétique, en \(\text{A}.\text{m}^{-1}\) ;</li>
+      <li>\(\mathbf{D}(M,t)\) le champ de déplacement électrique (ou induction électrique), en \(\text{C}.\text{m}^{-2}\) ;</li>
+      <li>\(\mathbf{B}(M,t)\) l'induction magnétique, en tesla (\(\text{T}\)) ;</li>
+      <li>\(\rho(M,t)\) la densité volumique de charges libres, en \(\text{C}.\text{m}^{-3}\) ;</li>
+      <li>\(\mathbf{J}(M,t)\) la densité volumique de courant, en \(\text{A}.\text{m}^{-2}\).</li>
+    </ul>
+
+    <p>
+      Avec les opérateurs différentiels définis en I.1, les <b>équations de Maxwell</b> s'écrivent, sous forme locale :
+      \[
+        \begin{aligned}
+          \nabla \cdot \mathbf{D} &= \rho                                   && \text{(Maxwell–Gauss)} \\
+          \nabla \cdot \mathbf{B} &= 0                                      && \text{(Maxwell–Thomson)} \\
+          \nabla \times \mathbf{E} &= - \partial_t \mathbf{B}               && \text{(Maxwell–Faraday)} \\
+          \nabla \times \mathbf{H} &= \mathbf{J} + \partial_t \mathbf{D}    && \text{(Maxwell–Ampère)}
+        \end{aligned} \tag{23}
+      \]
+    </p>
+
+    <p>
+      En prenant la divergence de l'équation de Maxwell–Ampère (la divergence d'un rotationnel est nulle) et en utilisant Maxwell–Gauss, on retrouve la conservation de la charge,
+      \(\partial_t \rho + \nabla \cdot \mathbf{J} = 0\), déjà rencontrée en II.3.3.
+    </p>
+
+    <p>
+      Ces équations ne suffisent pas : il faut les compléter par des <b>relations constitutives</b>, qui décrivent la réponse du milieu. On considère dans toute la suite un milieu
+      <i>linéaire, homogène et isotrope</i>, pour lequel :
+      \[
+        \begin{aligned}
+          \mathbf{D} &= \epsilon \, \mathbf{E} \, , \\
+          \mathbf{B} &= \mu \, \mathbf{H} \, , \\
+          \mathbf{J} &= \mathbf{J}_s + \sigma \, \mathbf{E} \, ,
+        \end{aligned} \tag{24}
+      \]
+      où :
+    </p>
+
+    <ul>
+      <li>
+        \(\epsilon = \epsilon_0 \, \epsilon_r\) est la permittivité du milieu, en \(\text{F}.\text{m}^{-1}\), et \(\epsilon_r\) sa permittivité relative ;
+      </li>
+      <li>
+        \(\mu = \mu_0 \, \mu_r\) est sa perméabilité, en \(\text{H}.\text{m}^{-1}\), avec \(\mu_0 \approx 1,257 \times 10^{-6} \, \text{H}.\text{m}^{-1}\) la perméabilité du vide
+        et \(\mu_r\) la perméabilité relative ;
+      </li>
+      <li>
+        \(\sigma \geq 0\) est sa conductivité, en \(\text{S}.\text{m}^{-1}\) : le terme \(\sigma \, \mathbf{E}\) est le courant de conduction (loi d'Ohm locale) ;
+      </li>
+      <li>
+        \(\mathbf{J}_s\) est la densité de courant imposée par les sources, par exemple le courant qui alimente une antenne.
+      </li>
+    </ul>
+
+    <p>
+      Dans le vide, \(\epsilon = \epsilon_0\), \(\mu = \mu_0\), \(\sigma = 0\), et la vitesse de la lumière vaut \(c = 1 / \sqrt{\epsilon_0 \, \mu_0} \approx 2,998 \times 10^{8} \, \text{m}.\text{s}^{-1}\).
+    </p>
+
+    <h4 id="2.4.2">II.4.2 Pourquoi le régime harmonique ?</h4>
+
+    <p>
+      Lorsqu'on étudie le champ rayonné par une antenne alimentée par un générateur, on se place presque toujours en régime harmonique, pour trois raisons.
+    </p>
+
+    <ul>
+      <li>
+        <b>Les signaux réels sont quasi sinusoïdaux.</b> Un émetteur produit une porteuse de fréquence \(f_0\), modulée par l'information à transmettre. La bande occupée par
+        la modulation est en général très étroite devant \(f_0\) : un canal Wi-Fi de \(20 \, \text{MHz}\) autour de \(2,4 \, \text{GHz}\) en représente moins de \(1 \, \%\).
+        À l'échelle d'une période, le signal est donc une sinusoïde de fréquence \(f_0\), dont l'amplitude et la phase varient lentement.
+      </li>
+      <li>
+        <b>Les équations sont linéaires.</b> Dans un milieu linéaire, si \((\mathbf{E}_1, \mathbf{H}_1)\) et \((\mathbf{E}_2, \mathbf{H}_2)\) sont les champs créés par des sources
+        \(\mathbf{J}_{s,1}\) et \(\mathbf{J}_{s,2}\), alors \((\mathbf{E}_1 + \mathbf{E}_2, \mathbf{H}_1 + \mathbf{H}_2)\) est le champ créé par \(\mathbf{J}_{s,1} + \mathbf{J}_{s,2}\).
+        Or, par transformée de Fourier en temps, tout signal est une superposition de sinusoïdes de pulsations \(\omega\) différentes. Il suffit donc de résoudre le problème
+        pour une pulsation \(\omega\) quelconque, puis de recomposer.
+      </li>
+      <li>
+        <b>Les milieux réels sont dispersifs.</b> La réponse d'un matériau n'est pas instantanée : \(\mathbf{D}(M,t)\) dépend des valeurs passées de \(\mathbf{E}(M, \cdot)\),
+        à travers un produit de convolution en temps. En régime harmonique, cette convolution devient un simple produit, \(\tilde{\mathbf{D}} = \epsilon(\omega) \, \tilde{\mathbf{E}}\),
+        avec une permittivité \(\epsilon(\omega)\) qui dépend de la fréquence et qui est complexe en général. Il en va de même pour \(\mu\) et \(\sigma\).
+      </li>
+    </ul>
+
+    <p>
+      Enfin, le régime harmonique fait disparaître le temps des équations : grâce à la règle \(\partial_t \leftrightarrow j \omega\) (voir II.3), des équations aux dérivées partielles
+      en \((M, t)\) deviennent des équations aux dérivées partielles en \(M\) seulement.
+    </p>
+
+    <h4 id="2.4.3">II.4.3 Équations de Maxwell en régime harmonique</h4>
+
+    <p>
+      Supposons que toutes les grandeurs varient sinusoïdalement à la même pulsation \(\omega > 0\). Comme en II.3, chacune s'écrit comme la partie réelle d'un phaseur
+      multiplié par \(e^{j \omega t}\) :
+      \[
+        \begin{aligned}
+          \mathbf{E}(M,t) &= \operatorname{Re}\{ \tilde{\mathbf{E}}(M) \, e^{j \omega t} \} \, , \qquad &
+          \mathbf{H}(M,t) &= \operatorname{Re}\{ \tilde{\mathbf{H}}(M) \, e^{j \omega t} \} \, , \\
+          \mathbf{J}_s(M,t) &= \operatorname{Re}\{ \tilde{\mathbf{J}}_s(M) \, e^{j \omega t} \} \, , \qquad &
+          \rho(M,t) &= \operatorname{Re}\{ \tilde{\rho}(M) \, e^{j \omega t} \} \, ,
+        \end{aligned} \tag{25}
+      \]
+      avec \(\tilde{\mathbf{E}}(M), \tilde{\mathbf{H}}(M), \tilde{\mathbf{J}}_s(M) \in \mathbb{C}^3\) et \(\tilde{\rho}(M) \in \mathbb{C}\).
+    </p>
+
+    <p>
+      Deux propriétés permettent de passer des équations temporelles aux équations sur les phaseurs :
+    </p>
+
+    <ul>
+      <li>
+        les opérateurs \(\nabla \cdot\) et \(\nabla \times\) n'agissent que sur les variables d'espace et sont linéaires à coefficients réels : ils commutent avec
+        \(\operatorname{Re}\{ \cdot \}\) et avec la multiplication par \(e^{j \omega t}\), par exemple \(\nabla \times \operatorname{Re}\{ \tilde{\mathbf{E}} \, e^{j \omega t} \} = \operatorname{Re}\{ (\nabla \times \tilde{\mathbf{E}}) \, e^{j \omega t} \}\) ;
+        la dérivée temporelle devient, elle, la multiplication par \(j \omega\) ;
+      </li>
+      <li>
+        si \(\operatorname{Re}\{ \tilde{\mathbf{A}} \, e^{j \omega t} \} = \operatorname{Re}\{ \tilde{\mathbf{A}}' \, e^{j \omega t} \}\) pour tout \(t\), alors \(\tilde{\mathbf{A}} = \tilde{\mathbf{A}}'\) :
+        il suffit d'évaluer en \(t = 0\), qui donne l'égalité des parties réelles, et en \(t = \pi / (2 \omega)\), qui donne celle des parties imaginaires.
+      </li>
+    </ul>
+
+    <p>
+      Avec les relations constitutives de II.4.1, les équations de Maxwell deviennent ainsi :
+      \[
+        \begin{aligned}
+          \epsilon \, \nabla \cdot \tilde{\mathbf{E}} &= \tilde{\rho} \\
+          \mu \, \nabla \cdot \tilde{\mathbf{H}} &= 0 \\
+          \nabla \times \tilde{\mathbf{E}} &= - j \omega \mu \, \tilde{\mathbf{H}} \\
+          \nabla \times \tilde{\mathbf{H}} &= \tilde{\mathbf{J}}_s + \sigma \, \tilde{\mathbf{E}} + j \omega \epsilon \, \tilde{\mathbf{E}}
+        \end{aligned} \tag{26}
+      \]
+    </p>
+
+    <p>
+      <b>Permittivité complexe.</b> Les courants de conduction et de déplacement sont tous deux proportionnels à \(\tilde{\mathbf{E}}\), ce qui permet de les regrouper :
+      \[
+        \begin{aligned}
+          \sigma \, \tilde{\mathbf{E}} + j \omega \epsilon \, \tilde{\mathbf{E}} &= j \omega \, \epsilon_c \, \tilde{\mathbf{E}} \, , \\
+          \epsilon_c &= \epsilon - j \cfrac{\sigma}{\omega} \\
+                     &= \epsilon' - j \, \epsilon'' \, ,
+        \end{aligned} \tag{27}
+      \]
+      d'où \(\nabla \times \tilde{\mathbf{H}} = \tilde{\mathbf{J}}_s + j \omega \epsilon_c \, \tilde{\mathbf{E}}\). La <i>permittivité complexe</i> \(\epsilon_c\) a pour partie réelle \(\epsilon' \in \mathbb{R}\)
+      et pour opposé de partie imaginaire \(\epsilon'' \geq 0\), qui regroupe les pertes par conduction (\(\sigma / \omega\)) et, pour un milieu dispersif, les pertes diélectriques.
+      On note \(\tan \delta = \epsilon'' / \epsilon'\) la <i>tangente de pertes</i>.
+      
+    </p>
+
+    <p>
+      Un milieu est dit <b>à pertes</b> si \(\epsilon'' > 0\), et à faibles pertes si \(\tan \delta \ll 1\). Par exemple, pour un milieu de permittivité relative
+      \(\epsilon_r = 41,5\) et de conductivité \(\sigma = 0,97 \, \text{S}.\text{m}^{-1}\), à la fréquence \(f = 900 \, \text{MHz}\) :
+      \[
+        \begin{aligned}
+          \omega &= 2 \pi f \approx 5,655 \times 10^{9} \, \text{rad}.\text{s}^{-1} \, , \\
+          \epsilon' &= \epsilon_0 \, \epsilon_r \approx 8,854 \times 10^{-12} \times 41,5 \approx 3,674 \times 10^{-10} \, \text{F}.\text{m}^{-1} \, , \\
+          \epsilon'' &= \cfrac{\sigma}{\omega} \approx \cfrac{0,97}{5,655 \times 10^{9}} \approx 1,715 \times 10^{-10} \, \text{F}.\text{m}^{-1} \, , \\
+          \tan \delta &= \cfrac{\epsilon''}{\epsilon'} = \cfrac{\sigma}{\omega \, \epsilon_0 \, \epsilon_r} \approx 0,47 \, .
+        \end{aligned} \tag{28}
+      \]
+      Les pertes de ce milieu sont donc loin d'être négligeables.
+    </p>
+
+    <h4 id="2.4.4">II.4.4 Équations de Helmholtz</h4>
+
+    <p>
+      On se place dans une région de l'espace <b>sans source</b> (\(\tilde{\mathbf{J}}_s = \mathbf{0}\)), remplie d'un milieu linéaire, homogène et isotrope de perméabilité \(\mu\)
+      et de permittivité complexe \(\epsilon_c\). Les équations de Maxwell en régime harmonique (II.4.3) s'y écrivent, avec \(\tilde{\mathbf{J}}_s = \mathbf{0}\) :
+      \[
+        \begin{aligned}
+          \epsilon \, \nabla \cdot \tilde{\mathbf{E}} &= \tilde{\rho}                                  && \text{(Maxwell–Gauss)} \\
+          \mu \, \nabla \cdot \tilde{\mathbf{H}} &= 0                                                  && \text{(Maxwell–Thomson)} \\
+          \nabla \times \tilde{\mathbf{E}} &= - j \omega \mu \, \tilde{\mathbf{H}}                     && \text{(Maxwell–Faraday)} \\
+          \nabla \times \tilde{\mathbf{H}} &= j \omega \epsilon_c \, \tilde{\mathbf{E}}                && \text{(Maxwell–Ampère)}
+        \end{aligned} \tag{29}
+      \]
+    </p>
+
+    <p>
+      <b>Étape 1 : les champs sont à divergence nulle.</b> Prenons la divergence des deux membres de l'équation de Maxwell–Ampère. Le membre de gauche est la divergence
+      d'un rotationnel, nulle d'après l'identité \(\nabla \cdot (\nabla \times \mathbf{A}) = 0\) de I.2 appliquée à \(\mathbf{A} = \tilde{\mathbf{H}}\). Comme \(\omega\) et \(\epsilon_c\)
+      sont des constantes, on obtient :
+      \[
+        \begin{aligned}
+          0 &= \nabla \cdot (\nabla \times \tilde{\mathbf{H}}) \\
+            &= \nabla \cdot (j \omega \epsilon_c \, \tilde{\mathbf{E}}) \\
+            &= j \omega \epsilon_c \, \nabla \cdot \tilde{\mathbf{E}} \, .
+        \end{aligned} \tag{30}
+      \]
+      Comme \(\omega > 0\) et \(\epsilon_c \neq 0\), on en déduit \(\nabla \cdot \tilde{\mathbf{E}} = 0\). En reportant dans l'équation de Maxwell–Gauss,
+      \(\tilde{\rho} = \epsilon \, \nabla \cdot \tilde{\mathbf{E}} = 0\) : la région ne contient pas de charge libre. Enfin, l'équation de Maxwell–Thomson donne directement
+      \(\nabla \cdot \tilde{\mathbf{H}} = 0\), puisque \(\mu \neq 0\).
+    </p>
+
+    <p>
+      <b>Étape 2 : on élimine \(\tilde{\mathbf{H}}\).</b> En prenant le rotationnel de l'équation de Maxwell–Faraday, puis en utilisant Maxwell–Ampère :
+      \[
+        \begin{aligned}
+          \nabla \times (\nabla \times \tilde{\mathbf{E}}) &= - j \omega \mu \, \nabla \times \tilde{\mathbf{H}} \\
+                                                          &= - j \omega \mu \, (j \omega \epsilon_c \, \tilde{\mathbf{E}}) \\
+                                                          &= \omega^2 \mu \, \epsilon_c \, \tilde{\mathbf{E}} \, .
+        \end{aligned} \tag{31}
+      \]
+    </p>
+
+    <p>
+      <b>Étape 3 : identité du double rotationnel.</b> D'après l'identité du double rotationnel (I.2), appliquée à \(\tilde{\mathbf{E}}\) :
+      \[
+        \nabla \times (\nabla \times \tilde{\mathbf{E}}) = \nabla (\nabla \cdot \tilde{\mathbf{E}}) - \Delta \tilde{\mathbf{E}} \, . \tag{32}
+      \]
+      Avec \(\nabla \cdot \tilde{\mathbf{E}} = 0\), il reste \(- \Delta \tilde{\mathbf{E}} = \omega^2 \mu \, \epsilon_c \, \tilde{\mathbf{E}}\), soit :
+      \[
+        \boxed{
+          \begin{aligned}
+            \Delta \tilde{\mathbf{E}} + k^2 \, \tilde{\mathbf{E}} &= \mathbf{0} \, , \\
+            k^2 &= \omega^2 \mu \, \epsilon_c
+          \end{aligned}
+        } \tag{33}
+      \]
+      C'est l'<b>équation de Helmholtz</b> vectorielle pour le champ électrique.
+    </p>
+
+    <p>
+      <b>Champ magnétique.</b> Le même raisonnement s'applique à \(\tilde{\mathbf{H}}\), en échangeant les rôles des deux équations. En prenant le rotationnel de l'équation
+      de Maxwell–Ampère, puis en utilisant Maxwell–Faraday :
+      \[
+        \begin{aligned}
+          \nabla \times (\nabla \times \tilde{\mathbf{H}}) &= j \omega \epsilon_c \, \nabla \times \tilde{\mathbf{E}} \\
+                                                          &= j \omega \epsilon_c \, (- j \omega \mu \, \tilde{\mathbf{H}}) \\
+                                                          &= \omega^2 \mu \, \epsilon_c \, \tilde{\mathbf{H}} \, .
+        \end{aligned} \tag{34}
+      \]
+      L'identité du double rotationnel, avec \(\nabla \cdot \tilde{\mathbf{H}} = 0\) (étape 1), donne \(\nabla \times (\nabla \times \tilde{\mathbf{H}}) = - \Delta \tilde{\mathbf{H}}\), d'où :
+      \[
+        \boxed{ \Delta \tilde{\mathbf{H}} + k^2 \, \tilde{\mathbf{H}} = \mathbf{0} } \tag{35}
+      \]
+    </p>
+
+    <p>
+      <b>Nombre d'onde complexe.</b> Le nombre \(k \in \mathbb{C}\), défini par \(k^2 = \omega^2 \mu \, \epsilon_c\), est le <i>nombre d'onde</i> du milieu, en \(\text{m}^{-1}\).
+      En notant \(k_0 = \omega / c = \omega \sqrt{\epsilon_0 \, \mu_0}\) le nombre d'onde dans le vide, qui est réel, on a \(k = k_0 \sqrt{\mu_r \, \epsilon_c / \epsilon_0}\).
+      Parmi les deux racines carrées possibles, on choisit celle qui s'écrit
+      \[
+        k = \beta - j \alpha \, , \qquad \beta > 0 \, , \quad \alpha \geq 0 \, , \tag{36}
+      \]
+      où \(\beta\) est la <i>constante de phase</i> et \(\alpha\) la <i>constante d'atténuation</i>, toutes deux en \(\text{m}^{-1}\).
+      Pour un milieu non magnétique (\(\mu = \mu_0\)), de permittivité relative réelle \(\epsilon_r\) et de conductivité \(\sigma\), comme les tissus biologiques,
+      on obtient explicitement, avec \(f = \omega / (2 \pi)\) la fréquence en hertz :
+      \[
+        k = 2 \pi f \sqrt{\mu_0 \left( \epsilon_0 \, \epsilon_r - j \cfrac{\sigma}{2 \pi f} \right)} \, , \tag{37}
+      \]
+      où \(\sqrt{\cdot}\) désigne la racine carrée principale (de partie réelle positive). Comme l'argument de \(\epsilon_0 \, \epsilon_r - j \sigma / \omega\) est dans \(]-\pi/2, 0]\),
+      celui de \(k\) est dans \(]-\pi/4, 0]\) : cette racine est bien de la forme \(\beta - j \alpha\) avec \(\alpha \geq 0\).
+      Pour \(\mu\) réel, en identifiant
+      \(k^2 = \beta^2 - \alpha^2 - 2 j \alpha \beta\) avec \(\omega^2 \mu \, (\epsilon' - j \epsilon'')\), on obtient :
+      \[
+        \begin{aligned}
+          \beta &= \omega \sqrt{\cfrac{\mu \, \epsilon'}{2}} \left( \sqrt{1 + \tan^2 \delta} + 1 \right)^{1/2} , \\
+          \alpha &= \omega \sqrt{\cfrac{\mu \, \epsilon'}{2}} \left( \sqrt{1 + \tan^2 \delta} - 1 \right)^{1/2} .
+        \end{aligned} \tag{38}
+      \]
+      Pour un diélectrique à faibles pertes (\(\tan \delta \ll 1\)), un développement limité donne \(\beta \approx \omega \sqrt{\mu \, \epsilon'}\) et \(\alpha \approx \cfrac{\beta}{2} \tan \delta\).
+      Sans pertes (\(\epsilon'' = 0\)), \(\alpha = 0\) et \(k = \beta\) est réel ; dans le vide, \(k = k_0\).
+    </p>
+
+    <p>
+      <b>Interprétation.</b> Le champ \(\tilde{\mathbf{E}}(M) = E_0 \, e^{-j k z} \, \vec{e}_x\), avec \(E_0 > 0\) et \(z\) la coordonnée de \(M\) selon \(\vec{e}_z\), est solution :
+      il est à divergence nulle et \(\Delta \tilde{\mathbf{E}} = (-jk)^2 \, \tilde{\mathbf{E}} = -k^2 \, \tilde{\mathbf{E}}\). Le champ réel correspondant vaut
+      \[
+        \begin{aligned}
+          \mathbf{E}(M,t) &= \operatorname{Re}\{ E_0 \, e^{-\alpha z} \, e^{j (\omega t - \beta z)} \} \, \vec{e}_x \\
+                          &= E_0 \, e^{-\alpha z} \cos(\omega t - \beta z) \, \vec{e}_x \, .
+        \end{aligned} \tag{39}
+      \]
+      C'est une onde qui se propage selon \(+\vec{e}_z\), de longueur d'onde \(\Lambda = 2 \pi / \beta\), et dont l'amplitude décroît en \(e^{-\alpha z}\) :
+      le choix \(\alpha \geq 0\) garantit qu'elle s'atténue dans son sens de propagation. La distance \(1 / \alpha\), sur laquelle l'amplitude est divisée par \(e\),
+      est la <i>profondeur de pénétration</i>.
+    </p>
+
+    <p>
+      La figure 8 représente cette onde. Les pertes ont deux effets : l'amplitude décroît en \(e^{-\alpha z}\), et la longueur d'onde \(\Lambda\) diminue légèrement,
+      car \(\beta\) augmente avec \(\tan \delta\). Pour \(\tan \delta \approx 0,47\), valeur de l'exemple de II.4.3, l'amplitude est divisée par \(e\) en moins d'une longueur d'onde.
+    </p>
+
+    {% include "pws_widget_onde.html" %}
+
+    <h4 id="2.4.5">II.4.5 Exemple : champs électrique et magnétique d'une onde plane</h4>
+
+    <p>
+      Reprenons l'onde de II.4.4, \(\tilde{\mathbf{E}}(M) = E_0 \, e^{-j k z} \, \vec{e}_x\), avec \(E_0 > 0\), et cherchons le champ magnétique associé.
+      L'équation de Maxwell–Faraday donne \(\tilde{\mathbf{H}} = - \frac{1}{j \omega \mu} \nabla \times \tilde{\mathbf{E}}\). Pour un champ scalaire \(\varphi\) et un vecteur constant \(\vec{a}\),
+      on a \(\nabla \times (\varphi \, \vec{a}) = \nabla \varphi \times \vec{a}\), et ici \(\nabla e^{-j k z} = -j k \, e^{-j k z} \, \vec{e}_z\).
+      On obtient donc \(\nabla \times \tilde{\mathbf{E}} = -j k \, \vec{e}_z \times \tilde{\mathbf{E}}\), puis :
+      \[
+        \begin{aligned}
+          \tilde{\mathbf{H}}(M) &= \cfrac{k}{\omega \mu} \, \vec{e}_z \times \tilde{\mathbf{E}}(M) \\
+                                &= \cfrac{k \, E_0}{\omega \mu} \, e^{-j k z} \, \vec{e}_y \, .
+        \end{aligned} \tag{40}
+      \]
+      Les vecteurs \(\tilde{\mathbf{E}}\), \(\tilde{\mathbf{H}}\) et la direction de propagation \(\vec{e}_z\) sont deux à deux orthogonaux, et \((\vec{e}_x, \vec{e}_y, \vec{e}_z)\) est une base
+      orthonormée directe : l'onde est <i>transverse</i>.
+    </p>
+
+    <p>
+      <b>Champs réels.</b> Pour \(\mu\) réel, \(k^2 = \omega^2 \mu \, \epsilon' \, (1 - j \tan \delta)\), donc \(\arg k = - \psi\) avec \(\psi = \frac{1}{2} \arctan(\tan \delta) \in [0, \pi / 4[\).
+      En écrivant \(k = \lvert k \rvert \, e^{-j \psi} = \beta - j \alpha\), on obtient :
+      \[
+        \begin{aligned}
+          \mathbf{E}(M,t) &= E_0 \, e^{-\alpha z} \cos(\omega t - \beta z) \, \vec{e}_x \, , \\
+          \mathbf{H}(M,t) &= \cfrac{\lvert k \rvert \, E_0}{\omega \mu} \, e^{-\alpha z} \cos(\omega t - \beta z - \psi) \, \vec{e}_y \, .
+        \end{aligned} \tag{41}
+      \]
+    </p>
+
+    <ul>
+      <li>
+        Sur chaque plan \(z = \text{cste}\), orthogonal à la direction de propagation, les champs \(\mathbf{E}\) et \(\mathbf{H}\) sont uniformes : c'est ce qui justifie le nom d'onde
+        <b>plane</b>. Ces plans sont appelés <i>plans d'onde</i>.
+      </li>
+      <li>
+        Sans pertes, \(\psi = 0\) : \(\mathbf{E}\) et \(\mathbf{H}\) oscillent en phase. Avec pertes, \(\mathbf{H}\) est <b>en retard de phase</b> de \(\psi\) sur \(\mathbf{E}\), avec \(\psi < \pi / 4\) ;
+        pour \(\tan \delta \approx 0,47\) (exemple de II.4.3), \(\psi \approx 12,6^\circ\).
+      </li>
+    </ul>
+
+    <p>
+      La figure 9 représente cette onde en trois dimensions : les champs \(\mathbf{E}\) et \(\mathbf{H}\) le long de l'axe \((Oz)\), et le champ \(\mathbf{E}\) sur quelques plans d'onde.
+      La vue se fait tourner à la souris ; les curseurs règlent la tangente de pertes et le temps.
+    </p>
+
+    {% include "pws_widget_onde3d.html" %}
+
+    <p>
+      Les ondes des figures 8 et 9 sont des <b>ondes planes</b>. La représentation par spectre d'ondes planes consiste précisément à écrire une solution quelconque de l'équation de Helmholtz
+      comme une superposition de telles ondes, se propageant dans des directions variées.
+    </p>
+
+    <h2 id="3">III. Représentation par spectre d'ondes planes</h2>
+
+    <p>
+      La section II.4 a montré qu'une onde plane \(e^{-j \mathbf{k} \cdot \overrightarrow{OM}}\) est une solution élémentaire de l'équation de Helmholtz. Cette partie montre que toute solution
+      dans un demi-espace sans source peut s'écrire comme une superposition de telles ondes, et que les poids de cette superposition s'obtiennent par transformée de Fourier
+      du champ connu sur un plan.
+    </p>
+
+    <h3 id="3.1">III.1 Transformée de Fourier à deux dimensions</h3>
+
+    <p>
+      Soit \(g : \mathbb{R}^2 \to \mathbb{C}\) une fonction absolument intégrable, c'est-à-dire telle que \(\iint_{\mathbb{R}^2} \lvert g(x, y) \rvert \, \text{d}x \, \text{d}y < \infty\).
+      On définit sa <b>transformée de Fourier</b> \(G = \mathcal{F}\{g\}\), fonction des <i>fréquences spatiales</i> \(k_x, k_y \in \mathbb{R}\) (en \(\text{rad}.\text{m}^{-1}\)), par :
+      \[
+        G(k_x, k_y) = \iint_{\mathbb{R}^2} g(x, y) \, e^{j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \, . \tag{42}
+      \]
+      Lorsque \(G\) est elle aussi intégrable et \(g\) continue, on retrouve \(g\) à partir de \(G\) par la <b>transformée de Fourier inverse</b> \(g = \mathcal{F}^{-1}\{G\}\) :
+      \[
+        g(x, y) = \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} G(k_x, k_y) \, e^{-j (k_x x + k_y y)} \, \text{d}k_x \, \text{d}k_y \, . \tag{43}
+      \]
+      La transformée inverse écrit \(g\) comme une superposition de fonctions \(e^{-j (k_x x + k_y y)}\), qui sont les traces dans le plan \((x, y)\) des ondes planes
+      \(e^{-j \mathbf{k} \cdot \overrightarrow{OM}}\).
+    </p>
+
+    <p>
+      <b>Transformée d'une dérivée.</b> Supposons \(g\) de classe \(\mathcal{C}^1\), \(g\) et \(\partial_x g\) intégrables, et \(g(x, y) \to 0\) lorsque \(\lvert x \rvert \to \infty\).
+      Pour \(y\) fixé, une intégration par parties en \(x\) donne :
+      \[
+        \begin{aligned}
+          \int_{-\infty}^{+\infty} \partial_x g(x, y) \, e^{j (k_x x + k_y y)} \, \text{d}x
+            &= \Bigl[ g(x, y) \, e^{j (k_x x + k_y y)} \Bigr]_{x = -\infty}^{x = +\infty} - \int_{-\infty}^{+\infty} g(x, y) \, \partial_x \bigl( e^{j (k_x x + k_y y)} \bigr) \, \text{d}x \\
+            &= 0 - j k_x \int_{-\infty}^{+\infty} g(x, y) \, e^{j (k_x x + k_y y)} \, \text{d}x \, ,
+        \end{aligned} \tag{44}
+      \]
+      le terme de bord étant nul car \(g(x, y) \to 0\) et \(\lvert e^{j (k_x x + k_y y)} \rvert = 1\). En intégrant ensuite par rapport à \(y\), on obtient :
+      \[
+        \mathcal{F}\{\partial_x g\}(k_x, k_y) = - j k_x \, G(k_x, k_y) \, . \tag{45}
+      \]
+      Si de plus \(g\) est de classe \(\mathcal{C}^2\) et que \(\partial_x g\) vérifie les mêmes hypothèses que \(g\), on applique ce résultat à \(\partial_x g\), puis à \(g\) :
+      \[
+        \begin{aligned}
+          \mathcal{F}\{\partial_x^2 g\} &= \mathcal{F}\{\partial_x (\partial_x g)\} \\
+                                        &= - j k_x \, \mathcal{F}\{\partial_x g\} \\
+                                        &= (- j k_x)^2 \, G \\
+                                        &= - k_x^2 \, G \, ,
+        \end{aligned} \tag{46}
+      \]
+      et de même \(\mathcal{F}\{\partial_y^2 g\} = - k_y^2 \, G\). La transformée de Fourier change ainsi les dérivées en \(x\) et \(y\) en multiplications, comme le régime harmonique
+      changeait \(\partial_t\) en \(j \omega\).
+    </p>
+
+    <h3 id="3.2">III.2 Résolution de l'équation de Helmholtz par transformée de Fourier</h3>
+
+    <p>
+      On suppose les sources situées dans le demi-espace \(z < 0\), et le demi-espace \(z \geq 0\) sans source, rempli d'un milieu linéaire, homogène et isotrope de nombre d'onde
+      \(k = \beta - j \alpha\) (II.4.4). En coordonnées cartésiennes, les vecteurs \(\vec{e}_x, \vec{e}_y, \vec{e}_z\) ne dépendent pas du point : le laplacien vectoriel agit composante
+      par composante, et l'équation de Helmholtz vectorielle équivaut à trois équations scalaires identiques. Chaque composante \(u \in \{ \tilde{E}_x, \tilde{E}_y, \tilde{E}_z \}\)
+      du phaseur vérifie donc, pour \(z \geq 0\) :
+      \[
+        \partial_x^2 u + \partial_y^2 u + \partial_z^2 u + k^2 \, u = 0 \, . \tag{47}
+      \]
+      On suppose connue la valeur de \(u\) sur le plan \(z = 0\) : \(u(x, y, 0) = f(x, y)\), où \(f\) est, par exemple, une composante tangentielle du champ mesuré.
+    </p>
+
+    <p>
+      <b>Étape 1 : transformée de Fourier en \((x, y)\).</b> Pour chaque \(z \geq 0\), notons \(U(k_x, k_y, z)\) la transformée de Fourier de \((x, y) \mapsto u(x, y, z)\) :
+      \[
+        U(k_x, k_y, z) = \iint_{\mathbb{R}^2} u(x, y, z) \, e^{j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \, . \tag{48}
+      \]
+      On suppose \(u\) assez régulière et décroissante pour que les hypothèses de III.1 soient vérifiées pour chaque \(z\). La transformée de Fourier étant linéaire,
+      l'appliquer à l'équation de Helmholtz donne :
+      \[
+        \mathcal{F}\{\partial_x^2 u\} + \mathcal{F}\{\partial_y^2 u\} + \mathcal{F}\{\partial_z^2 u\} + k^2 \, \mathcal{F}\{u\} = 0 \, . \tag{49}
+      \]
+      Calculons chacun des quatre termes.
+    </p>
+
+    <ul>
+      <li>
+        <b>Dérivées en \(x\) et en \(y\).</b> D'après III.1, \(\mathcal{F}\{\partial_x^2 u\} = - k_x^2 \, U\) et \(\mathcal{F}\{\partial_y^2 u\} = - k_y^2 \, U\).
+      </li>
+      <li>
+        <b>Dérivée en \(z\).</b> La transformée n'intègre que sur \(x\) et \(y\), et le facteur \(e^{j (k_x x + k_y y)}\) ne dépend pas de \(z\). On peut donc sortir la dérivation en \(z\)
+        de l'intégrale, ce qui est légitime si \(\partial_z u\) et \(\partial_z^2 u\) sont majorées, uniformément en \(z\), par une fonction intégrable de \((x, y)\) :
+        \[
+          \begin{aligned}
+            \mathcal{F}\{\partial_z^2 u\}(k_x, k_y, z) &= \iint_{\mathbb{R}^2} \partial_z^2 u(x, y, z) \, e^{j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \\
+                                                       &= \partial_z^2 \iint_{\mathbb{R}^2} u(x, y, z) \, e^{j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \\
+                                                       &= \partial_z^2 U(k_x, k_y, z) \, .
+          \end{aligned} \tag{50}
+        \]
+      </li>
+      <li>
+        <b>Dernier terme.</b> Par définition, \(k^2 \, \mathcal{F}\{u\} = k^2 \, U\).
+      </li>
+    </ul>
+
+    <p>
+      En reportant ces quatre résultats, puis en regroupant les termes en \(U\) :
+      \[
+        \begin{aligned}
+          - k_x^2 \, U - k_y^2 \, U + \partial_z^2 U + k^2 \, U &= 0 \, , \\
+          \partial_z^2 U + \bigl( k^2 - k_x^2 - k_y^2 \bigr) \, U &= 0 \, .
+        \end{aligned} \tag{51}
+      \]
+      Pour \((k_x, k_y)\) fixé, \(U\) ne dépend plus que de \(z\) : c'est une équation différentielle ordinaire. En notant \(k_z^2 = k^2 - k_x^2 - k_y^2\), elle s'écrit :
+      \[
+        \begin{aligned}
+          \cfrac{\text{d}^2 U}{\text{d} z^2}(k_x, k_y, z) + k_z^2 \, U(k_x, k_y, z) &= 0 \, , \\
+          k_z^2 &= k^2 - k_x^2 - k_y^2 \, .
+        \end{aligned} \tag{52}
+      \]
+      L'équation aux dérivées partielles en \((x, y, z)\) est devenue une famille d'équations différentielles ordinaires en \(z\), indexée par \((k_x, k_y)\).
+    </p>
+
+    <p>
+      <b>Étape 2 : solution générale.</b> Notons \(k_z\) l'une des deux racines carrées de \(k^2 - k_x^2 - k_y^2\), supposée non nulle (son choix est l'objet de III.3).
+      Cherchons des solutions de la forme \(z \mapsto e^{r z}\), avec \(r \in \mathbb{C}\) : en reportant, \(r^2 + k_z^2 = 0\), soit \(r = \pm j k_z\). Les deux fonctions
+      \(e^{-j k_z z}\) et \(e^{+j k_z z}\) sont donc solutions, et elles sont linéairement indépendantes puisque \(k_z \neq 0\). L'équation étant linéaire et du second ordre,
+      toute solution s'écrit :
+      \[
+        U(k_x, k_y, z) = A(k_x, k_y) \, e^{-j k_z z} + B(k_x, k_y) \, e^{+j k_z z} \, , \tag{53}
+      \]
+      où \(A\) et \(B\) ne dépendent pas de \(z\). En revenant à \(u\) par transformée inverse (III.1), puis en regroupant les exponentielles :
+      \[
+        \begin{aligned}
+          u(x, y, z) &= \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} U(k_x, k_y, z) \, e^{-j (k_x x + k_y y)} \, \text{d}k_x \, \text{d}k_y \\
+                     &= \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \Bigl( A(k_x, k_y) \, e^{-j k_z z} + B(k_x, k_y) \, e^{+j k_z z} \Bigr) \, e^{-j (k_x x + k_y y)} \, \text{d}k_x \, \text{d}k_y \\
+                     &= \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \Bigl( A(k_x, k_y) \, e^{-j (k_x x + k_y y + k_z z)} + B(k_x, k_y) \, e^{-j (k_x x + k_y y - k_z z)} \Bigr) \, \text{d}k_x \, \text{d}k_y \, .
+        \end{aligned} \tag{54}
+      \]
+    </p>
+
+    <p>
+      Chaque terme est une onde plane \(e^{-j \mathbf{k} \cdot \overrightarrow{OM}}\), de vecteur d'onde \(\mathbf{k} = k_x \, \vec{e}_x + k_y \, \vec{e}_y \pm k_z \, \vec{e}_z\),
+      puisque \(\mathbf{k} \cdot \overrightarrow{OM} = k_x x + k_y y \pm k_z z\). Vérifions directement la <b>relation de dispersion</b> en injectant une telle onde,
+      \(w(M) = e^{-j \mathbf{k} \cdot \overrightarrow{OM}}\), dans l'équation de Helmholtz. Chaque dérivation fait sortir un facteur : \(\partial_x w = - j k_x \, w\), donc
+      \(\partial_x^2 w = (- j k_x)^2 \, w = - k_x^2 \, w\), et de même en \(y\) et en \(z\). Ainsi :
+      \[
+        \begin{aligned}
+          \Delta w + k^2 \, w &= \partial_x^2 w + \partial_y^2 w + \partial_z^2 w + k^2 \, w \\
+                              &= \bigl( - k_x^2 - k_y^2 - k_z^2 + k^2 \bigr) \, w \, .
+        \end{aligned} \tag{55}
+      \]
+      Comme \(w\) ne s'annule jamais, \(w\) est solution si et seulement si :
+      \[
+        k_x^2 + k_y^2 + k_z^2 = k^2 \, . \tag{56}
+      \]
+      Seules les deux composantes tangentielles \(k_x, k_y\) sont libres ; la composante longitudinale \(k_z\) s'en déduit, au signe près.
+    </p>
+
+    <p>
+      <b>Étape 3 : choix des ondes sortantes.</b> Les termes en \(A\) représentent des ondes qui s'éloignent du plan \(z = 0\) vers \(z > 0\), ceux en \(B\) des ondes qui arrivent
+      depuis \(z = +\infty\) (avec le choix de \(k_z\) fait en III.3). Comme il n'y a aucune source dans le demi-espace \(z > 0\), rien ne peut y émettre d'onde vers les \(z\) décroissants :
+      c'est la <i>condition de rayonnement</i>, qui impose \(B = 0\).
+    </p>
+
+    <p>
+      <b>Étape 4 : condition sur le plan \(z = 0\).</b> D'une part, en évaluant la solution générale (avec \(B = 0\)) en \(z = 0\), on obtient \(U(k_x, k_y, 0) = A(k_x, k_y) \, e^{0} = A(k_x, k_y)\).
+      D'autre part, \(U(\cdot, \cdot, 0)\) est par définition la transformée de Fourier de \((x, y) \mapsto u(x, y, 0) = f(x, y)\). En notant \(F = \mathcal{F}\{f\}\), on a donc
+      \(A = F\), d'où :
+      \[
+        U(k_x, k_y, z) = F(k_x, k_y) \, e^{-j k_z z} \, . \tag{57}
+      \]
+      Par transformée inverse, on obtient la <b>représentation par spectre d'ondes planes</b> :
+      \[
+        \boxed{ u(x, y, z) = \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} F(k_x, k_y) \, e^{-j (k_x x + k_y y + k_z z)} \, \text{d}k_x \, \text{d}k_y \, , \qquad z \geq 0 \, . } \tag{58}
+      \]
+      Le champ dans tout le demi-espace est une superposition d'ondes planes \(e^{-j \mathbf{k} \cdot \overrightarrow{OM}}\), de vecteurs d'onde \(\mathbf{k} = (k_x, k_y, k_z)\),
+      pondérées par \(F(k_x, k_y)\) : la fonction \(F\) est le <b>spectre d'ondes planes</b> du champ. Il est entièrement déterminé par le champ sur le seul plan \(z = 0\).
+    </p>
+
+    <h3 id="3.3">III.3 Le nombre d'onde longitudinal \(k_z\)</h3>
+
+    <p>
+      Il reste à choisir, pour chaque \((k_x, k_y)\), l'une des deux racines de \(k_z^2 = k^2 - k_x^2 - k_y^2\). Comme \(\lvert e^{-j k_z z} \rvert = e^{\operatorname{Im}(k_z) \, z}\),
+      une onde qui reste bornée lorsque \(z \to +\infty\) doit vérifier \(\operatorname{Im}(k_z) \leq 0\).
+    </p>
+
+    <p>
+      <b>Sans pertes</b> (\(k\) réel ; dans le vide, \(k = k_0\)), deux cas se présentent.
+    </p>
+
+    <ul>
+      <li>
+        Si \(k_x^2 + k_y^2 < k^2\), \(k_z^2 > 0\) et les deux racines sont réelles : on choisit \(k_z = + \sqrt{k^2 - k_x^2 - k_y^2} > 0\), pour que l'onde se propage vers les \(z\) croissants,
+        en s'éloignant des sources. Ces ondes sont dites <b>propagatives</b> : \(\lvert e^{-j k_z z} \rvert = 1\), elles ne font qu'accumuler de la phase. Leur direction fait un angle
+        \(\theta\) avec \(\vec{e}_z\) tel que \(k_z = k \cos \theta\). Le disque \(k_x^2 + k_y^2 \leq k^2\) est appelé <i>espace visible</i>.
+      </li>
+      <li>
+        Si \(k_x^2 + k_y^2 > k^2\), \(k_z^2 < 0\) et les deux racines sont imaginaires pures : on choisit \(k_z = - j \sqrt{k_x^2 + k_y^2 - k^2}\), d'où
+        \(e^{-j k_z z} = e^{- \sqrt{k_x^2 + k_y^2 - k^2} \, z}\). Ces ondes ne se propagent pas selon \(z\) : elles décroissent exponentiellement et sont dites <b>évanescentes</b>.
+        Elles décrivent les détails du champ plus fins que la longueur d'onde, qui disparaissent à quelques longueurs d'onde du plan.
+      </li>
+    </ul>
+
+    <p>
+      <b>Avec pertes</b> (\(\alpha > 0\)), \(k^2 = \beta^2 - \alpha^2 - 2 j \alpha \beta\) a une partie imaginaire strictement négative, donc \(k_z^2 = k^2 - k_x^2 - k_y^2\) aussi, pour tous
+      \(k_x, k_y\) réels. En particulier \(k_z\) ne s'annule jamais. On prend pour \(k_z\) la racine carrée principale :
+      \[
+        k_z = \sqrt{k^2 - k_x^2 - k_y^2} \, , \qquad \operatorname{Re}(k_z) > 0 \, , \quad \operatorname{Im}(k_z) < 0 \, . \tag{59}
+      \]
+      En effet, l'argument de \(k_z^2\) est dans \(]-\pi, 0[\), donc celui de \(k_z\) est dans \(]-\pi/2, 0[\) : cette racine assure à la fois la propagation vers les \(z\) croissants
+      et l'atténuation. Il n'y a plus de frontière nette entre ondes propagatives et évanescentes : toutes les ondes du spectre s'atténuent, faiblement pour \(k_x^2 + k_y^2\) petit devant
+      \(\lvert k \rvert^2\), fortement au-delà. Lorsque \(\alpha \to 0\), cette racine tend vers celle du cas sans pertes, ce qui justifie au passage le choix fait plus haut.
+    </p>
+
+    <p>
+      La figure 10 représente \(\operatorname{Re}(k_z)\) et \(-\operatorname{Im}(k_z)\) en fonction de \(k_x\), pour \(k_y = 0\). Sans pertes, on voit nettement l'espace visible, où \(k_z\) est réel,
+      et la région évanescente, où il est imaginaire pur. Avec pertes, les deux courbes deviennent continues et ne s'annulent plus.
+    </p>
+
+    {% include "pws_widget_kz.html" %}
+
+    <h3 id="3.4">III.4 Propagation d'un plan à un autre</h3>
+
+    <p>
+      La relation \(U(k_x, k_y, z) = F(k_x, k_y) \, e^{-j k_z z}\) montre que passer d'un plan \(z = z_1\) à un plan parallèle \(z = z_2\), avec \(z_2 \geq z_1 \geq 0\), revient à multiplier
+      le spectre par le <i>propagateur</i> \(e^{-j k_z (z_2 - z_1)}\) :
+      \[
+        u(\cdot, \cdot, z_2) = \mathcal{F}^{-1} \Bigl\{ \mathcal{F}\{ u(\cdot, \cdot, z_1) \} \, e^{-j k_z (z_2 - z_1)} \Bigr\} \, . \tag{60}
+      \]
+      Sans pertes, les ondes propagatives ne font que changer de phase, tandis que les ondes évanescentes sont atténuées par le facteur \(e^{- \sqrt{k_x^2 + k_y^2 - k^2} \, (z_2 - z_1)}\) :
+      en s'éloignant du plan, le champ perd ses détails plus fins que la longueur d'onde.
+    </p>
+
+    <p>
+      Le passage inverse, d'un plan éloigné vers un plan plus proche des sources (\(z_2 < z_1\)), multiplie au contraire les composantes évanescentes par une exponentielle croissante :
+      le moindre bruit de mesure à haute fréquence spatiale est fortement amplifié. Cette rétropropagation est un problème <i>mal posé</i>, qui impose en pratique de filtrer ou de
+      régulariser les hautes fréquences spatiales du spectre.
+    </p>
+
+    <p>
+      Les composantes \(u\) ont été traitées jusqu'ici séparément. La suite consiste à imposer la condition \(\nabla \cdot \tilde{\mathbf{E}} = 0\), qui relie les spectres des trois
+      composantes du champ électrique.
     </p>
 
 

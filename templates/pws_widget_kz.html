@@ -1,0 +1,144 @@
+    {# Figure 10 : nombre d'onde longitudinal k_z en fonction de k_x (k_y = 0), avec ou sans pertes #}
+    <style>
+      .kz-widget { max-width: 860px; margin: 1.5em auto 0.5em auto; text-align: left; }
+      .kz-widget canvas {
+        display: block; width: 100%; aspect-ratio: 2.2 / 1; background: #f9f9f9;
+        border: 1px solid #e2e2e2; border-radius: 6px; cursor: crosshair; touch-action: none;
+      }
+      .kz-controls { display: grid; grid-template-columns: max-content min(300px, 45vw) 4.5em; justify-content: start;
+                     gap: 0.35em 0.9em; align-items: center; margin-top: 0.8em; font-size: 0.95em; }
+      .kz-controls input[type=range] { width: 100%; accent-color: #c0392b; }
+      .kz-controls .val { text-align: right; font-variant-numeric: tabular-nums; color: #444; }
+      .kz-legend { font-size: 0.9em; margin-top: 0.6em; line-height: 1.8; }
+      .kz-legend .sw { display: inline-block; width: 24px; height: 0; border-top: 2.5px solid; vertical-align: middle; margin: 0 0.4em 0 1.1em; }
+      .kz-legend .sw:first-child { margin-left: 0; }
+      .kz-legend .zone { display: inline-block; width: 16px; height: 12px; vertical-align: middle; margin: 0 0.4em 0 1.1em; background: rgba(30, 107, 214, 0.08); border: 1px solid rgba(30, 107, 214, 0.3); }
+      .kz-info { margin-top: 0.3em; font-size: 0.92em; color: #333; font-variant-numeric: tabular-nums; min-height: 1.5em; }
+      .kz-note { color: #777; font-size: 0.85em; margin-top: 0.3em; }
+    </style>
+
+    <figure style="text-align:center;">
+      <div class="kz-widget">
+        <canvas id="kz-canvas" aria-label="Partie réelle et opposé de la partie imaginaire de k_z en fonction de k_x"></canvas>
+
+        <div class="kz-legend">
+          <span class="sw" style="border-color:#1e6bd6"></span>\(\operatorname{Re}(k_z) / k'\) (propagation)
+          <span class="sw" style="border-color:#c0392b"></span>\(-\operatorname{Im}(k_z) / k'\) (atténuation)
+          <span class="zone"></span>espace visible sans pertes
+        </div>
+
+        <div class="kz-controls">
+          <label for="kz-tan">Tangente de pertes \(\tan \delta\)</label>
+          <input type="range" id="kz-tan" min="0" max="1" step="0.01" value="0">
+          <span class="val" id="kz-tan-val"></span>
+        </div>
+
+        <div class="kz-info" id="kz-info"></div>
+        <div class="kz-note">
+          \(k_y = 0\) ; nombres d'onde normalisés par \(k' = \omega \sqrt{\mu \, \epsilon'}\), le nombre d'onde en l'absence de pertes.
+        </div>
+      </div>
+      <figcaption><strong>Figure 10.</strong> Parties réelle et imaginaire du nombre d'onde longitudinal \(k_z = \sqrt{k^2 - k_x^2}\) en fonction de \(k_x\),
+        sans pertes (ondes propagatives et évanescentes) et avec pertes</figcaption>
+    </figure>
+
+    <script>
+    (function () {
+      const cv = document.getElementById("kz-canvas");
+      if (!cv) return;
+      const g = cv.getContext("2d");
+      const tanS = document.getElementById("kz-tan"), info = document.getElementById("kz-info");
+      const X_MAX = 2.5, Y_MAX = 2.4;
+      const PAD_L = 46, PAD_R = 14, PAD_T = 14, PAD_B = 34;
+      let W = 0, H = 0, hoverX = null;
+
+      // racine principale d'un complexe (a + j b), avec la convention Im(k_z) <= 0 sur l'axe réel négatif
+      function kz(x, t) {
+        const a = 1 - x * x, b = -t;                   // k_z^2 / k'^2 = 1 - j tan(delta) - x^2
+        const r = Math.hypot(a, b);
+        let re = Math.sqrt(Math.max(0, (r + a) / 2)), im = Math.sqrt(Math.max(0, (r - a) / 2));
+        return [re, -im];                              // Im(k_z) <= 0
+      }
+      const X = v => PAD_L + (W - PAD_L - PAD_R) * (v + X_MAX) / (2 * X_MAX);
+      const Y = v => PAD_T + (H - PAD_T - PAD_B) * (1 - v / Y_MAX);
+      const Xinv = u => (u - PAD_L) / (W - PAD_L - PAD_R) * 2 * X_MAX - X_MAX;
+
+      function resize() {
+        const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+        W = r.width; H = r.height;
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw();
+      }
+      function text(s, x, y, color, size, italic, align) {
+        g.fillStyle = color; g.textAlign = align || "center"; g.textBaseline = "middle";
+        g.font = (italic ? "italic " : "") + size + "px NewCM, 'Latin Modern Roman', serif";
+        g.fillText(s, x, y);
+      }
+      function curve(f, color) {
+        g.strokeStyle = color; g.lineWidth = 2.4; g.beginPath();
+        const n = 800;
+        for (let i = 0; i <= n; i++) {
+          const x = -X_MAX + 2 * X_MAX * i / n, u = X(x), v = Y(f(x));
+          if (i === 0) g.moveTo(u, v); else g.lineTo(u, v);
+        }
+        g.stroke();
+      }
+      const fr = v => v.toFixed(3).replace(".", ",");
+
+      function draw() {
+        if (!W) return;
+        const t = parseFloat(tanS.value);
+        g.clearRect(0, 0, W, H);
+        // espace visible sans pertes
+        g.fillStyle = "rgba(30, 107, 214, 0.06)";
+        g.fillRect(X(-1), PAD_T, X(1) - X(-1), H - PAD_T - PAD_B);
+        // grille et axes
+        g.lineWidth = 1;
+        for (let v = -2; v <= 2; v++) {
+          g.strokeStyle = v === 0 ? "#cccccc" : "#eeeeee";
+          g.beginPath(); g.moveTo(X(v), PAD_T); g.lineTo(X(v), H - PAD_B); g.stroke();
+          text(String(v).replace("-", "\u2212"), X(v), H - PAD_B + 13, "#666", 13, false);
+        }
+        for (let v = 0; v <= 2; v++) {
+          g.strokeStyle = v === 0 ? "#cccccc" : "#eeeeee";
+          g.beginPath(); g.moveTo(PAD_L, Y(v)); g.lineTo(W - PAD_R, Y(v)); g.stroke();
+          text(String(v), PAD_L - 10, Y(v), "#666", 13, false, "right");
+        }
+        text("k\u2093 / k\u2032", W - PAD_R, H - 8, "#444", 14, true, "right");
+        text("propagatif", X(0), PAD_T + 12, "rgba(30, 107, 214, 0.75)", 13, true);
+        text("évanescent", X(-1.75), PAD_T + 12, "#999", 13, true);
+        text("évanescent", X(1.75), PAD_T + 12, "#999", 13, true);
+
+        curve(x => -kz(x, t)[1], "#c0392b");
+        curve(x => kz(x, t)[0], "#1e6bd6");
+
+        if (hoverX !== null) {
+          const [re, im] = kz(hoverX, t), u = X(hoverX);
+          g.strokeStyle = "rgba(0, 0, 0, 0.35)"; g.lineWidth = 1; g.setLineDash([3, 3]);
+          g.beginPath(); g.moveTo(u, PAD_T); g.lineTo(u, H - PAD_B); g.stroke(); g.setLineDash([]);
+          for (const [v, c] of [[re, "#1e6bd6"], [-im, "#c0392b"]]) {
+            g.fillStyle = c; g.beginPath(); g.arc(u, Y(v), 4.5, 0, 2 * Math.PI); g.fill();
+          }
+          info.textContent = "kx / k\u2032 = " + fr(hoverX) + "  \u00B7  Re(kz) / k\u2032 = " + fr(re) + "  \u00B7  \u2212Im(kz) / k\u2032 = " + fr(-im);
+        } else {
+          info.textContent = "Survolez la figure pour lire les valeurs.";
+        }
+        document.getElementById("kz-tan-val").textContent = t.toFixed(2).replace(".", ",");
+      }
+
+      function setHover(e) {
+        const r = cv.getBoundingClientRect(), x = Xinv(e.clientX - r.left);
+        hoverX = Math.abs(x) <= X_MAX ? x : null; draw();
+      }
+      cv.addEventListener("pointermove", setHover);
+      cv.addEventListener("pointerdown", setHover);
+      cv.addEventListener("pointerleave", () => { hoverX = null; draw(); });
+      tanS.addEventListener("input", draw);
+
+      if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
+      window.addEventListener("resize", resize);
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(resize);
+      resize();
+    })();
+    </script>

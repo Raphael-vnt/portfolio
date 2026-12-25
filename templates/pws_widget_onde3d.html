@@ -1,0 +1,247 @@
+    {# Figure 9 : onde plane se propageant selon +e_z dans un milieu à pertes, vue 3D (E, H et plans d'onde) #}
+    <style>
+      .o3-widget { max-width: 900px; margin: 1.5em auto 0.5em auto; text-align: left; }
+      .o3-widget canvas {
+        display: block; width: 100%; aspect-ratio: 16 / 10; background: #f9f9f9;
+        border: 1px solid #e2e2e2; border-radius: 6px; cursor: grab; touch-action: none;
+      }
+      .o3-controls { display: grid; grid-template-columns: max-content min(300px, 45vw) 4.5em max-content; justify-content: start;
+                     gap: 0.35em 0.9em; align-items: center; margin-top: 0.8em; font-size: 0.95em; }
+      .o3-controls input[type=range] { width: 100%; accent-color: #c0392b; }
+      .o3-controls .val { text-align: right; font-variant-numeric: tabular-nums; color: #444; }
+      .o3-btn { font-family: inherit; font-size: 0.9em; padding: 0.25em 0.9em; cursor: pointer;
+                border: 1px solid #ccc; border-radius: 5px; background: white; color: #222; }
+      .o3-btn:hover { background: #f0f0f0; }
+      .o3-legend { font-size: 0.9em; margin-top: 0.6em; line-height: 1.8; }
+      .o3-legend .sw { display: inline-block; width: 24px; height: 0; border-top: 2.5px solid; vertical-align: middle; margin: 0 0.4em 0 1.1em; }
+      .o3-legend .sw:first-child { margin-left: 0; }
+      .o3-legend .pl { display: inline-block; width: 16px; height: 12px; vertical-align: middle; margin: 0 0.4em 0 1.1em;
+                       background: rgba(30, 107, 214, 0.10); border: 1px solid rgba(30, 107, 214, 0.45); }
+      .o3-info { margin-top: 0.3em; font-size: 0.92em; color: #333; font-variant-numeric: tabular-nums; }
+      .o3-note { color: #777; font-size: 0.85em; margin-top: 0.3em; }
+    </style>
+
+    <figure style="text-align:center;">
+      <div class="o3-widget">
+        <canvas id="o3-canvas" aria-label="Onde plane dans un milieu à pertes, vue en trois dimensions"></canvas>
+
+        <div class="o3-legend">
+          <span class="sw" style="border-color:#1e6bd6"></span>\(\mathbf{E}(M,t)\)
+          <span class="sw" style="border-color:#e08a00"></span>\(\mathbf{H}(M,t)\)
+          <span class="pl"></span>plans d'onde \(z = \text{cste}\)
+        </div>
+
+        <div class="o3-controls">
+          <label for="o3-tan">Tangente de pertes \(\tan \delta\)</label>
+          <input type="range" id="o3-tan" min="0" max="1" step="0.01" value="0.47">
+          <span class="val" id="o3-tan-val"></span>
+          <span></span>
+
+          <label for="o3-t">Temps \(\omega t\)</label>
+          <input type="range" id="o3-t" min="0" max="6.2832" step="0.005" value="0">
+          <span class="val" id="o3-t-val"></span>
+          <button type="button" class="o3-btn" id="o3-play">▶ Lecture</button>
+        </div>
+
+        <div class="o3-info">
+          Retard de phase de \(\mathbf{H}\) sur \(\mathbf{E}\) : \(\psi = \) <span id="o3-psi"></span>
+          &nbsp;·&nbsp; \(1 / \alpha = \) <span id="o3-pen"></span>
+        </div>
+        <div class="o3-note">
+          Longueurs en unités de \(\Lambda'\) ; \(\mathbf{E}\) et \(\mathbf{H}\) normalisés par leur amplitude en \(O\).
+        </div>
+      </div>
+      <figcaption><strong>Figure 9.</strong> Onde plane se propageant selon \(+\vec{e}_z\) dans un milieu à pertes : champs \(\mathbf{E}\) et \(\mathbf{H}\)
+        le long de l'axe \((Oz)\), et champ \(\mathbf{E}\) sur quelques plans d'onde</figcaption>
+    </figure>
+
+    <script>
+    (function () {
+      const cv = document.getElementById("o3-canvas");
+      if (!cv) return;
+      const g = cv.getContext("2d");
+      const tanS = document.getElementById("o3-tan"), tS = document.getElementById("o3-t");
+      const playBtn = document.getElementById("o3-play");
+      const BLUE = "#1e6bd6", ORANGE = "#e08a00";
+      const S_MAX = 3, L_AXIS = 0.62, L_PLANE = 0.26, HALF = 0.55;
+      const PLANES = [0, 0.5, 1, 1.5, 2];
+      const B0 = 2 * Math.PI;                         // beta' avec Lambda' = 1
+
+      let wt = 0, playing = false, lastTs = null;
+      let yaw = -0.62, pitch = 0.30, dragging = false, last = null, touched = false, visible = true, pulsing = false;
+      let W = 0, H = 0, sc = 1;
+
+      // ---- algèbre 3D ----
+      const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+      const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+
+      // monde (x, y, z) -> écran ; affichage : z vers la droite, x vers le haut, y vers l'observateur
+      let C = [0, 0, 0];
+      function proj(p) {
+        const q = [p[0] - C[0], p[1] - C[1], p[2] - C[2]];
+        let X = q[2], Y = q[0], Z = q[1];
+        const X1 = X * Math.cos(yaw) + Z * Math.sin(yaw), Z1 = -X * Math.sin(yaw) + Z * Math.cos(yaw);
+        const Y2 = Y * Math.cos(pitch) - Z1 * Math.sin(pitch), Z2 = Y * Math.sin(pitch) + Z1 * Math.cos(pitch);
+        const f = 9 / (9 - Z2);                       // perspective douce
+        return [W / 2 + X1 * sc * f, H / 2 - Y2 * sc * f, Z2];
+      }
+
+      function line(a, b, color, lw, dash) {
+        const [u0, v0] = proj(a), [u1, v1] = proj(b);
+        g.strokeStyle = color; g.lineWidth = lw; g.setLineDash(dash || []);
+        g.beginPath(); g.moveTo(u0, v0); g.lineTo(u1, v1); g.stroke(); g.setLineDash([]);
+      }
+      function arrow(a, b, color, lw, head) {
+        const [x0, y0] = proj(a), [x1, y1] = proj(b);
+        const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
+        if (L < 1) return;
+        const ux = dx / L, uy = dy / L, h = Math.min(head, 0.5 * L);
+        g.strokeStyle = color; g.fillStyle = color; g.lineWidth = lw;
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1 - ux * h * 0.8, y1 - uy * h * 0.8); g.stroke();
+        g.beginPath(); g.moveTo(x1, y1);
+        g.lineTo(x1 - ux * h - uy * h * 0.42, y1 - uy * h + ux * h * 0.42);
+        g.lineTo(x1 - ux * h + uy * h * 0.42, y1 - uy * h - ux * h * 0.42);
+        g.closePath(); g.fill();
+      }
+      function text(s, p, color, size, italic, bold) {
+        const [u, v] = proj(p);
+        g.fillStyle = color; g.textAlign = "center"; g.textBaseline = "middle";
+        g.font = (italic ? "italic " : "") + (bold ? "bold " : "") + size + "px NewCM, 'Latin Modern Roman', serif";
+        g.fillText(s, u, v);
+      }
+
+      function resize() {
+        const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+        W = r.width; H = r.height;
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sc = Math.min(W / 4.4, H / 2.9);
+        draw();
+      }
+      const fr = (v, d) => v.toFixed(d).replace(".", ",");
+
+      function rotateIcon() {                          // indice : « la vue se fait tourner »
+        const x = W - 28, y = 28, r = 11;
+        const a = touched ? 0.35 : 0.45 + 0.4 * Math.sin(performance.now() / 300);
+        g.strokeStyle = `rgba(80, 80, 80, ${a})`; g.fillStyle = g.strokeStyle; g.lineWidth = 2;
+        g.beginPath(); g.arc(x, y, r, -0.3 * Math.PI, 1.35 * Math.PI); g.stroke();
+        const ex = x + r * Math.cos(-0.3 * Math.PI), ey = y + r * Math.sin(-0.3 * Math.PI);
+        g.beginPath(); g.moveTo(ex + 5, ey - 1); g.lineTo(ex - 3, ey - 4); g.lineTo(ex - 1, ey + 5); g.closePath(); g.fill();
+      }
+
+      function draw() {
+        if (!W) return;
+        const t = parseFloat(tanS.value);
+        const r = Math.sqrt(1 + t * t);
+        const beta = B0 * Math.sqrt((r + 1) / 2), alpha = B0 * Math.sqrt((r - 1) / 2);
+        const psi = 0.5 * Math.atan(t);                // retard de H sur E
+        const n = [0, 0, 1];                           // direction de propagation : e_z
+        const eth = [1, 0, 0];                         // direction de E : e_x
+        const ey = [0, 1, 0];                          // direction de H : e_y
+        C = mul(n, 1.6);
+        const Ef = s => Math.exp(-alpha * s) * Math.cos(wt - beta * s);
+        const Hf = s => Math.exp(-alpha * s) * Math.cos(wt - beta * s - psi);
+
+        g.clearRect(0, 0, W, H);
+
+        // plans d'onde (du plus lointain au plus proche)
+        const planes = PLANES.map(s => {
+          const c = mul(n, s);
+          const pts = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([a, b]) => add(add(c, mul(eth, a * HALF)), mul(ey, b * HALF)));
+          return { s, c, pts, depth: proj(c)[2] };
+        }).sort((a, b) => a.depth - b.depth);
+        for (const P of planes) {
+          g.fillStyle = "rgba(30, 107, 214, 0.06)"; g.strokeStyle = "rgba(30, 107, 214, 0.35)"; g.lineWidth = 1;
+          g.beginPath();
+          P.pts.forEach((p, i) => { const [u, v] = proj(p); if (i === 0) g.moveTo(u, v); else g.lineTo(u, v); });
+          g.closePath(); g.fill(); g.stroke();
+        }
+
+        // repère : x et y (z est l'axe de propagation)
+        const O = [0, 0, 0];
+        for (const [v, lab] of [[[1, 0, 0], "x"], [[0, 1, 0], "y"]]) {
+          arrow(O, mul(v, 0.45), "#999999", 1.2, 7);
+          text(lab, mul(v, 0.55), "#777", 15, true);
+        }
+
+        // axe de propagation (Oz)
+        line(O, mul(n, S_MAX), "#bbbbbb", 1.2);
+        arrow(mul(n, S_MAX), mul(n, S_MAX + 0.35), "#555", 1.6, 9);
+        text("z", add(mul(n, S_MAX + 0.5), [0.08, 0, 0]), "#555", 16, true);
+
+        // champs E et H le long de l'axe : tiges + courbe des extrémités
+        const NS = 72;
+        for (const [F, dir, col] of [[Hf, ey, ORANGE], [Ef, eth, BLUE]]) {
+          g.globalAlpha = 0.45;
+          for (let i = 0; i <= NS; i += 2) { const s = S_MAX * i / NS, b = mul(n, s); line(b, add(b, mul(dir, L_AXIS * F(s))), col, 1); }
+          g.globalAlpha = 1;
+          g.strokeStyle = col; g.lineWidth = 2.2; g.beginPath();
+          for (let i = 0; i <= NS * 2; i++) {
+            const s = S_MAX * i / (NS * 2), [u, v] = proj(add(mul(n, s), mul(dir, L_AXIS * F(s))));
+            if (i === 0) g.moveTo(u, v); else g.lineTo(u, v);
+          }
+          g.stroke();
+        }
+        // vecteurs E et H en O
+        arrow(O, mul(eth, L_AXIS * Ef(0)), BLUE, 2.6, 11);
+        arrow(O, mul(ey, L_AXIS * Hf(0)), ORANGE, 2.6, 11);
+
+        // champ E sur les plans d'onde : uniforme sur chaque plan
+        for (const P of planes) {
+          const e = L_PLANE * Ef(P.s);
+          for (const a of [-0.32, 0, 0.32]) for (const b of [-0.32, 0, 0.32]) {
+            if (a === 0 && b === 0) continue;
+            const base = add(add(P.c, mul(eth, a)), mul(ey, b));
+            arrow(base, add(base, mul(eth, e)), "rgba(30, 107, 214, 0.75)", 1.3, 6);
+          }
+        }
+
+        rotateIcon();
+        document.getElementById("o3-tan-val").textContent = fr(t, 2);
+        document.getElementById("o3-t-val").textContent = fr(wt, 2) + " rad";
+        document.getElementById("o3-psi").textContent = fr(psi * 180 / Math.PI, 1) + "\u00B0";
+        document.getElementById("o3-pen").textContent = alpha > 0 ? fr(1 / alpha, 2) + " \u039B\u2032" : "\u221E";
+      }
+
+      // ---- animation ----
+      const PERIOD_S = 3;
+      function step(ts) {
+        if (!playing) { lastTs = null; return; }
+        if (lastTs !== null) { wt = (wt + 2 * Math.PI * (ts - lastTs) / 1000 / PERIOD_S) % (2 * Math.PI); tS.value = wt; draw(); }
+        lastTs = ts; requestAnimationFrame(step);
+      }
+      function pulse() {
+        if (touched || !visible) { pulsing = false; return; }
+        if (!playing) draw();
+        requestAnimationFrame(pulse);
+      }
+      const startPulse = () => { if (!pulsing && !touched && visible) { pulsing = true; requestAnimationFrame(pulse); } };
+      playBtn.addEventListener("click", () => {
+        playing = !playing;
+        playBtn.textContent = playing ? "\u275A\u275A Pause" : "\u25B6 Lecture";
+        if (playing) requestAnimationFrame(step);
+      });
+      tS.addEventListener("input", () => { wt = parseFloat(tS.value); draw(); });
+      tanS.addEventListener("input", draw);
+
+      // ---- rotation de la vue à la souris / au doigt ----
+      cv.addEventListener("pointerdown", e => { dragging = true; touched = true; last = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; });
+      cv.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        yaw += (e.clientX - last[0]) * 0.008;
+        pitch = Math.max(-1.35, Math.min(1.35, pitch + (e.clientY - last[1]) * 0.008));
+        last = [e.clientX, e.clientY];
+        if (!playing) draw();
+      });
+      const stop = () => { dragging = false; cv.style.cursor = "grab"; };
+      cv.addEventListener("pointerup", stop);
+      cv.addEventListener("pointercancel", stop);
+
+      if (window.IntersectionObserver) new IntersectionObserver(es => { visible = es[0].isIntersecting; startPulse(); }).observe(cv);
+      if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
+      window.addEventListener("resize", resize);
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(resize);
+      resize();
+      startPulse();
+    })();
+    </script>
