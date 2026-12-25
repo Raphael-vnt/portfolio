@@ -1086,23 +1086,28 @@
           \partial_z^2 U + \bigl( k^2 - k_x^2 - k_y^2 \bigr) \, U &= 0 \, .
         \end{aligned} \tag{51}
       \]
-      Pour \((k_x, k_y)\) fixé, \(U\) ne dépend plus que de \(z\) : c'est une équation différentielle ordinaire. En notant \(k_z^2 = k^2 - k_x^2 - k_y^2\), elle s'écrit :
+      Pour \((k_x, k_y)\) fixé, \(U\) ne dépend plus que de \(z\) : c'est une équation différentielle ordinaire. L'équation s'écrit :
       \[
-        \begin{aligned}
-          \cfrac{\text{d}^2 U}{\text{d} z^2}(k_x, k_y, z) + k_z^2 \, U(k_x, k_y, z) &= 0 \, , \\
-          k_z^2 &= k^2 - k_x^2 - k_y^2 \, .
-        \end{aligned} \tag{52}
+
+          \cfrac{\text{d}^2 U}{\text{d} z^2}(k_x, k_y, z) + k_z^2 \, U(k_x, k_y, z) = 0, \quad \text{avec  } \
+          k_z^2 = k^2 - k_x^2 - k_y^2 \, .
+   \tag{52}
       \]
       L'équation aux dérivées partielles en \((x, y, z)\) est devenue une famille d'équations différentielles ordinaires en \(z\), indexée par \((k_x, k_y)\).
+      Ces équations sont <b>homogènes</b>, car le demi-espace \(z \geq 0\) ne contient pas de source.
     </p>
 
     <p>
-      <b>Étape 2 : solution générale.</b> Notons \(k_z\) l'une des deux racines carrées de \(k^2 - k_x^2 - k_y^2\), supposée non nulle (son choix est l'objet de III.3).
-      Cherchons des solutions de la forme \(z \mapsto e^{r z}\), avec \(r \in \mathbb{C}\) : en reportant, \(r^2 + k_z^2 = 0\), soit \(r = \pm j k_z\). Les deux fonctions
-      \(e^{-j k_z z}\) et \(e^{+j k_z z}\) sont donc solutions, et elles sont linéairement indépendantes puisque \(k_z \neq 0\). L'équation étant linéaire et du second ordre,
-      toute solution s'écrit :
+      <b>Étape 2 : solution générale.</b> L'équation obtenue est une équation différentielle linéaire du second ordre, homogène, à coefficients constants (complexes).
+      Son équation caractéristique est :
       \[
-        U(k_x, k_y, z) = A(k_x, k_y) \, e^{-j k_z z} + B(k_x, k_y) \, e^{+j k_z z} \, , \tag{53}
+        r^2 + k_z^2 = 0 \, , \qquad r \in \mathbb{C} \, , \tag{53}
+      \]
+      de discriminant \(\Delta = -4 k_z^2\). Notons \(k_z\) l'une des deux racines carrées de \(k^2 - k_x^2 - k_y^2\) (son choix est l'objet de III.3), supposée non nulle,
+      ce qui est toujours le cas avec pertes. Alors \(\Delta \neq 0\), et l'équation caractéristique admet deux racines distinctes, \(r = \pm j k_z\), puisque
+      \((\pm j k_z)^2 = - k_z^2\). La solution générale s'écrit donc :
+      \[
+        U(k_x, k_y, z) = A(k_x, k_y) \, e^{-j k_z z} + B(k_x, k_y) \, e^{+j k_z z} \, , \tag{54}
       \]
       où \(A\) et \(B\) ne dépendent pas de \(z\). En revenant à \(u\) par transformée inverse (III.1), puis en regroupant les exponentielles :
       \[
@@ -1110,7 +1115,7 @@
           u(x, y, z) &= \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} U(k_x, k_y, z) \, e^{-j (k_x x + k_y y)} \, \text{d}k_x \, \text{d}k_y \\
                      &= \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \Bigl( A(k_x, k_y) \, e^{-j k_z z} + B(k_x, k_y) \, e^{+j k_z z} \Bigr) \, e^{-j (k_x x + k_y y)} \, \text{d}k_x \, \text{d}k_y \\
                      &= \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \Bigl( A(k_x, k_y) \, e^{-j (k_x x + k_y y + k_z z)} + B(k_x, k_y) \, e^{-j (k_x x + k_y y - k_z z)} \Bigr) \, \text{d}k_x \, \text{d}k_y \, .
-        \end{aligned} \tag{54}
+        \end{aligned} \tag{55}
       \]
     </p>
 
@@ -1123,19 +1128,24 @@
         \begin{aligned}
           \Delta w + k^2 \, w &= \partial_x^2 w + \partial_y^2 w + \partial_z^2 w + k^2 \, w \\
                               &= \bigl( - k_x^2 - k_y^2 - k_z^2 + k^2 \bigr) \, w \, .
-        \end{aligned} \tag{55}
+        \end{aligned} \tag{56}
       \]
       Comme \(w\) ne s'annule jamais, \(w\) est solution si et seulement si :
       \[
-        k_x^2 + k_y^2 + k_z^2 = k^2 \, . \tag{56}
+        k_x^2 + k_y^2 + k_z^2 = k^2 \, . \tag{57}
       \]
+      C'est exactement la définition de \(k_z^2\) posée à l'étape 1 : \(k_z\) est bien la composante selon \(\vec{e}_z\) du vecteur d'onde, ce qui justifie a posteriori la notation.
       Seules les deux composantes tangentielles \(k_x, k_y\) sont libres ; la composante longitudinale \(k_z\) s'en déduit, au signe près.
     </p>
 
     <p>
       <b>Étape 3 : choix des ondes sortantes.</b> Les termes en \(A\) représentent des ondes qui s'éloignent du plan \(z = 0\) vers \(z > 0\), ceux en \(B\) des ondes qui arrivent
-      depuis \(z = +\infty\) (avec le choix de \(k_z\) fait en III.3). Comme il n'y a aucune source dans le demi-espace \(z > 0\), rien ne peut y émettre d'onde vers les \(z\) décroissants :
-      c'est la <i>condition de rayonnement</i>, qui impose \(B = 0\).
+      depuis \(z = +\infty\). Comme il n'y a aucune source dans le demi-espace \(z > 0\), rien ne peut y émettre d'onde vers les \(z\) décroissants, qui impose \(B = 0\). Il reste :
+      \[
+        u(x, y, z) = \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} A(k_x, k_y) \, e^{-j (k_x x + k_y y + k_z z)} \, \text{d}k_x \, \text{d}k_y \, , \qquad z \geq 0 \, . \tag{58}
+      \]
+      Cette expression n'est pas encore utilisable : elle affirme seulement l'existence d'une fonction \(A\), sans dire laquelle. L'étape 4 détermine \(A\) à partir du champ
+      connu sur le plan \(z = 0\).
     </p>
 
     <p>
@@ -1143,14 +1153,15 @@
       D'autre part, \(U(\cdot, \cdot, 0)\) est par définition la transformée de Fourier de \((x, y) \mapsto u(x, y, 0) = f(x, y)\). En notant \(F = \mathcal{F}\{f\}\), on a donc
       \(A = F\), d'où :
       \[
-        U(k_x, k_y, z) = F(k_x, k_y) \, e^{-j k_z z} \, . \tag{57}
+        U(k_x, k_y, z) = F(k_x, k_y) \, e^{-j k_z z} \, . \tag{59}
       \]
       Par transformée inverse, on obtient la <b>représentation par spectre d'ondes planes</b> :
       \[
-        \boxed{ u(x, y, z) = \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} F(k_x, k_y) \, e^{-j (k_x x + k_y y + k_z z)} \, \text{d}k_x \, \text{d}k_y \, , \qquad z \geq 0 \, . } \tag{58}
+        \boxed{ u(x, y, z) = \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} F(k_x, k_y) \, e^{-j (k_x x + k_y y + k_z z)} \, \text{d}k_x \, \text{d}k_y \, , \qquad z \geq 0 \, . } \tag{60}
       \]
       Le champ dans tout le demi-espace est une superposition d'ondes planes \(e^{-j \mathbf{k} \cdot \overrightarrow{OM}}\), de vecteurs d'onde \(\mathbf{k} = (k_x, k_y, k_z)\),
-      pondérées par \(F(k_x, k_y)\) : la fonction \(F\) est le <b>spectre d'ondes planes</b> du champ. Il est entièrement déterminé par le champ sur le seul plan \(z = 0\).
+      pondérées par \(F(k_x, k_y)\) : la fonction \(F\) est le <b>spectre d'ondes planes</b> du champ. Il se calcule par transformée de Fourier du champ sur le plan \(z = 0\),
+      et ce seul plan détermine donc entièrement le champ dans tout le demi-espace.
     </p>
 
     <h3 id="3.3">III.3 Le nombre d'onde longitudinal \(k_z\)</h3>
@@ -1171,9 +1182,8 @@
         \(\theta\) avec \(\vec{e}_z\) tel que \(k_z = k \cos \theta\). Le disque \(k_x^2 + k_y^2 \leq k^2\) est appelé <i>espace visible</i>.
       </li>
       <li>
-        Si \(k_x^2 + k_y^2 > k^2\), \(k_z^2 < 0\) et les deux racines sont imaginaires pures : on choisit \(k_z = - j \sqrt{k_x^2 + k_y^2 - k^2}\), d'où
-        \(e^{-j k_z z} = e^{- \sqrt{k_x^2 + k_y^2 - k^2} \, z}\). Ces ondes ne se propagent pas selon \(z\) : elles décroissent exponentiellement et sont dites <b>évanescentes</b>.
-        Elles décrivent les détails du champ plus fins que la longueur d'onde, qui disparaissent à quelques longueurs d'onde du plan.
+        Si \(k_x^2 + k_y^2 > k^2\), \(k_z^2 < 0\) et les deux racines sont imaginaires pures : on choisit \(k_z = - j \sqrt{k_x^2 + k_y^2 - k^2}\), d'où <br>
+        \(e^{-j k_z z} = e^{- \sqrt{k_x^2 + k_y^2 - k^2} \, z}\). Ces ondes ne se propagent pas selon \(z\) : elles décroissent exponentiellement et sont <b>évanescentes</b>.
       </li>
     </ul>
 
@@ -1181,7 +1191,7 @@
       <b>Avec pertes</b> (\(\alpha > 0\)), \(k^2 = \beta^2 - \alpha^2 - 2 j \alpha \beta\) a une partie imaginaire strictement négative, donc \(k_z^2 = k^2 - k_x^2 - k_y^2\) aussi, pour tous
       \(k_x, k_y\) réels. En particulier \(k_z\) ne s'annule jamais. On prend pour \(k_z\) la racine carrée principale :
       \[
-        k_z = \sqrt{k^2 - k_x^2 - k_y^2} \, , \qquad \operatorname{Re}(k_z) > 0 \, , \quad \operatorname{Im}(k_z) < 0 \, . \tag{59}
+        k_z = \sqrt{k^2 - k_x^2 - k_y^2} \, , \qquad \operatorname{Re}(k_z) > 0 \, , \quad \operatorname{Im}(k_z) < 0 \, . \tag{61}
       \]
       En effet, l'argument de \(k_z^2\) est dans \(]-\pi, 0[\), donc celui de \(k_z\) est dans \(]-\pi/2, 0[\) : cette racine assure à la fois la propagation vers les \(z\) croissants
       et l'atténuation. Il n'y a plus de frontière nette entre ondes propagatives et évanescentes : toutes les ondes du spectre s'atténuent, faiblement pour \(k_x^2 + k_y^2\) petit devant
@@ -1201,7 +1211,7 @@
       La relation \(U(k_x, k_y, z) = F(k_x, k_y) \, e^{-j k_z z}\) montre que passer d'un plan \(z = z_1\) à un plan parallèle \(z = z_2\), avec \(z_2 \geq z_1 \geq 0\), revient à multiplier
       le spectre par le <i>propagateur</i> \(e^{-j k_z (z_2 - z_1)}\) :
       \[
-        u(\cdot, \cdot, z_2) = \mathcal{F}^{-1} \Bigl\{ \mathcal{F}\{ u(\cdot, \cdot, z_1) \} \, e^{-j k_z (z_2 - z_1)} \Bigr\} \, . \tag{60}
+        u(\cdot, \cdot, z_2) = \mathcal{F}^{-1} \Bigl\{ \mathcal{F}\{ u(\cdot, \cdot, z_1) \} \, e^{-j k_z (z_2 - z_1)} \Bigr\} \, . \tag{62}
       \]
       Sans pertes, les ondes propagatives ne font que changer de phase, tandis que les ondes évanescentes sont atténuées par le facteur \(e^{- \sqrt{k_x^2 + k_y^2 - k^2} \, (z_2 - z_1)}\) :
       en s'éloignant du plan, le champ perd ses détails plus fins que la longueur d'onde.
