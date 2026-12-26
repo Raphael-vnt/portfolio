@@ -49,6 +49,7 @@
           <li><a href="#3.2">III.2 Résolution de l'équation de Helmholtz par transformée de Fourier</a></li>
           <li><a href="#3.3">III.3 Le nombre d'onde longitudinal \(k_z\)</a></li>
           <li><a href="#3.4">III.4 Propagation d'un plan à un autre</a></li>
+          <li><a href="#3.5">III.5 Champ électrique vectoriel : condition d'onde plane</a></li>
         </ul>
       </li>
     </ul>
@@ -1226,6 +1227,146 @@
     <p>
       Les composantes \(u\) ont été traitées jusqu'ici séparément. La suite consiste à imposer la condition \(\nabla \cdot \tilde{\mathbf{E}} = 0\), qui relie les spectres des trois
       composantes du champ électrique.
+    </p>
+
+    <h3 id="3.5">III.5 Champ électrique vectoriel : condition d'onde plane</h3>
+
+    <p>
+      Appliquons le résultat de III.2 à chacune des trois composantes du champ électrique. Pour \(i \in \{x, y, z\}\), notons \(F_i = \mathcal{F}\{\tilde{E}_i(\cdot, \cdot, 0)\}\)
+      le spectre de la composante \(\tilde{E}_i\) sur le plan \(z = 0\), et regroupons-les dans le <b>spectre vectoriel</b> \(\mathbf{F}\). Avec le vecteur d'onde \(\mathbf{k}\), on pose :
+      \[
+        \begin{aligned}
+          \mathbf{F}(k_x, k_y) &= F_x(k_x, k_y) \, \vec{e}_x + F_y(k_x, k_y) \, \vec{e}_y + F_z(k_x, k_y) \, \vec{e}_z \, , \\
+          \mathbf{k} &= k_x \, \vec{e}_x + k_y \, \vec{e}_y + k_z \, \vec{e}_z \, ,
+        \end{aligned} \tag{63}
+      \]
+      de sorte que \(\mathbf{k} \cdot \overrightarrow{OM} = k_x x + k_y y + k_z z\). Les trois représentations scalaires se regroupent alors en une seule :
+      \[
+        \tilde{\mathbf{E}}(M) = \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \mathbf{F}(k_x, k_y) \, e^{-j \mathbf{k} \cdot \overrightarrow{OM}} \, \text{d}k_x \, \text{d}k_y \, , \qquad z \geq 0 \, . \tag{64}
+      \]
+      Les trois spectres \(F_x, F_y, F_z\) ont été obtenus indépendamment les uns des autres. Or le champ électrique doit aussi vérifier \(\nabla \cdot \tilde{\mathbf{E}} = 0\) (II.4.4),
+      ce qui les relie.
+    </p>
+
+    <p>
+      <b>Étape 1 : divergence de la représentation.</b> Pour une onde plane, chaque dérivation fait sortir un facteur :
+      \(\partial_x e^{-j \mathbf{k} \cdot \overrightarrow{OM}} = - j k_x \, e^{-j \mathbf{k} \cdot \overrightarrow{OM}}\), et de même en \(y\) et en \(z\).
+      En admettant que l'on peut dériver sous le signe intégrale :
+      \[
+        \begin{aligned}
+          \nabla \cdot \tilde{\mathbf{E}}(M) &= \partial_x \tilde{E}_x + \partial_y \tilde{E}_y + \partial_z \tilde{E}_z \\
+            &= \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \bigl( - j k_x F_x - j k_y F_y - j k_z F_z \bigr) \, e^{-j \mathbf{k} \cdot \overrightarrow{OM}} \, \text{d}k_x \, \text{d}k_y \\
+            &= \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} - j \, (\mathbf{k} \cdot \mathbf{F}) \, e^{-j \mathbf{k} \cdot \overrightarrow{OM}} \, \text{d}k_x \, \text{d}k_y \, ,
+        \end{aligned} \tag{65}
+      \]
+      où \(\mathbf{k} \cdot \mathbf{F} = k_x F_x + k_y F_y + k_z F_z\). Ce produit est pris sans conjugaison, bien que \(k_z\) et \(\mathbf{F}\) soient complexes.
+    </p>
+
+    <p>
+      <b>Étape 2 : condition d'onde plane.</b> La divergence est nulle en tout point du demi-espace, en particulier sur le plan \(z = 0\). Pour \(z = 0\), l'égalité précédente donne :
+      \[
+        \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} - j \, (\mathbf{k} \cdot \mathbf{F})(k_x, k_y) \, e^{-j (k_x x + k_y y)} \, \text{d}k_x \, \text{d}k_y = 0 \qquad \text{pour tout } (x, y) \in \mathbb{R}^2 \, . \tag{66}
+      \]
+      Le membre de gauche est la transformée de Fourier inverse de la fonction \((k_x, k_y) \mapsto - j \, \mathbf{k} \cdot \mathbf{F}\). Or la transformée de Fourier est injective :
+      une fonction dont la transformée inverse est identiquement nulle est elle-même nulle. On obtient donc, pour tous \((k_x, k_y)\) :
+      \[
+        \boxed{
+          \begin{aligned}
+            \mathbf{k} \cdot \mathbf{F}(k_x, k_y) &= k_x \, F_x(k_x, k_y) + k_y \, F_y(k_x, k_y) + k_z \, F_z(k_x, k_y) \\
+                                                  &= 0
+          \end{aligned}
+        } \tag{67}
+      \]
+      C'est la <b>condition d'onde plane</b> : chaque onde plane \(\mathbf{F} \, e^{-j \mathbf{k} \cdot \overrightarrow{OM}}\) du spectre est <i>transverse</i>, son amplitude vectorielle étant
+      orthogonale à son vecteur d'onde, comme pour l'onde de II.4.5.
+    </p>
+
+    <p>
+      <b>Étape 3 : la composante normale se déduit des composantes tangentielles.</b> Comme \(k_z \neq 0\) (III.3), on peut résoudre la condition d'onde plane en \(F_z\).
+      En notant \(\mathbf{k}_T = k_x \, \vec{e}_x + k_y \, \vec{e}_y\) et \(\mathbf{F}_T = F_x \, \vec{e}_x + F_y \, \vec{e}_y\) les parties tangentielles du vecteur d'onde et du spectre :
+      \[
+        \begin{aligned}
+          F_z &= - \cfrac{k_x F_x + k_y F_y}{k_z} \\
+              &= - \cfrac{\mathbf{k}_T \cdot \mathbf{F}_T}{k_z} \, .
+        \end{aligned} \tag{68}
+      \]
+      En reportant dans la représentation vectorielle, on obtient le champ électrique complet à partir du seul spectre tangentiel :
+      \[
+        \boxed{ \tilde{\mathbf{E}}(M) = \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \left( \mathbf{F}_T(k_x, k_y) - \cfrac{\mathbf{k}_T \cdot \mathbf{F}_T(k_x, k_y)}{k_z} \, \vec{e}_z \right)
+          e^{-j (k_x x + k_y y + k_z z)} \, \text{d}k_x \, \text{d}k_y \, , \qquad z \geq 0 \, , } \tag{69}
+      \]
+      où \(\mathbf{F}_T\) est le spectre tangentiel. Calculons-le à partir de III.2. Pour \(i \in \{x, y\}\), la relation \(U(k_x, k_y, z) = F(k_x, k_y) \, e^{-j k_z z}\),
+      appliquée à \(u = \tilde{E}_i\) et évaluée en \(z = 0\), donne \(U_i(k_x, k_y, 0) = F_i(k_x, k_y)\). Or, par définition de \(U_i\) (étape 1 de III.2), \(U_i(\cdot, \cdot, 0)\)
+      est la transformée de Fourier de \((x, y) \mapsto \tilde{E}_i(x, y, 0)\). Ainsi, pour \(i \in \{x, y\}\) :
+      \[
+        \begin{aligned}
+          F_i(k_x, k_y) &= U_i(k_x, k_y, 0) \\
+                        &= \iint_{\mathbb{R}^2} \tilde{E}_i(x, y, 0) \, e^{j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \, .
+        \end{aligned} \tag{70}
+      \]
+      En reportant dans \(\mathbf{F}_T = F_x \, \vec{e}_x + F_y \, \vec{e}_y\), puis en regroupant les deux intégrales par linéarité (les vecteurs \(\vec{e}_x\) et \(\vec{e}_y\) étant constants) :
+      \[
+        \begin{aligned}
+          \mathbf{F}_T(k_x, k_y) &= \left( \iint_{\mathbb{R}^2} \tilde{E}_x(x, y, 0) \, e^{j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \right) \vec{e}_x
+                                  + \left( \iint_{\mathbb{R}^2} \tilde{E}_y(x, y, 0) \, e^{j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \right) \vec{e}_y \\
+                                 &= \iint_{\mathbb{R}^2} \bigl( \tilde{E}_x(x, y, 0) \, \vec{e}_x + \tilde{E}_y(x, y, 0) \, \vec{e}_y \bigr) \, e^{j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \, .
+        \end{aligned} \tag{71}
+      \]
+      Le spectre tangentiel est donc la transformée de Fourier, composante par composante, du champ tangentiel
+      \(\tilde{\mathbf{E}}_T(x, y, 0) = \tilde{E}_x(x, y, 0) \, \vec{e}_x + \tilde{E}_y(x, y, 0) \, \vec{e}_y\) sur le plan \(z = 0\).
+      Les <b>deux composantes tangentielles</b> de \(\tilde{\mathbf{E}}\) sur un plan suffisent donc à déterminer le champ électrique vectoriel dans tout le demi-espace :
+      la composante normale \(\tilde{E}_z\) sur le plan n'est pas une donnée indépendante.
+    </p>
+
+    <p>
+      <b>Choix des données sur le plan.</b> Ce résultat justifie le principe des mesures en champ proche planaire : une sonde mesure les deux composantes tangentielles
+      \(\tilde{E}_x\) et \(\tilde{E}_y\) sur un plan situé devant l'antenne, et la composante normale \(\tilde{E}_z\) se calcule par la condition d'onde plane au lieu d'être mesurée.
+      Il y a deux raisons à cela.
+    </p>
+
+    <ul>
+      <li>
+        <b>La composante normale n'apporte aucune information.</b> Elle est entièrement déterminée par les composantes tangentielles, et la calculer par la condition d'onde plane
+        garantit que le champ obtenu vérifie \(\nabla \cdot \tilde{\mathbf{E}} = 0\).
+      </li>
+      <li>
+        <b>Le champ n'est connu que sur une zone finie du plan.</b> Pour calculer les transformées de Fourier, on le prend nul en dehors de cette zone. Cette approximation
+        est raisonnable pour les composantes tangentielles, mais pas pour la composante normale. Prenons l'exemple d'une ouverture rayonnante pratiquée dans un plan conducteur parfait :
+        à la surface d'un conducteur parfait, le champ électrique est normal à la surface, si bien que sa composante tangentielle s'annule sur le conducteur, mais pas sa composante
+        normale (tableau 2). Prendre \(\tilde{\mathbf{E}}_T\) nul hors de l'ouverture est donc exact, alors que prendre \(\tilde{E}_z\) nul hors de l'ouverture serait faux.
+      </li>
+    </ul>
+
+    <div class="table-wrap">
+      <table class="latex">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Sur le conducteur</th>
+            <th>Dans l'ouverture</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Composantes tangentielles \(\tilde{E}_x, \tilde{E}_y\)</th>
+            <td>nulles</td>
+            <td>non nulles</td>
+          </tr>
+          <tr>
+            <th scope="row">Composante normale \(\tilde{E}_z\)</th>
+            <td>non nulle</td>
+            <td>non nulle</td>
+          </tr>
+        </tbody>
+        <caption><strong>Tableau 2.</strong> Champ électrique sur le plan \(z = 0\) pour une ouverture pratiquée dans un plan conducteur parfait</caption>
+      </table>
+    </div>
+
+    <p>
+      <b>Remarque sur le cas sans pertes.</b> Si \(k\) est réel, \(k_z\) s'annule sur le cercle \(k_x^2 + k_y^2 = k^2\), qui correspond aux ondes rasantes, se propageant
+      parallèlement au plan. L'expression de \(F_z\) y est singulière. Au voisinage de ce cercle, \(k_z = \sqrt{(k - \lVert \mathbf{k}_T \rVert)(k + \lVert \mathbf{k}_T \rVert)}\)
+      se comporte comme \(\sqrt{2 k \, (k - \lVert \mathbf{k}_T \rVert)}\), et l'intégrande comme \((k - \lVert \mathbf{k}_T \rVert)^{-1/2}\). Cette singularité est intégrable en deux
+      dimensions, de sorte que l'intégrale reste finie. Avec pertes, \(k_z\) ne s'annule jamais (III.3), et la question ne se pose pas.
     </p>
 
 
