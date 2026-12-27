@@ -1007,7 +1007,8 @@
     </p>
 
     <p>
-      <b>Transformée d'une dérivée.</b> Supposons \(g\) de classe \(\mathcal{C}^1\), \(g\) et \(\partial_x g\) intégrables, et \(g(x, y) \to 0\) lorsque \(\lvert x \rvert \to \infty\).
+      <b>Transformée d'une dérivée.</b> Supposons \(g\) de classe \(\mathcal{C}^1\), \(g\), \(\partial_x g\) et \(\partial_y g\) intégrables, et \(g(x, y) \to 0\) lorsque \(\lvert x \rvert \to \infty\)
+      ou \(\lvert y \rvert \to \infty\) : autrement dit, <b>\(g\) s'annule sur les bords du plan</b>.
       Pour \(y\) fixé, une intégration par parties en \(x\) donne :
       \[
         \begin{aligned}
@@ -1020,7 +1021,7 @@
       \[
         \mathcal{F}\{\partial_x g\}(k_x, k_y) = - j k_x \, G(k_x, k_y) \, . \tag{45}
       \]
-      Si de plus \(g\) est de classe \(\mathcal{C}^2\) et que \(\partial_x g\) vérifie les mêmes hypothèses que \(g\), on applique ce résultat à \(\partial_x g\), puis à \(g\) :
+      Si de plus \(g\) est de classe \(\mathcal{C}^2\), et que \(\partial_x g\) et \(\partial_y g\) vérifient les mêmes hypothèses que \(g\), i.e s'annulent en bord du plan, on applique ce résultat à \(\partial_x g\), puis à \(g\) :
       \[
         \begin{aligned}
           \mathcal{F}\{\partial_x^2 g\} &= \mathcal{F}\{\partial_x (\partial_x g)\} \\
@@ -1029,16 +1030,14 @@
                                         &= - k_x^2 \, G \, ,
         \end{aligned} \tag{46}
       \]
-      et de même \(\mathcal{F}\{\partial_y^2 g\} = - k_y^2 \, G\). La transformée de Fourier change ainsi les dérivées en \(x\) et \(y\) en multiplications, comme le régime harmonique
-      changeait \(\partial_t\) en \(j \omega\).
+      et de même \(\mathcal{F}\{\partial_y^2 g\} = - k_y^2 \, G\).
     </p>
 
     <h3 id="3.2">III.2 Résolution de l'équation de Helmholtz par transformée de Fourier</h3>
 
     <p>
       On suppose les sources situées dans le demi-espace \(z < 0\), et le demi-espace \(z \geq 0\) sans source, rempli d'un milieu linéaire, homogène et isotrope de nombre d'onde
-      \(k = \beta - j \alpha\) (II.4.4). En coordonnées cartésiennes, les vecteurs \(\vec{e}_x, \vec{e}_y, \vec{e}_z\) ne dépendent pas du point : le laplacien vectoriel agit composante
-      par composante, et l'équation de Helmholtz vectorielle équivaut à trois équations scalaires identiques. Chaque composante \(u \in \{ \tilde{E}_x, \tilde{E}_y, \tilde{E}_z \}\)
+      \(k = \beta - j \alpha\) (II.4.4). En coordonnées cartésiennes, les vecteurs \(\vec{e}_x, \vec{e}_y, \vec{e}_z\) ne dépendent pas du point et l'équation de Helmholtz vectorielle équivaut à trois équations scalaires. Chaque composante \(u \in \{ \tilde{E}_x, \tilde{E}_y, \tilde{E}_z \}\)
       du phaseur vérifie donc, pour \(z \geq 0\) :
       \[
         \partial_x^2 u + \partial_y^2 u + \partial_z^2 u + k^2 \, u = 0 \, . \tag{47}
@@ -1046,12 +1045,15 @@
       On suppose connue la valeur de \(u\) sur le plan \(z = 0\) : \(u(x, y, 0) = f(x, y)\), où \(f\) est, par exemple, une composante tangentielle du champ mesuré.
     </p>
 
+    
+
     <p>
       <b>Étape 1 : transformée de Fourier en \((x, y)\).</b> Pour chaque \(z \geq 0\), notons \(U(k_x, k_y, z)\) la transformée de Fourier de \((x, y) \mapsto u(x, y, z)\) :
       \[
         U(k_x, k_y, z) = \iint_{\mathbb{R}^2} u(x, y, z) \, e^{j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \, . \tag{48}
       \]
-      On suppose \(u\) assez régulière et décroissante pour que les hypothèses de III.1 soient vérifiées pour chaque \(z\). La transformée de Fourier étant linéaire,
+      On suppose \(u\) assez régulière pour que les hypothèses de III.1 soient vérifiées pour chaque \(z\) : en particulier, \(u\) et ses dérivées tendent vers 0
+      lorsque \(\lvert x \rvert \to \infty\) ou \(\lvert y \rvert \to \infty\), i.e le champ s'annule sur les bords du plan. La transformée de Fourier étant linéaire,
       l'appliquer à l'équation de Helmholtz donne :
       \[
         \mathcal{F}\{\partial_x^2 u\} + \mathcal{F}\{\partial_y^2 u\} + \mathcal{F}\{\partial_z^2 u\} + k^2 \, \mathcal{F}\{u\} = 0 \, . \tag{49}
@@ -1219,15 +1221,40 @@
     </p>
 
     <p>
-      Le passage inverse, d'un plan éloigné vers un plan plus proche des sources (\(z_2 < z_1\)), multiplie au contraire les composantes évanescentes par une exponentielle croissante :
-      le moindre bruit de mesure à haute fréquence spatiale est fortement amplifié. Cette rétropropagation est un problème <i>mal posé</i>, qui impose en pratique de filtrer ou de
-      régulariser les hautes fréquences spatiales du spectre.
+      Le passage à un plan plus proche des sources a pour nom la <i>rétropropagation</i> et correspond au cas \(z_2 < z_1\).
+      La figure 11 illustre un exemple avec des sondes mesurant le champ tangentiel sur le plan \(z = 0\), dans le liquide, alors que le champ recherché se trouve sur le plan \(z = -d\), plus près de la source.
+      Le liquide compris entre ces deux plans ne contient aucune source, de sorte que la représentation par spectre d'ondes planes de III.2 y reste valable. En prenant
+      \(z_1 = 0\) et \(z_2 = -d\) dans la relation précédente :
+      \[
+        u(\cdot, \cdot, -d) = \mathcal{F}^{-1} \Bigl\{ \mathcal{F}\{ u(\cdot, \cdot, 0) \} \, e^{+j k_z d} \Bigr\} \, . \tag{63}
+      \]
+      Comme \(\operatorname{Im}(k_z) \leq 0\) (III.3), le propagateur \(e^{+j k_z d}\) a un module supérieur ou égal à 1 :
+      \[
+        \bigl\lvert e^{+j k_z d} \bigr\rvert = e^{- \operatorname{Im}(k_z) \, d} \geq 1 \, . \tag{64}
+      \]
+      La rétropropagation amplifie donc le spectre, au lieu de l'atténuer.
     </p>
 
     <p>
+      Cette amplification rend la rétropropagation délicate. Sans pertes, seules les composantes évanescentes sont amplifiées, d'un facteur
+      \(e^{\sqrt{k_x^2 + k_y^2 - k^2} \, d}\) qui croît très vite avec les fréquences spatiales. Avec pertes, comme dans le liquide, toutes les composantes le sont, et d'autant plus
+      que \(k_x^2 + k_y^2\) est grand, puisque \(-\operatorname{Im}(k_z)\) croît avec \(\lvert k_x \rvert\) (figure 10). Or les hautes fréquences spatiales du champ mesuré contiennent
+      surtout du bruit de mesure, qui se trouve alors fortement amplifié : la rétropropagation est un problème <i>mal posé</i>, qui impose en pratique de filtrer ou de régulariser
+      les hautes fréquences spatiales du spectre avant de revenir au domaine spatial.
+    </p>
+
+
+
+    <figure style="text-align:center;">
+      <img src="{{ url_for('static', filename='images/PWS/retropropagation.png') }}" alt="retropropagation" width="470">
+      <figcaption><strong>Figure 11.</strong> Rétropropagation vers \(z < 0 \) à partir du plan de sondes</figcaption>
+    </figure>
+
+     <p>
       Les composantes \(u\) ont été traitées jusqu'ici séparément. La suite consiste à imposer la condition \(\nabla \cdot \tilde{\mathbf{E}} = 0\), qui relie les spectres des trois
       composantes du champ électrique.
     </p>
+
 
     <h3 id="3.5">III.5 Champ électrique vectoriel : condition d'onde plane</h3>
 
@@ -1238,11 +1265,11 @@
         \begin{aligned}
           \mathbf{F}(k_x, k_y) &= F_x(k_x, k_y) \, \vec{e}_x + F_y(k_x, k_y) \, \vec{e}_y + F_z(k_x, k_y) \, \vec{e}_z \, , \\
           \mathbf{k} &= k_x \, \vec{e}_x + k_y \, \vec{e}_y + k_z \, \vec{e}_z \, ,
-        \end{aligned} \tag{63}
+        \end{aligned} \tag{65}
       \]
       de sorte que \(\mathbf{k} \cdot \overrightarrow{OM} = k_x x + k_y y + k_z z\). Les trois représentations scalaires se regroupent alors en une seule :
       \[
-        \tilde{\mathbf{E}}(M) = \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \mathbf{F}(k_x, k_y) \, e^{-j \mathbf{k} \cdot \overrightarrow{OM}} \, \text{d}k_x \, \text{d}k_y \, , \qquad z \geq 0 \, . \tag{64}
+        \tilde{\mathbf{E}}(M) = \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \mathbf{F}(k_x, k_y) \, e^{-j \mathbf{k} \cdot \overrightarrow{OM}} \, \text{d}k_x \, \text{d}k_y \, , \qquad z \geq 0 \, . \tag{66}
       \]
       Les trois spectres \(F_x, F_y, F_z\) ont été obtenus indépendamment les uns des autres. Or le champ électrique doit aussi vérifier \(\nabla \cdot \tilde{\mathbf{E}} = 0\) (II.4.4),
       ce qui les relie.
@@ -1257,7 +1284,7 @@
           \nabla \cdot \tilde{\mathbf{E}}(M) &= \partial_x \tilde{E}_x + \partial_y \tilde{E}_y + \partial_z \tilde{E}_z \\
             &= \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \bigl( - j k_x F_x - j k_y F_y - j k_z F_z \bigr) \, e^{-j \mathbf{k} \cdot \overrightarrow{OM}} \, \text{d}k_x \, \text{d}k_y \\
             &= \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} - j \, (\mathbf{k} \cdot \mathbf{F}) \, e^{-j \mathbf{k} \cdot \overrightarrow{OM}} \, \text{d}k_x \, \text{d}k_y \, ,
-        \end{aligned} \tag{65}
+        \end{aligned} \tag{67}
       \]
       où \(\mathbf{k} \cdot \mathbf{F} = k_x F_x + k_y F_y + k_z F_z\). Ce produit est pris sans conjugaison, bien que \(k_z\) et \(\mathbf{F}\) soient complexes.
     </p>
@@ -1265,7 +1292,7 @@
     <p>
       <b>Étape 2 : condition d'onde plane.</b> La divergence est nulle en tout point du demi-espace, en particulier sur le plan \(z = 0\). Pour \(z = 0\), l'égalité précédente donne :
       \[
-        \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} - j \, (\mathbf{k} \cdot \mathbf{F})(k_x, k_y) \, e^{-j (k_x x + k_y y)} \, \text{d}k_x \, \text{d}k_y = 0 \qquad \text{pour tout } (x, y) \in \mathbb{R}^2 \, . \tag{66}
+        \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} - j \, (\mathbf{k} \cdot \mathbf{F})(k_x, k_y) \, e^{-j (k_x x + k_y y)} \, \text{d}k_x \, \text{d}k_y = 0 \qquad \text{pour tout } (x, y) \in \mathbb{R}^2 \, . \tag{68}
       \]
       Le membre de gauche est la transformée de Fourier inverse de la fonction \((k_x, k_y) \mapsto - j \, \mathbf{k} \cdot \mathbf{F}\). Or la transformée de Fourier est injective :
       une fonction dont la transformée inverse est identiquement nulle est elle-même nulle. On obtient donc, pour tous \((k_x, k_y)\) :
@@ -1275,7 +1302,7 @@
             \mathbf{k} \cdot \mathbf{F}(k_x, k_y) &= k_x \, F_x(k_x, k_y) + k_y \, F_y(k_x, k_y) + k_z \, F_z(k_x, k_y) \\
                                                   &= 0
           \end{aligned}
-        } \tag{67}
+        } \tag{69}
       \]
       C'est la <b>condition d'onde plane</b> : chaque onde plane \(\mathbf{F} \, e^{-j \mathbf{k} \cdot \overrightarrow{OM}}\) du spectre est <i>transverse</i>, son amplitude vectorielle étant
       orthogonale à son vecteur d'onde, comme pour l'onde de II.4.5.
@@ -1288,30 +1315,32 @@
         \begin{aligned}
           F_z &= - \cfrac{k_x F_x + k_y F_y}{k_z} \\
               &= - \cfrac{\mathbf{k}_T \cdot \mathbf{F}_T}{k_z} \, .
-        \end{aligned} \tag{68}
+        \end{aligned} \tag{70}
       \]
-      En reportant dans la représentation vectorielle, on obtient le champ électrique complet à partir du seul spectre tangentiel :
+      En passant par la notation vectorielle, on obtient le champ électrique complet à partir du spectre tangentiel :
       \[
         \boxed{ \tilde{\mathbf{E}}(M) = \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \left( \mathbf{F}_T(k_x, k_y) - \cfrac{\mathbf{k}_T \cdot \mathbf{F}_T(k_x, k_y)}{k_z} \, \vec{e}_z \right)
-          e^{-j (k_x x + k_y y + k_z z)} \, \text{d}k_x \, \text{d}k_y \, , \qquad z \geq 0 \, , } \tag{69}
+          e^{-j (k_x x + k_y y + k_z z)} \, \text{d}k_x \, \text{d}k_y \, , \qquad z \geq 0 \, , } \tag{71}
       \]
-      où \(\mathbf{F}_T\) est le spectre tangentiel. Calculons-le à partir de III.2. Pour \(i \in \{x, y\}\), la relation \(U(k_x, k_y, z) = F(k_x, k_y) \, e^{-j k_z z}\),
-      appliquée à \(u = \tilde{E}_i\) et évaluée en \(z = 0\), donne \(U_i(k_x, k_y, 0) = F_i(k_x, k_y)\). Or, par définition de \(U_i\) (étape 1 de III.2), \(U_i(\cdot, \cdot, 0)\)
-      est la transformée de Fourier de \((x, y) \mapsto \tilde{E}_i(x, y, 0)\). Ainsi, pour \(i \in \{x, y\}\) :
+      où \(\mathbf{F}_T\) est le spectre tangentiel. Pour \(i \in \{x, y\}\), la relation \(U(k_x, k_y, z) = F(k_x, k_y) \, e^{-j k_z z}\),
+      appliquée à \(u = \tilde{E}_i\) et \(z = 0\), donne \(U_i(k_x, k_y, 0) = F_i(k_x, k_y)\). Ainsi, pour \(i \in \{x, y\}\) :
       \[
         \begin{aligned}
           F_i(k_x, k_y) &= U_i(k_x, k_y, 0) \\
                         &= \iint_{\mathbb{R}^2} \tilde{E}_i(x, y, 0) \, e^{j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \, .
-        \end{aligned} \tag{70}
+        \end{aligned} \tag{72}
       \]
-      En reportant dans \(\mathbf{F}_T = F_x \, \vec{e}_x + F_y \, \vec{e}_y\), puis en regroupant les deux intégrales par linéarité (les vecteurs \(\vec{e}_x\) et \(\vec{e}_y\) étant constants) :
+      Puis par linéarité des deux intégrales :
       \[
         \begin{aligned}
-          \mathbf{F}_T(k_x, k_y) &= \left( \iint_{\mathbb{R}^2} \tilde{E}_x(x, y, 0) \, e^{j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \right) \vec{e}_x
+          \mathbf{F}_T(k_x, k_y) &=  F_x(k_x,k_y) \, \vec{e}_x + F_y(k_x,k_y) \, \vec{e}_y \\
+                                 &= \left( \iint_{\mathbb{R}^2} \tilde{E}_x(x, y, 0) \, e^{j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \right) \vec{e}_x 
                                   + \left( \iint_{\mathbb{R}^2} \tilde{E}_y(x, y, 0) \, e^{j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \right) \vec{e}_y \\
                                  &= \iint_{\mathbb{R}^2} \bigl( \tilde{E}_x(x, y, 0) \, \vec{e}_x + \tilde{E}_y(x, y, 0) \, \vec{e}_y \bigr) \, e^{j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \, .
-        \end{aligned} \tag{71}
+        \end{aligned} 
+        \tag{73}
       \]
+
       Le spectre tangentiel est donc la transformée de Fourier, composante par composante, du champ tangentiel
       \(\tilde{\mathbf{E}}_T(x, y, 0) = \tilde{E}_x(x, y, 0) \, \vec{e}_x + \tilde{E}_y(x, y, 0) \, \vec{e}_y\) sur le plan \(z = 0\).
       Les <b>deux composantes tangentielles</b> de \(\tilde{\mathbf{E}}\) sur un plan suffisent donc à déterminer le champ électrique vectoriel dans tout le demi-espace :
