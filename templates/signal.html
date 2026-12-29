@@ -58,8 +58,7 @@
 
   <div class="text-block">
     <h1 id="intro">
-    Cheat sheet sur la technologie Art-Fi.
-    <span class="subtitle">Formulation et implémentation</span>
+    Traitement du signal pour la mesure de DAS
     </h1>
 
     <div class="tags">
@@ -73,9 +72,7 @@
     </div>
 
     <p>
-     Cette page a pour but de présenter et rappeler certaines notions essentielles en traitement du signal et electromagnetisme.
-     Le traitement du signal est la discipline qui développe et étudie les techniques de traitement, d'analyse et d'interprétation des signaux.
-
+      Dans cet article, nous présentons les différentes étapes et techniques d'acquisition du signal  
     </p>
 
     
@@ -505,142 +502,6 @@
       n'importe quelle lecture ponctuelle sur la forme d'onde.
     </p>
 
-
-
-
-    <h2 id="2">II. Electromagnetisme : Rappel des principes physiques </h2>
-
-    Cette section a pour but de rappeler dans les grandes lignes les principes physiques de l'electromagnetisme.
-
-    <h3 id="2.1">Signal continu périodique </h3>
-
-    <p>
-      Un signal périodique dans le temps peut être entièrement caractérisé par 
-      son <strong>amplitude</strong> (force du signal) et sa <strong>phase</strong> (position dans le cycle). 
-      Soit un signal sinusoïdal :
-      \[ f(t) = A \sin(\omega t + \alpha), \]
-      \( \omega \) est la pulsation, \(\alpha\) la phase initiale, et  \(A\) l'amplitude : un réel positif qui a la même unité que \(f(t)\) (volts, mètres, etc.).
-      On a de plus : 
-      \[\omega = 2\pi f = \dfrac{2\pi}{T},  \tag{1}\] 
-      avec \(T\) la période et \(f\) la fréquence du signal. 
-      La phase instantanée vérifie alors \( \phi(t) = \omega t + \alpha \) à \(2\pi\) près.  La phase est une grandeur exprimée 
-      en radians car pouvant toujours être ramenée sur le cercle unité du fait de la périodicité de \(2\pi\).
-    </p>
-
-    <p>
-      Des signaux de même pulsation dont les phases sont identiques sont dits <strong>en phase</strong>, sinon ils sont 
-      <strong>déphasés</strong>. S'ils diffèrent d'une demi-période (déphasage de \(\pi\)), ils sont en 
-      <strong>opposition de phase</strong>. Pour des ondes, on parle alors d'<strong>interférences</strong> 
-      <strong>constructives</strong> (amplitudes qui s'additionnent) ou <strong>destructives</strong> (amplitudes qui se retranchent).
-    </p>
-
-
-    <h4 id="1">Notation complexe </h4>
-
-
-    <p>
-      On utilise généralement la notation complexe pour encoder l'information de la phase et de l'amplitude,
-      via la formule d'Euler : 
-      \[ e^{i\theta} = \cos(\theta) + i \sin(\theta).
-      \tag{2}
-      \]
-      Un signal réel sinusoïdal \( s(t) = A \cos(\omega t + \alpha) \) peut s'écrire comme la partie réelle d'un signal complexe :
-      \[ s(t) = \text{Re}\left[ A \, e^{i(\omega t + \alpha)} \right] 
-      = \text{Re}\left[ A e^{i( \alpha)}\, e^{i\omega t} \right] 
-       = \text{Re}\left[ \underline{S} \, e^{i \omega t} \right] 
-       \]
-
-      où l'on a factorisé la dépendance temporelle \( e^{i\omega t} \) commune aux signaux de même pulsation et regroupé 
-      l'amplitude et la phase initial en une quantité \( \underline{S}  \in \mathbb{C}\) nommée <strong>phaseur</strong> :
-      \[ \underline{S} = A \, e^{i\alpha} = A\cos(\alpha) + i A \sin(\alpha) \]
-
-       \( |\underline{S}| = A \) donne l'amplitude du signal et 
-      \( \arg(\underline{S}) = \alpha \) la phase initiale.
-    </p>
-
-    <p>
-      L'intérêt  de cette notation est  aussi de transformer des opérations complexes en  
-      opérations algébriques sur les phaseurs. En effet, dériver revient à multiplier par \( i \omega \) :
-      \[ \frac{d}{dt}\left( \underline{S} \, e^{i \omega t} \right) = i \omega \, \underline{S} \, e^{i \omega t} \]
-      et intégrer revient à diviser par \( i \omega \) :
-      \[ \int \underline{S} \, e^{i \omega t} \, dt = \frac{\underline{S}}{i \omega} \, e^{i \omega t} + C \]
-      Un déphasage de \( \varphi_0 \) se traduit simplement par une multiplication du phaseur par \( e^{i \varphi_0} \).
-    </p>
-
-    <p>
-      Cette représentation est très pratique pour sommer des signaux de même pulsation \(\omega\), i.e de même fréquence 
-      car la somme des signaux réels  correspond exactement à la partie réelle de la somme des phaseurs : 
-      \[ s_1(t) + s_2(t) = \text{Re}\left[ (\underline{S}_1 + \underline{S}_2) \, e^{i \omega t} \right] \]
-    </p>
-
-    <p>
-      <strong>Attention :</strong> cette simplification n'est valable que pour des opérations linéaires . Par exemple, généralement : <br>
-       \( \text{Re}[\underline{S}_1 e^{i\omega t}] \cdot \text{Re}[\underline{S}_2 e^{i\omega t}] \neq 
-      \text{Re}[\underline{S}_1 \underline{S}_2 e^{2i\omega t}] \).
-    </p>
-
-    <section id="glossaire">
-  <h2>Glossaire</h2>
-
-  <p>
-    <strong>ADC</strong> : <em>Analog-to-Digital Converter</em> : convertisseur permettant de transformer un signal analogique en signal numérique.<br>
-    <strong>AFNOR</strong> : <em>Association française de normalisation</em> : organisme français chargé notamment de la normalisation et de la certification.<br>
-    <strong>AFNUM</strong> : <em>Alliance Française des Industries du Numérique</em> : association professionnelle qui représente en France les industriels de l’électronique, des antennes, des réseaux 
-    d’infrastructures télécom, de l’informatique, de l’impression, de la photographie et des objets connectés. <br>
-    <strong>AGC</strong> : <em>Automatic Gain Control</em> : dispositif permettant d’ajuster automatiquement le gain d’un signal.<br>
-    <strong>ANFR</strong> : <em>Agence nationale des fréquences</em> : organisme français chargé notamment de la gestion du spectre radioélectrique.<br>
-    <strong>ARF</strong> : <br>
-    <strong>BancCalCV</strong> : <br>
-    <strong>BDD</strong> : <em>Base de données</em> : ensemble structuré de données permettant leur stockage, leur consultation et leur traitement.<br>
-    <strong>BEQ</strong> : <br>
-    <strong>CST</strong> : <em>Computer Simulation Technology</em> : logiciel de simulation électromagnétique, notamment utilisé pour simuler les champs et les antennes.<br>
-    <strong>CV</strong> : <br>
-    <strong>D-Phase</strong> : <br>
-    <strong>DAS</strong> : <em>Débit d’absorption spécifique</em> (<em>Specific Absorption Rate, SAR</em>) : mesure de l’énergie électromagnétique absorbée par un tissu biologique, exprimée en W/kg.<br>
-    <strong>DC</strong> : <em>Direct Current</em> : courant électrique continu.<br>
-    <strong>DPVI</strong> : <br>
-    <strong>DSSP</strong> : <br>
-    <strong>DUT</strong> : <em>Device Under Test</em> : dispositif ou équipement soumis à un test ou à une mesure.<br>
-    <strong>EIRP</strong> : <em>Equivalent Isotropically Radiated Power</em> : puissance rayonnée équivalente d’une antenne isotrope, tenant compte de la puissance émise et du gain de l’antenne.<br>
-    <strong>EM</strong> : <em>Electromagnetic</em> : relatif à l’électromagnétisme ou aux phénomènes électromagnétiques.<br>
-    <strong>EMC</strong> : <em>Electromagnetic Compatibility</em> : compatibilité électromagnétique, c’est-à-dire capacité d’un équipement à fonctionner correctement sans perturber ou être perturbé par son environnement électromagnétique.<br>
-    <strong>FCC</strong> : <em>Federal Communications Commission</em> : organisme américain chargé notamment de réglementer les communications électroniques et les fréquences radio.<br>
-    <strong>Feko</strong> : logiciel de simulation électromagnétique utilisé notamment pour l’analyse d’antennes et de structures rayonnantes.<br>
-    <strong>FFT</strong> : <em>Fast Fourier Transform</em> : algorithme permettant de calculer efficacement la transformée de Fourier discrète.<br>
-    <strong>FIX</strong> : <br>
-    <strong>FT</strong> : <em>Fourier Transform</em> : transformation permettant de représenter un signal dans le domaine fréquentiel.<br>
-    <strong>GP</strong> : <br>
-    <strong>IEC</strong> : <em>International Electrotechnical Commission</em> : organisme international élaborant des normes dans les domaines électrique, électronique et électrotechnique.<br>
-    <strong>IEEE</strong> : <em>Institute of Electrical and Electronics Engineers</em> : organisation internationale produisant notamment des normes et publications scientifiques dans les domaines de l’électronique, de l’informatique et des télécommunications.<br>
-    <strong>KLOK</strong> : <br>
-    <strong>LTE</strong> : <em>Long Term Evolution</em> : standard de télécommunications mobiles correspondant notamment à la 4G.<br>
-    <strong>LPN Body</strong> : <br>
-    <strong>MIMO</strong> : <em>Multiple-Input Multiple-Output</em> : technique utilisant plusieurs antennes en émission et/ou en réception pour améliorer les performances d’une liaison radio.<br>
-    <strong>MUX</strong> : <em>Multiplexer</em> : dispositif permettant de sélectionner une entrée parmi plusieurs pour la transmettre vers une sortie.<br>
-    <strong>NR</strong> : <em>New Radio</em> : technologie d’accès radio utilisée par la 5G.<br>
-    <strong>OTA</strong> : <em>Over-The-Air</em> : désigne généralement des mesures ou communications réalisées par voie radio, sans connexion physique directe.<br>
-    <strong>p-HRP</strong> : <br>
-    <strong>Phantom</strong> : modèle physique ou numérique reproduisant les propriétés électromagnétiques d’un corps ou d’un tissu biologique pour effectuer des mesures ou simulations.<br>
-    <strong>Phasor</strong> : représentation complexe d’une grandeur sinusoïdale permettant notamment de représenter son amplitude et sa phase.<br>
-    <strong>PMK</strong> : <br>
-    <strong>Probe</strong> : sonde de mesure utilisée pour capter ou caractériser une grandeur physique.<br>
-    <strong>Prp</strong> : <br>
-    <strong>PWS</strong> : <br>
-    <strong>RB</strong> : <em>Resource Block</em> : unité de ressources radio utilisée notamment dans les systèmes LTE et 5G.<br>
-    <strong>RF</strong> : <em>Radio Frequency</em> : radiofréquence, désignant les signaux ou phénomènes électromagnétiques utilisés dans les communications radio.<br>
-    <strong>SAR</strong> : <em>Specific Absorption Rate</em> : terme anglais correspondant au débit d’absorption spécifique (DAS).<br>
-    <strong>SARLAB</strong> : <br>
-    <strong>SCAL</strong> : <br>
-    <strong>Specore</strong> : <br>
-    <strong>SVAL</strong> : <br>
-    <strong>SVM</strong> : <em>Support Vector Machine</em> : méthode d’apprentissage supervisé utilisée notamment pour la classification et la régression.<br>
-    <strong>TAS</strong> : <br>
-    <strong>TRP</strong> : <em>Total Radiated Power</em> : puissance totale rayonnée par un dispositif, généralement mesurée sur l’ensemble des directions de rayonnement.<br>
-    <strong>TRPLAB</strong> : <br>
-    <strong>VNA</strong> : <em>Vector Network Analyzer</em> : analyseur de réseau vectoriel permettant notamment de mesurer les paramètres S d’un dispositif ou d’une antenne.<br>
-    <strong>Virtual Matlab</strong> :
-  </p>
-</section>
 
     <div>
 
