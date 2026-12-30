@@ -540,3 +540,26 @@ iframe {
   letter-spacing: -0.8px;      /* réduit l'espacement horizontal */
   margin: 0;
 }
+
+/* Références bibliographiques : [1], [2], ... */
+.text-block ol.refs {
+  list-style: none;
+  counter-reset: ref;
+  padding-left: 2.8em;
+  line-height: 1.5;
+}
+.text-block ol.refs li {
+  counter-increment: ref;
+  position: relative;
+  margin-bottom: 0.6em;
+}
+.text-block ol.refs li::before {
+  content: "[" counter(ref) "]";
+  position: absolute;
+  left: -2.8em;
+  width: 2.3em;
+  text-align: right;
+}
+.text-block ol.refs li:target {
+  background: rgba(30, 107, 214, 0.08);
+}

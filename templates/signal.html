@@ -35,6 +35,7 @@
           <li><a href="#3.5">III.5 Obtention du diagramme et limites du modèle</a></li>
         </ul>
       </li>
+      <li><a href="#refs">Références</a></li>
     </ul>
   </div>
 
@@ -78,11 +79,11 @@
 
     <p>
       Aux États-Unis, la  <b>commission fédérale des communications (FCC)</b>  exige que les téléphones commercialisés aient un niveau de DAS 
-      « tête » et « tronc » inférieur à 1,6 W/kg pour 1 gramme de tissu.
+      « tête » et « tronc » inférieur à 1,6 W/kg pour 1 gramme de tissu <a href="#ref-1">[1]</a>.
 
       Au sein de l'Union européenne, la limite de DAS pour la « tête » et le « tronc » est de 2 W/kg, pour les « membres » de 4 W/kg, 
       pour 10 grammes de tissu durant une exposition de 6 minutes. Pour l'exposition de l'intégralité du corps humain,
-       le seuil du DAS corps entier est de 0,08 W/kg.
+       le seuil du DAS corps entier est de 0,08 W/kg <a href="#ref-2">[2]</a>.
     </p>
 
     <p>
@@ -184,7 +185,7 @@
             <b> 1. Sonde unique (Single probe) </b>
         </p>
 
-        <p>Une sonde unique est déplacée mécaniquement point par point, généralement par un bras robotisé.
+        <p>Une sonde unique est déplacée mécaniquement point par point, généralement par un bras robotisé <a href="#ref-3">[3]</a>.
           À chaque position, elle mesure l'amplitude du champ électrique i.e le module \( |E| \).
           Cependant aucune mesure de phase n'est réalisé.
         </p>
@@ -226,7 +227,7 @@
         </p>
 
         <p>Chaque sonde mesure le champ sous forme de phaseur complexe
-          \(  \, E = |A| · e^{j\phi} \, \) , référencé à un signal commun distribué à l'ensemble du réseau.</p>
+          \(  \, E = |A| · e^{j\phi} \, \) , référencé à un signal commun distribué à l'ensemble du réseau. Ces systèmes de mesure dits « vectoriels » font l'objet d'une norme dédiée <a href="#ref-4">[4]</a>.</p>
 
         <p>Le champ complet est mésuré : amplitude et phase, en chaque point et à un instant unique permettant de
           reconstruire le champ vectoriel dans tout le volume mathématiquement via les équations de Maxwell.
@@ -617,7 +618,7 @@
       avec \(\mathbf{S} \in \mathbb{C}^2\), \(P \in \mathbb{C}^{2 \times 3}\) et \(\mathbf{F} \in \mathbb{C}^3\), toutes les quantités étant évaluées en \((k_x, k_y)\).
       Dans l'espace, la mesure est une convolution du champ par la réponse de la sonde : chaque tension mélange le champ de tout son voisinage. Dans le domaine spectral, elle
       devient un simple <b>produit matriciel, direction par direction</b>. C'est la formule de couplage utilisée en mesure d'antennes en champ proche planaire
-      (S. Gregson, J. McCormick, C. Parini, <i>Principles of Planar Near-Field Antenna Measurements</i>, chapitre 5). Pour la sonde idéale, elle se réduit à
+      (<a href="#ref-5">[5]</a>, chapitre 5). Pour la sonde idéale, elle se réduit à
       \(\mathbf{S} = (F_x, F_y)^\top\) : les tensions donnent directement le spectre tangentiel du champ.
     </p>
 
@@ -852,12 +853,10 @@
     <h3 id="3.5">III.5 Obtention du diagramme et limites du modèle</h3>
 
     <p>
-      <b>Obtention du diagramme.</b> Mesurer \(P\) directement demanderait d'envoyer sur la sonde des ondes planes parfaitement connues, dans le liquide, pour chaque direction et
-      chaque polarisation, ce qui est difficile. En pratique, on simule numériquement la sonde, en résolvant les équations de Maxwell sur sa géométrie et ses matériaux, et on la
-      simule <b>en émission</b> : on injecte un signal sur une voie et on calcule le champ qu'elle rayonne. Le <b>théorème de réciprocité</b> assure qu'une antenne a le même
-      diagramme en émission et en réception, en l'absence de matériaux non réciproques comme les ferrites aimantées : une direction où la sonde émet bien est une direction où
-      elle reçoit bien, et un seul calcul par voie donne la réponse à toutes les directions. L'amplitude du signal injecté étant arbitraire, on normalise le diagramme, par
-      exemple par \(P_{1x} = P_{2y} = 1\) en incidence normale ; l'échelle absolue est fixée par un étalonnage sur des sources de référence.
+      <b>Obtention du diagramme.</b> Mesurer \(P\) demanderait des ondes planes connues dans le liquide, pour chaque direction et chaque polarisation. On le calcule donc
+      par simulation électromagnétique de la sonde <b>en émission</b> : on alimente une voie et on calcule le champ qu'elle rayonne. Par <b>réciprocité</b>, une antenne a le
+      même diagramme en émission et en réception, si bien qu'un seul calcul par voie donne la réponse dans toutes les directions. On normalise ensuite \(P\), par exemple par
+      \(P_{1x} = P_{2y} = 1\) en incidence normale, et l'échelle absolue est fixée par un étalonnage sur des sources de référence.
     </p>
 
     <p>
@@ -886,6 +885,32 @@
 
   
 
+
+    <h2 id="refs">Références</h2>
+
+    <ol class="refs">
+        <li id="ref-1">
+          Federal Communications Commission, <i>Radiofrequency radiation exposure limits</i>, Code of Federal Regulations, titre 47, § 1.1310.
+        </li>
+        <li id="ref-2">
+          Recommandation du Conseil 1999/519/CE du 12 juillet 1999 relative à la limitation de l'exposition du public aux champs électromagnétiques (de 0 Hz à 300 GHz),
+          <i>Journal officiel des Communautés européennes</i>, L 199, 30 juillet 1999.
+        </li>
+        <li id="ref-3">
+          IEC/IEEE 62209-1528:2020, <i>Measurement procedure for the assessment of specific absorption rate of human exposure to radio frequency fields from hand-held and
+          body-worn wireless communication devices – Part 1528: Human models, instrumentation and procedures (frequency range of 4 MHz to 10 GHz)</i>.
+        </li>
+        <li id="ref-4">
+          IEC 62209-3:2019, <i>Measurement procedure for the assessment of specific absorption rate of human exposure to radio frequency fields from hand-held and
+          body-mounted wireless communication devices – Part 3: Vector measurement-based systems (frequency range of 600 MHz to 6 GHz)</i>.
+        </li>
+        <li id="ref-5">
+          S. F. Gregson, J. McCormick et C. G. Parini, <i>Principles of Planar Near-Field Antenna Measurements</i>, IET Electromagnetic Waves Series 53,
+          The Institution of Engineering and Technology, 2007.
+        </li>
+    </ol>
+
+  </div>
 </div>
 
 
