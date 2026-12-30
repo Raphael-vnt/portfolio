@@ -1,0 +1,170 @@
+    {# Figure 8 : sensibilité d'une sonde fictive par direction, zone d'ombre et gain sur le bruit avec ou sans régularisation #}
+    <style>
+      .om-widget { max-width: 860px; margin: 1.5em auto 0.5em auto; text-align: left; }
+      .om-widget canvas {
+        display: block; width: 100%; aspect-ratio: 2.2 / 1; background: #f9f9f9;
+        border: 1px solid #e2e2e2; border-radius: 6px; cursor: crosshair; touch-action: none;
+      }
+      .om-controls { display: grid; grid-template-columns: max-content min(300px, 45vw) 4.5em; justify-content: start;
+                     gap: 0.35em 0.9em; align-items: center; margin-top: 0.8em; font-size: 0.95em; }
+      .om-controls input[type=range] { width: 100%; accent-color: #c0392b; }
+      .om-controls .val { text-align: right; font-variant-numeric: tabular-nums; color: #444; }
+      .om-legend { font-size: 0.9em; margin-top: 0.6em; line-height: 1.8; }
+      .om-legend .sw { display: inline-block; width: 24px; height: 0; border-top: 2.5px solid; vertical-align: middle; margin: 0 0.4em 0 1.1em; }
+      .om-legend .sw:first-child { margin-left: 0; }
+      .om-legend .sw.dash { border-top-style: dashed; }
+      .om-legend .sw.dot { border-top-style: dotted; border-top-width: 2px; }
+      .om-info { margin-top: 0.3em; font-size: 0.92em; color: #333; font-variant-numeric: tabular-nums; min-height: 1.5em; }
+      .om-note { color: #777; font-size: 0.85em; margin-top: 0.3em; }
+    </style>
+
+    <figure style="text-align:center;">
+      <div class="om-widget">
+        <canvas id="om-canvas" aria-label="Sensibilité d'une sonde fictive et gain sur le bruit en fonction de la direction de l'onde"></canvas>
+
+        <div class="om-legend">
+          <span class="sw" style="border-color:#1e6bd6"></span>sensibilité \(\lvert P(k_x) \rvert\)
+          <span class="sw dash" style="border-color:#999999"></span>gain sur le bruit sans régularisation \(1 / \lvert P \rvert\)
+          <span class="sw" style="border-color:#c0392b"></span>gain avec régularisation \(g_\eta(\lvert P \rvert)\)
+          <span class="sw dot" style="border-color:#c0392b"></span>plafond \(1 / (2 \eta)\)
+        </div>
+
+        <div class="om-controls">
+          <label for="om-a">Profondeur de l'ombre \(a\)</label>
+          <input type="range" id="om-a" min="0" max="0.95" step="0.01" value="0.75">
+          <span class="val" id="om-a-val"></span>
+
+          <label for="om-kn">Direction mal captée \(k_n / \lvert k \rvert\)</label>
+          <input type="range" id="om-kn" min="-1" max="1" step="0.05" value="-0.7">
+          <span class="val" id="om-kn-val"></span>
+
+          <label for="om-eta">Régularisation \(\eta\)</label>
+          <input type="range" id="om-eta" min="0" max="0.6" step="0.01" value="0.25">
+          <span class="val" id="om-eta-val"></span>
+        </div>
+
+        <div class="om-info" id="om-info"></div>
+        <div class="om-note">
+          Sonde fictive à une voie et une composante, de diagramme \(P(k_x) = 1 - a \, e^{-\left( (k_x - k_n) / w \right)^2}\), avec \(w = 0{,}25 \, \lvert k \rvert\) :
+          elle est idéale (\(P = 1\)) loin de \(k_n\), et sa sensibilité descend à \(1 - a\) en \(k_x = k_n\). Avec \(a = 0\), la sonde est idéale partout.
+        </div>
+      </div>
+      <figcaption><strong>Figure 8.</strong> Sensibilité d'une sonde par direction d'onde : zone d'ombre autour de \(k_x = k_n\), amplification du bruit par l'inversion
+        et effet de la régularisation de Tikhonov</figcaption>
+    </figure>
+
+    <script>
+    (function () {
+      const cv = document.getElementById("om-canvas");
+      if (!cv) return;
+      const g = cv.getContext("2d");
+      const aS = document.getElementById("om-a"), knS = document.getElementById("om-kn"), etaS = document.getElementById("om-eta");
+      const info = document.getElementById("om-info");
+      const WID = 0.25;                                // largeur de l'ombre, en unités de |k|
+      const X_MAX = 1.5, Y_MAX = 5;
+      const PAD_L = 40, PAD_R = 14, PAD_T = 14, PAD_B = 34;
+      let W = 0, H = 0, hoverX = null;
+
+      // module du diagramme de la sonde fictive, pour k_x = x |k| (ombre gaussienne autour de k_n)
+      function absP(x, a, kn) {
+        const r = (x - kn) / WID;
+        return 1 - a * Math.exp(-r * r);
+      }
+      const gain = (s, eta) => eta > 0 ? s / (s * s + eta * eta) : 1 / s;
+      const X = v => PAD_L + (W - PAD_L - PAD_R) * (v + X_MAX) / (2 * X_MAX);
+      const Y = v => PAD_T + (H - PAD_T - PAD_B) * (1 - Math.min(v, Y_MAX * 1.05) / Y_MAX);
+      const Xinv = u => (u - PAD_L) / (W - PAD_L - PAD_R) * 2 * X_MAX - X_MAX;
+
+      function resize() {
+        const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+        W = r.width; H = r.height;
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw();
+      }
+      function text(s, x, y, color, size, italic, align) {
+        g.fillStyle = color; g.textAlign = align || "center"; g.textBaseline = "middle";
+        g.font = (italic ? "italic " : "") + size + "px NewCM, 'Latin Modern Roman', serif";
+        g.fillText(s, x, y);
+      }
+      function curve(f, color, dash, width) {
+        g.save();
+        g.beginPath(); g.rect(PAD_L, PAD_T, W - PAD_L - PAD_R, H - PAD_T - PAD_B); g.clip();
+        g.strokeStyle = color; g.lineWidth = width || 2.4; g.setLineDash(dash || []);
+        g.beginPath();
+        const n = 800;
+        for (let i = 0; i <= n; i++) {
+          const x = -X_MAX + 2 * X_MAX * i / n, u = X(x), v = Y(f(x));
+          if (i === 0) g.moveTo(u, v); else g.lineTo(u, v);
+        }
+        g.stroke(); g.restore();
+      }
+      const fr = (v, n) => (isFinite(v) ? v.toFixed(n) : "\u221E").replace(".", ",").replace("-", "\u2212");
+
+      function draw() {
+        if (!W) return;
+        const a = parseFloat(aS.value), kn = parseFloat(knS.value), eta = parseFloat(etaS.value);
+        g.clearRect(0, 0, W, H);
+        // grille et axes
+        g.lineWidth = 1;
+        for (let v = -1.5; v <= 1.5001; v += 0.5) {
+          g.strokeStyle = Math.abs(v) < 1e-9 ? "#cccccc" : "#eeeeee";
+          g.beginPath(); g.moveTo(X(v), PAD_T); g.lineTo(X(v), H - PAD_B); g.stroke();
+          text(fr(v, 1), X(v), H - PAD_B + 13, "#666", 13, false);
+        }
+        for (let v = 0; v <= Y_MAX; v++) {
+          g.strokeStyle = v === 0 ? "#cccccc" : "#eeeeee";
+          g.beginPath(); g.moveTo(PAD_L, Y(v)); g.lineTo(W - PAD_R, Y(v)); g.stroke();
+          text(String(v), PAD_L - 10, Y(v), "#666", 13, false, "right");
+        }
+        text("k\u2093 / |k|", W - PAD_R, H - 8, "#444", 14, true, "right");
+        // direction mal captée
+        g.strokeStyle = "rgba(192, 57, 43, 0.35)"; g.setLineDash([2, 4]);
+        g.beginPath(); g.moveTo(X(kn), PAD_T); g.lineTo(X(kn), H - PAD_B); g.stroke(); g.setLineDash([]);
+        text("k\u2099", X(kn) + 10, PAD_T + 12, "rgba(192, 57, 43, 0.8)", 13, true);
+
+        curve(x => 1 / absP(x, a, kn), "#999999", [6, 4], 1.8);
+        if (eta > 0) {
+          const cap = 1 / (2 * eta);
+          curve(() => cap, "#c0392b", [2, 3], 1.6);
+          curve(x => gain(absP(x, a, kn), eta), "#c0392b");
+        }
+        curve(x => absP(x, a, kn), "#1e6bd6");
+
+        if (hoverX !== null) {
+          const s = absP(hoverX, a, kn), u = X(hoverX);
+          g.strokeStyle = "rgba(0, 0, 0, 0.35)"; g.lineWidth = 1; g.setLineDash([3, 3]);
+          g.beginPath(); g.moveTo(u, PAD_T); g.lineTo(u, H - PAD_B); g.stroke(); g.setLineDash([]);
+          const pts = [[s, "#1e6bd6"]];
+          if (eta > 0) pts.push([gain(s, eta), "#c0392b"]);
+          for (const [v, c] of pts) {
+            if (v > Y_MAX) continue;
+            g.fillStyle = c; g.beginPath(); g.arc(u, Y(v), 4.5, 0, 2 * Math.PI); g.fill();
+          }
+          info.textContent = "kx / |k| = " + fr(hoverX, 2) + "  \u00B7  |P| = " + fr(s, 3) + "  \u00B7  1/|P| = " + fr(1 / s, 2)
+            + (eta > 0 ? "  \u00B7  g\u03B7 = " + fr(gain(s, eta), 2) : "");
+        } else {
+          const smin = absP(kn, a, kn);
+          info.textContent = "Au fond de l'ombre : |P| = " + fr(smin, 3) + ", soit un bruit multiplié par " + fr(1 / smin, 1)
+            + (eta > 0 ? " sans régularisation, par " + fr(gain(smin, eta), 2) + " avec." : ".");
+        }
+        document.getElementById("om-a-val").textContent = fr(a, 2);
+        document.getElementById("om-kn-val").textContent = fr(kn, 2);
+        document.getElementById("om-eta-val").textContent = fr(eta, 2);
+      }
+
+      function setHover(e) {
+        const r = cv.getBoundingClientRect(), x = Xinv(e.clientX - r.left);
+        hoverX = Math.abs(x) <= X_MAX ? x : null; draw();
+      }
+      cv.addEventListener("pointermove", setHover);
+      cv.addEventListener("pointerdown", setHover);
+      cv.addEventListener("pointerleave", () => { hoverX = null; draw(); });
+      for (const s of [aS, knS, etaS]) s.addEventListener("input", draw);
+
+      if (window.ResizeObserver) new ResizeObserver(resize).observe(cv);
+      window.addEventListener("resize", resize);
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(resize);
+      resize();
+    })();
+    </script>

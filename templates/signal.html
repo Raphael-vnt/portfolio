@@ -7,51 +7,34 @@
   <div class="toc">
     <h4>Sommaire</h4>
     <ul>
-      <li><a href="#Presentation">Présentation du jeu et de ses règles</a></li>
-
       <li class="collapsible">
         <span class="arrow"></span>
-        <a href="#1">I. Définition formelle du processus</a>
+        <a href="#1">I. Les mesures des technologies sans fil</a>
         <ul>
-          <li><a href="#1.1"> I.1 Suite de tirage de cartes dans un sabot fini et infini</a></li>
-          <li><a href="#1.2">I.2 Constitution de la main du joueur et du croupier</a></li>
-          <li><a href="#1.3">I.3 Fin de partie et gains du joueur</a></li>
-          <li><a href="#1.4">I.4 Propriétés de Markov et espérance de gains</a></li>
+          <li><a href="#1.1">I.1 Le DAS</a></li>
         </ul>
       </li>
 
       <li class="collapsible">
         <span class="arrow"></span>
-        <a href="#2">II. Probabilités d'états absorbants du croupier et espérance de Stand</a>
+        <a href="#2">II. ART-Fi et ses technologies</a>
         <ul>
-          <li><a href="#2.1">II.1 Résolution par calcul matriciel pour le cas \(N = +\infty\)</a></li>
-          <li><a href="#2.2"> II.2 Résolution  par programmation dynamique pour le cas \(N \in \mathbb{N}^*\)</a></li>
+          <li><a href="#2.1">II.1 Les technologies de mesures RF</a></li>
+          <li><a href="#2.2">II.2 La technologie D-Phase intégrée à ART-MAN</a></li>
         </ul>
       </li>
 
       <li class="collapsible">
         <span class="arrow"></span>
-        <a href="#3">III. Processus de décision Markovien (PDM), stratégie d'arrêt du joueur, espérance de Hit et Split</a>
+        <a href="#3">III. Correction de sonde : des tensions au champ électrique</a>
         <ul>
-          <li><a href="#3.1">III.1 Définitions et propriétés</a></li>
-          <li><a href="#3.2">III.2 PDM pour le cas \(N = \infty\)</a></li>
-          <li><a href="#3.3">III.3 PDM pour le cas \(N \in \mathbb{N}^* \)</a></li>
+          <li><a href="#3.1">III.1 Ce que mesure une sonde</a></li>
+          <li><a href="#3.2">III.2 Élimination de la composante normale</a></li>
+          <li><a href="#3.3">III.3 Inversion et régularisation</a></li>
+          <li><a href="#3.4">III.4 Sensibilité et zones d'ombre</a></li>
+          <li><a href="#3.5">III.5 Obtention du diagramme et limites du modèle</a></li>
         </ul>
       </li>
-
-      <li class="collapsible">
-        <span class="arrow"></span>
-        <a href="#4">IV. Espérance de gain à long terme, Ruine, Mise secondaire et comptage de cartes</a>
-        <ul>
-          <li><a href="#4.1">IV.1 Approximation des moments d'ordre 1 et 2, convergence et distribution</a></li>
-          <li><a href="#4.2">IV.2 Ruine et réussite du joueur</a></li>
-          <li><a href="#4.3">IV.3 Mise secondaire</a></li>
-          <li><a href="#4.4">IV.4 Comptage de cartes</a></li>
-
-        </ul>
-      </li>
-
-
     </ul>
   </div>
 
@@ -62,21 +45,22 @@
     </h1>
 
     <div class="tags">
-      <span>#ChaînesAbsorbantes</span>
-      <span>#MDP</span>
-      <span>#EquationsdeBellman</span>
-      <span>#ProgrammationDynamique</span>
-      <span>#POO</span>
-      <span>#Monte-Carlo</span>
-      <span>#Python</span>
+      <span>#DAS</span>
+      <span>#Électromagnétisme</span>
+      <span>#RéseauxDeSondes</span>
+      <span>#Phaseurs</span>
+      <span>#FFT</span>
+      <span>#ProblèmeInverse</span>
+      <span>#Régularisation</span>
     </div>
 
     <p>
-      Dans cet article, nous présentons les différentes étapes et techniques d'acquisition du signal  
+      Dans cet article, nous présentons les différentes étapes et techniques d'acquisition du signal, puis la correction de sonde, qui permet de passer
+      des tensions mesurées au champ électrique.
     </p>
 
     
-    <h2 id="1">I. Les mesures des technologies sans fils </h2>
+    <h2 id="1">I. Les mesures des technologies sans fil</h2>
 
     <h3 id="1.1">I.1 Le DAS</h3>
 
@@ -117,7 +101,7 @@
       Le DAS quantifie la 
       puissance électromagnétique absorbée par unité de masse de tissu biologique et vaut la <strong>dérivée temporelle de l'énergie absorbée par unité de masse</strong>, autrement dit, 
       la dérivée par rapport au temps de la dérivée de l'énergie \(W\) par rapport à la masse \(m\) :
-      \[ \text{DAS} = \frac{d}{dt}\left( \frac{dW}{dm} \right) = \frac{d}{dt}\left( \frac{dW}{\rho \, dV} \right), \]
+      \[ \text{DAS} = \frac{d}{dt}\left( \frac{dW}{dm} \right) = \frac{d}{dt}\left( \frac{dW}{\rho \, dV} \right), \tag{1} \]
       avec \(\rho\) la masse volumique et tel que \(dm = \rho \, dV\).
     </p>
 
@@ -128,15 +112,15 @@
     <ul>
       <li>
         à partir du <strong>champ électrique</strong> \(\vec{E}\) dans les tissus :
-        \[ \text{DAS} = \frac{\sigma \|\vec{E}\|^2}{2 \rho} \]
+        \[ \text{DAS} = \frac{\sigma \|\vec{E}\|^2}{2 \rho} \tag{2} \]
       </li>
       <li>
         à partir de la <strong>densité de courant</strong> \(\vec{J}\) dans les tissus :
-        \[ \text{DAS} = \frac{\|\vec{J}\|^2}{2\rho \sigma} \]
+        \[ \text{DAS} = \frac{\|\vec{J}\|^2}{2\rho \sigma} \tag{3} \]
       </li>
       <li>
         à partir de l'<strong>élévation de température</strong> \(dT/dt\) dans les tissus :
-        \[ \text{DAS} = c_i \, \frac{dT}{dt} \]
+        \[ \text{DAS} = c_i \, \frac{dT}{dt} \tag{4} \]
       </li>
     </ul>
 
@@ -195,12 +179,9 @@
       électrique est plus simple à miniaturiser et perturbe moins le champ mesuré qu'une boucle magnétique.
     </p>
 
-    <h3 id="1.2">I.1 L'OTA</h3>
+    <h2 id="2">II. ART-Fi et ses technologies</h2>
 
-
-    <h2 id="2">II. Art-Fi et ses technologies</h2>
-
-      <h3 id="2.1"> II. 1 Les technologies de mesures RF</h3>
+      <h3 id="2.1">II.1 Les technologies de mesures RF</h3>
 
     <p>
       Plusieurs technologies de sondes permettant de réaliser des mesures RF via le champ électrique existent sur le marché.
@@ -228,7 +209,6 @@
         </ul>
 
         <p><strong>Acteurs historiques</strong> :  SPEAG (DASY), MVG (StarLab), APREL.</p>
-      </section>
 
         <p>
           <br>
@@ -273,7 +253,7 @@
 
 
 
-    <h3 id="2.2">II. 2 La technologie D-Phase intégré à ART-MAN </h3>
+    <h3 id="2.2">II.2 La technologie D-Phase intégrée à ART-MAN</h3>
 
     <p>
 
@@ -348,7 +328,7 @@
       reçoit ainsi la moitié du tronc plus une moitié de chaque tête :
       \[  
         \frac{26}{2} +  \left\lfloor \frac{19}{2} \right\rfloor + \left\lceil \frac{19}{2} \right\rceil
-        = 13 + 10 + 9 = 32
+        = 13 + 10 + 9 = 32 \tag{5}
       \]
       On récapitule le schéma de branchement des matrices avec les 2 multiplexeurs avec le schéma ci-dessous : 
     </p>
@@ -379,7 +359,7 @@
         (un mélance avec un oscillateur local \(LO\)), qui donne : 
         
         \[  
-            \phi_n^{\text{mesuré}} = \phi_n^{\text{réel}} - \phi_{LO}(t_n) + \epsilon \, ,
+            \phi_n^{\text{mesuré}} = \phi_n^{\text{réel}} - \phi_{LO}(t_n) + \epsilon \, , \tag{6}
         \]
 
         où \( \phi_{LO}(t_n) \) est la phase de l'oscillateur local à l'instant \(t_n\)  où la sonde \(n\) est mesurée, 
@@ -396,7 +376,7 @@
 
         \[
           Δ  \phi_n = \phi_n^{\text{mesuré}} - \phi_{\text{réf}}^{\text{mesuré}} =
-          \phi_n^{\text{réel}} - \phi_{R}^{\text{réel}} +\epsilon
+          \phi_n^{\text{réel}} - \phi_{R}^{\text{réel}} +\epsilon \tag{7}
         \]
 
         La différence permet ainsi d'annuler l'offset \( \phi_{LO}(t_n) \) dépendant de l'instrument de mesure.
@@ -435,7 +415,7 @@
         une fréquence donnée, on a : 
 
         \[
-          \tilde{v}_n = A_n \, e^{j\phi_n^{\text{réel}}}
+          \tilde{v}_n = A_n \, e^{j\phi_n^{\text{réel}}} \tag{8}
         \]
 
         Ce signal est porté à une fréquence \(f_0 \in [600, 6000] MHz \) élevée, ce qui rendrait sa 
@@ -450,7 +430,7 @@
         la phase de ce dernier étant prise à l'instant \(t_n\) où la sonde \(n\) est mesurée :
 
       \[
-        \tilde{v}_n \cdot  \overline{\tilde{v}_{LO}(t_n)} = A_n \, e^{j\left(\phi_n^{\text{réel}} - \phi_{LO}(t_n)\right)}
+        \tilde{v}_n \cdot  \overline{\tilde{v}_{LO}(t_n)} = A_n \, e^{j\left(\phi_n^{\text{réel}} - \phi_{LO}(t_n)\right)} \tag{9}
       \]
 
       Après filtrage passe-bas (\( [20, 60] MHz \)) et conversion vers une fréquence intermédiaire \(f_{IF}\) exploitable par l'ADC, la phase 
@@ -466,7 +446,7 @@
 
       \[
         v_{IF,n}[k] = A_n \cos\!\big(2\pi f_{IF}\, k/f_s + \phi_n^{\text{réel}} - \phi_{LO}(t_n)\big) + \epsilon[k],
-        \quad k = 0, \dots, N-1
+        \quad k = 0, \dots, N-1 \tag{10}
       \]
 
       À ce stade, l'amplitude \(A_n\) et la phase \(\phi_n^{\text{réel}} - \phi_{LO}(t_n)\) ne sont pas directement 
@@ -478,7 +458,7 @@
       temporelle \(v_{IF,n}[k]\) en un spectre complexe, fonction de la fréquence :
 
       \[
-        X_n(f) = \sum_{k=0}^{N-1} v_{IF,n}[k]\, e^{-j2\pi f k/f_s}
+        X_n(f) = \sum_{k=0}^{N-1} v_{IF,n}[k]\, e^{-j2\pi f k/f_s} \tag{11}
       \]
 
       Le signal étant monochromatique (toute son énergie concentrée à la fréquence intermédiaire \(f_{IF} = 40\) MHz), 
@@ -487,7 +467,7 @@
 
       \[
         X_n(f_{IF}) \;\approx\; \frac{A_n}{2}\, e^{j\left(\phi_n^{\text{réel}} - \phi_{LO}(t_n)\right)} 
-        = \frac{A_n}{2}\, e^{j\phi_n^{\text{mesuré}}}
+        = \frac{A_n}{2}\, e^{j\phi_n^{\text{mesuré}}} \tag{12}
       \]
 
       ce qui redonne bien l'expression de \(\phi_n^{\text{mesuré}}\) énoncée plus haut.
@@ -503,9 +483,356 @@
     </p>
 
 
-    <div>
 
-    </div>
+    <h2 id="3">III. Correction de sonde : des tensions au champ électrique</h2>
+
+    <p>
+      La chaîne d'acquisition de la partie II fournit, pour chaque sonde et chacune de ses deux voies, un phaseur de tension. Pour calculer le DAS, il faut en déduire le
+      champ électrique \(\tilde{\mathbf{E}}\). Le plus simple serait de supposer que la voie 1 d'une sonde lit exactement la composante \(\tilde{E}_x\) du champ en son centre,
+      et la voie 2 la composante \(\tilde{E}_y\). Mais une sonde a une taille finie et ses voies ne sont pas parfaites : chaque tension mélange les composantes du champ sur
+      tout un voisinage de la sonde. Cette partie modélise ce que mesure réellement une sonde, puis montre comment inverser ce modèle.
+    </p>
+
+    <p>
+      Elle s'appuie sur la représentation du champ par spectre d'ondes planes, détaillée dans la page
+      <a href="{{ url_for('pws') }}">Représentation par spectre d'ondes planes du champ électromagnétique</a>, dont on reprend les notations et les conventions
+      (phaseurs en \(e^{j \omega t}\), nombre d'onde complexe \(k\) dans le liquide).
+    </p>
+
+
+    <h3 id="3.1">III.1 Ce que mesure une sonde</h3>
+
+    <p>
+      <b>Cadre et notations.</b> Les sondes sont situées sur le plan \(z = 0\), dans le liquide du fantôme, et aucune source ne se trouve entre ce plan et la coque.
+    </p>
+
+    <ul>
+      <li>
+        \(\tilde{\mathbf{E}}(x, y) = \tilde{E}_x(x, y) \, \vec{e}_x + \tilde{E}_y(x, y) \, \vec{e}_y + \tilde{E}_z(x, y) \, \vec{e}_z\) est le phaseur du champ électrique au point
+        \((x, y, 0)\) du plan des sondes. L'indice \(n \in \{x, y, z\}\) désigne une composante.
+      </li>
+      <li>
+        La transformée de Fourier à deux dimensions d'une fonction \(g\) du plan et son inverse sont :
+        \[
+          \begin{aligned}
+            \mathcal{F}\{g\}(k_x, k_y) &= \iint_{\mathbb{R}^2} g(x, y) \, e^{+j (k_x x + k_y y)} \, \text{d}x \, \text{d}y \, , \\
+            g(x, y) &= \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \mathcal{F}\{g\}(k_x, k_y) \, e^{-j (k_x x + k_y y)} \, \text{d}k_x \, \text{d}k_y \, .
+          \end{aligned} \tag{13}
+        \]
+      </li>
+      <li>
+        \(F_n = \mathcal{F}\{\tilde{E}_n\}\) est le spectre de la composante \(\tilde{E}_n\), et \(\mathbf{F} = (F_x, F_y, F_z)^\top\) le <b>spectre vectoriel</b> du champ.
+        Le champ sur le plan est ainsi la superposition des ondes planes \(\mathbf{F}(k_x, k_y) \, e^{-j (k_x x + k_y y)}\).
+      </li>
+      <li>
+        Chaque sonde possède deux voies \(m \in \{1, 2\}\) : la voie 1 est conçue pour capter \(\tilde{E}_x\), la voie 2 pour capter \(\tilde{E}_y\).
+        On note \(\tilde{V}_m(x_0, y_0)\) le phaseur de tension de la voie \(m\) d'une sonde centrée au point \((x_0, y_0)\).
+      </li>
+    </ul>
+
+    <p>
+      <b>Modèle de couplage.</b> Une sonde n'est pas ponctuelle : sa tension résulte d'une somme pondérée continue du champ sur toute sa zone sensible.
+      Notons \((u, v)\) le décalage entre le centre de la sonde et un point voisin, et \(w_{mn}(u, v) \in \mathbb{C}\) le poids de la composante \(\tilde{E}_n\),
+      prise à ce décalage, dans la tension de la voie \(m\). On fait trois hypothèses :
+    </p>
+
+    <ul>
+      <li><b>Linéarité :</b> la tension dépend linéairement du champ, ce qui est le cas pour des phaseurs, avant toute détection quadratique.</li>
+      <li><b>Sondes identiques :</b> les poids \(w_{mn}\) sont les mêmes pour toutes les sondes, quelle que soit leur position.</li>
+      <li><b>Sonde non perturbatrice :</b> la présence de la sonde ne modifie pas le champ (pas de réflexions multiples entre la sonde et la source).</li>
+    </ul>
+
+    <p>
+      La tension de la voie \(m\) s'écrit alors :
+      \[
+        \tilde{V}_m(x_0, y_0) = \sum_{n \in \{x, y, z\}} \iint_{\mathbb{R}^2} w_{mn}(u, v) \, \tilde{E}_n(x_0 + u, \, y_0 + v) \, \text{d}u \, \text{d}v \, . \tag{14}
+      \]
+      Une <b>sonde idéale</b> lirait le champ en son centre : ses poids seraient \(w_{1x} = w_{2y} = \delta\), où \(\delta(u, v)\) est l'impulsion de Dirac en \((0, 0)\),
+      et tous les autres seraient nuls. On aurait alors \(\tilde{V}_1(x_0, y_0) = \tilde{E}_x(x_0, y_0)\) et \(\tilde{V}_2(x_0, y_0) = \tilde{E}_y(x_0, y_0)\).
+    </p>
+
+    <p>
+      <b>Un exemple à une dimension.</b> Considérons une seule voie, une seule composante, et une sonde fictive dont la zone sensible se réduit à trois points
+      espacés de \(d = 7\) mm, de poids \(0{,}25\), \(0{,}5\) et \(0{,}25\) :
+      \[
+        \tilde{V}(x_0) = 0{,}25 \, \tilde{E}(x_0 - d) + 0{,}5 \, \tilde{E}(x_0) + 0{,}25 \, \tilde{E}(x_0 + d) \, . \tag{15}
+      \]
+      Pour une onde plane \(\tilde{E}(x) = e^{-j k_x x}\), en factorisant \(e^{-j k_x x_0}\) puis en utilisant \(e^{j \theta} + e^{-j \theta} = 2 \cos \theta\) :
+      \[
+        \begin{aligned}
+          \tilde{V}(x_0) &= \bigl( 0{,}25 \, e^{j k_x d} + 0{,}5 + 0{,}25 \, e^{-j k_x d} \bigr) \, e^{-j k_x x_0} \\
+                         &= \bigl( 0{,}5 + 0{,}5 \cos(k_x d) \bigr) \, \tilde{E}(x_0) \, .
+        \end{aligned} \tag{16}
+      \]
+      Chaque sonde lit le champ en son centre, multiplié par un facteur qui est <b>le même pour toutes les sondes</b> et qui ne dépend que de la direction de l'onde :
+      il vaut \(1\) pour une onde arrivant de face (\(k_x = 0\)), \(0{,}5\) pour \(k_x d = \pi / 2\) et \(0\) pour \(k_x d = \pi\). On ne peut donc pas corriger la mesure
+      en la multipliant par un facteur unique : il faut séparer les ondes planes, puis corriger chacune avec son propre facteur.
+    </p>
+
+    <p>
+      <b>Réponse à une onde plane.</b> Généralisons cet exemple. Envoyons sur les sondes une onde plane \(\tilde{\mathbf{E}}(x, y) = \boldsymbol{\nu} \, e^{-j (k_x x + k_y y)}\),
+      d'amplitude vectorielle \(\boldsymbol{\nu} = (\nu_x, \nu_y, \nu_z)^\top \in \mathbb{C}^3\). Le modèle de couplage donne :
+      \[
+        \begin{aligned}
+          \tilde{V}_m(x_0, y_0) &= \sum_{n} \iint_{\mathbb{R}^2} w_{mn}(u, v) \, \nu_n \, e^{-j \left( k_x (x_0 + u) + k_y (y_0 + v) \right)} \, \text{d}u \, \text{d}v \\
+                                &= e^{-j (k_x x_0 + k_y y_0)} \sum_{n} P_{mn}(k_x, k_y) \, \nu_n \, ,
+        \end{aligned} \tag{17}
+      \]
+      où l'on a posé :
+      \[
+        P_{mn}(k_x, k_y) = \iint_{\mathbb{R}^2} w_{mn}(u, v) \, e^{-j (k_x u + k_y v)} \, \text{d}u \, \text{d}v \, . \tag{18}
+      \]
+      La matrice \(P(k_x, k_y) = \bigl( P_{mn}(k_x, k_y) \bigr) \in \mathbb{C}^{2 \times 3}\), dont les lignes sont indexées par la voie \(m\) et les colonnes par la composante
+      \(n\), est le <b>diagramme de réception</b> de la sonde. Le coefficient \(P_{mn}(k_x, k_y)\) est la tension lue sur la voie \(m\) quand arrive une onde plane d'amplitude 1,
+      polarisée selon \(\vec{e}_n\), de vecteur d'onde tangentiel \((k_x, k_y)\), et de phase nulle au centre de la sonde.
+    </p>
+
+    <p>
+      Comme les sondes sont identiques, \(P\) ne dépend pas de la position \((x_0, y_0)\) et il y a un seul diagramme pour toutes les sonde. 
+      La sonde idéal a alors pour tout \( (k_x, k_y) \in \mathbb{R}^2 \) :
+      \[
+        P = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix} . \tag{19}
+      \]
+    </p>
+
+    <p>
+      <b>Remarque.</b> Une vraie sonde est un objet à trois dimensions, sensible au champ dans tout son volume et pas seulement sur le plan \(z = 0\). Le raisonnement tient encore :
+      dans le liquide, sans source, le champ en tout point est la superposition des ondes planes \(\mathbf{F} \, e^{-j \mathbf{k} \cdot \overrightarrow{OM}}\), où
+      \(\mathbf{k} = (k_x, k_y, k_z)^\top\) est le vecteur d'onde, et la réponse de la sonde à chacune d'elles ne dépend encore que de \((k_x, k_y)\).
+      Seule l'expression de \(P\) en fonction des poids change ; la suite n'utilise que l'existence de \(P\).
+    </p>
+
+    <p>
+      <b>Relation de couplage.</b> Le champ réel est une superposition d'ondes planes, d'amplitudes \(\mathbf{F}(k_x, k_y)\). En remplaçant chaque composante \(\tilde{E}_n\) par sa
+      transformée de Fourier inverse dans le modèle de couplage, puis en échangeant l'ordre des intégrations, chaque onde plane est multipliée par son diagramme :
+      \[
+        \begin{aligned}
+          \tilde{V}_m(x_0, y_0) &= \sum_{n} \iint_{\mathbb{R}^2} w_{mn}(u, v) \, \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} F_n(k_x, k_y) \, e^{-j \left( k_x (x_0 + u) + k_y (y_0 + v) \right)} \, \text{d}k_x \, \text{d}k_y \, \text{d}u \, \text{d}v \\
+                                &= \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \Bigl( \sum_{n} P_{mn}(k_x, k_y) \, F_n(k_x, k_y) \Bigr) \, e^{-j (k_x x_0 + k_y y_0)} \, \text{d}k_x \, \text{d}k_y \, .
+        \end{aligned} \tag{20}
+      \]
+      Le membre de droite est la transformée de Fourier inverse de \(\sum_n P_{mn} F_n\). Notons \(S_m = \mathcal{F}\{\tilde{V}_m\}\) le spectre des tensions de la voie \(m\),
+      et \(\mathbf{S} = (S_1, S_2)^\top\). La transformée de Fourier étant injective, on obtient, pour tous \((k_x, k_y)\) :
+      \[
+        \boxed{\mathbf{S}(k_x, k_y) = P(k_x, k_y) \, \mathbf{F}(k_x, k_y)} \tag{21}
+      \]
+      Dans l'espace, la mesure est une convolution du champ par la réponse de la sonde : chaque tension mélange le champ de tout son voisinage. Dans le domaine spectral, elle
+      devient un simple <b>produit matriciel, direction par direction</b>. C'est la formule de couplage utilisée en mesure d'antennes en champ proche planaire
+      (S. Gregson, J. McCormick, C. Parini, <i>Principles of Planar Near-Field Antenna Measurements</i>, chapitre 5). Pour la sonde idéale, elle se réduit à
+      \(\mathbf{S} = (F_x, F_y)^\top\) : les tensions donnent directement le spectre tangentiel du champ.
+    </p>
+
+
+    <h3 id="3.2">III.2 Élimination de la composante normale</h3>
+
+    <p>
+      Avec deux voies et trois composantes, la relation de couplage ne compte que deux équations pour trois inconnues. La troisième équation est la <b>condition d'onde plane</b>,
+      établie dans la page PWS (III.5) :
+      \[
+        \mathbf{k} \cdot \mathbf{F} = k_x F_x + k_y F_y + k_z F_z = 0 \, , \tag{22}
+      \]
+      où le produit est pris sans conjugaison, et où \(k_z = \sqrt{k^2 - k_x^2 - k_y^2}\) est la racine de partie imaginaire négative ou nulle. Avec pertes, \(k_z\) ne s'annule
+      jamais (page PWS, III.3), ce qui permet d'en tirer la composante normale :
+      \[
+        F_z = - \cfrac{k_x F_x + k_y F_y}{k_z} \, . \tag{23}
+      \]
+      En la reportant dans la ligne \(m\) de la relation de couplage :
+      \[
+        \begin{aligned}
+          S_m &= P_{mx} F_x + P_{my} F_y + P_{mz} F_z \\
+              &= \Bigl( P_{mx} - P_{mz} \cfrac{k_x}{k_z} \Bigr) F_x + \Bigl( P_{my} - P_{mz} \cfrac{k_y}{k_z} \Bigr) F_y \, .
+        \end{aligned} \tag{24}
+      \]
+      Notons \(\mathbf{F}_T = (F_x, F_y)^\top\) le spectre tangentiel, et \(Q(k_x, k_y) \in \mathbb{C}^{2 \times 2}\) la matrice de coefficients
+      \[
+        Q_{mx} = P_{mx} - P_{mz} \cfrac{k_x}{k_z} \, , \qquad Q_{my} = P_{my} - P_{mz} \cfrac{k_y}{k_z} \, , \qquad m \in \{1, 2\} \, . \tag{25}
+      \]
+      La relation de couplage devient un système carré :
+      \[
+        \boxed{\mathbf{S}(k_x, k_y) = Q(k_x, k_y) \, \mathbf{F}_T(k_x, k_y)} \tag{26}
+      \]
+      Une sonde idéale vérifie \(Q = I\), la matrice identité \(2 \times 2\) : la voie 1 lit exactement \(F_x\), la voie 2 exactement \(F_y\).
+    </p>
+
+    <p>
+      <b>Seule \(Q\) a un sens physique.</b> Soit \(\mathbf{c} = (c_1, c_2)^\top \in \mathbb{C}^2\) quelconque, et \(P' = P + \mathbf{c} \, \mathbf{k}^\top\) le diagramme obtenu en
+      ajoutant à la ligne \(m\) de \(P\) le vecteur \(c_m \, \mathbf{k}^\top = c_m \, (k_x, k_y, k_z)\). Pour tout spectre physique, la condition d'onde plane donne :
+      \[
+        \begin{aligned}
+          P' \mathbf{F} &= P \mathbf{F} + \mathbf{c} \, (\mathbf{k}^\top \mathbf{F}) \\
+                        &= P \mathbf{F} \, .
+        \end{aligned} \tag{27}
+      \]
+      Les diagrammes \(P\) et \(P'\) produisent les mêmes tensions : ils décrivent la même sonde. La matrice \(Q\) est d'ailleurs inchangée :
+      \[
+        \begin{aligned}
+          Q'_{mx} &= (P_{mx} + c_m k_x) - (P_{mz} + c_m k_z) \cfrac{k_x}{k_z} \\
+                  &= Q_{mx} \, ,
+        \end{aligned} \tag{28}
+      \]
+      et de même pour \(Q'_{my}\). Le diagramme \(P\) n'est donc défini qu'à un tel terme près, et ses six coefficients ne s'interprètent pas un par un : une carte de \(P\) qui
+      s'écarte de 0 ou de 1 ne prouve pas que la sonde est mauvaise. Le critère pertinent est \(Q = I\).
+    </p>
+
+    <p>
+      <b>Exemple.</b> Le champ rayonné par un petit dipôle orienté selon \(x\) est transverse : dans la direction \(\mathbf{k}\), il est proportionnel à la projection de
+      \(\vec{e}_x\) orthogonalement à \(\mathbf{k}\). Si l'on construit le diagramme d'un dipôle parfait à partir de ce champ (III.5), on obtient une première ligne de la forme :
+      \[
+        \begin{aligned}
+          \bigl( P_{1x}, P_{1y}, P_{1z} \bigr) &= \Bigl( 1 - \cfrac{k_x^2}{k^2}, \; - \cfrac{k_x k_y}{k^2}, \; - \cfrac{k_x k_z}{k^2} \Bigr) \\
+                                                &= (1, 0, 0) - \cfrac{k_x}{k^2} \, \mathbf{k}^\top \, ,
+        \end{aligned} \tag{29}
+      \]
+      avec \(k^2 = k_x^2 + k_y^2 + k_z^2\) (relation de dispersion). Aucune des trois cartes ne vaut 1 ou 0, et pourtant cette ligne ne diffère de la ligne idéale \((1, 0, 0)\)
+      que d'un multiple de \(\mathbf{k}^\top\). On vérifie directement que \(Q_{1x} = 1 - \frac{k_x^2}{k^2} + \frac{k_x k_z}{k^2} \cdot \frac{k_x}{k_z} = 1\) et
+      \(Q_{1y} = - \frac{k_x k_y}{k^2} + \frac{k_x k_z}{k^2} \cdot \frac{k_y}{k_z} = 0\) : la sonde est parfaite.
+    </p>
+
+
+    <h3 id="3.3">III.3 Inversion et régularisation</h3>
+
+    <p>
+      Si \(Q(k_x, k_y)\) est inversible, le spectre tangentiel se déduit des tensions par \(\mathbf{F}_T = Q^{-1} \mathbf{S}\), direction par direction. On calcule ensuite
+      \(F_z\) par la condition d'onde plane, le champ en tout point du liquide par propagation (page PWS, III.4), et enfin le DAS par
+      \(\text{DAS} = \sigma \lVert \tilde{\mathbf{E}} \rVert^2 / (2 \rho)\).
+    </p>
+
+    <p>
+      <b>Amplification du bruit.</b> Les tensions mesurées sont bruitées : leur spectre vaut \(\mathbf{S}_{\text{mes}} = \mathbf{S} + \mathbf{N}\), où \(\mathbf{N}(k_x, k_y) \in \mathbb{C}^2\)
+      est le spectre du bruit. L'inversion donne \(Q^{-1} \mathbf{S}_{\text{mes}} = \mathbf{F}_T + Q^{-1} \mathbf{N}\). Pour mesurer l'effet de \(Q^{-1}\) sur le bruit, on écrit la
+      décomposition en valeurs singulières de \(Q\) :
+      \[
+        Q = U \, \Sigma \, W^{\mathsf{H}} \, , \qquad \Sigma = \begin{pmatrix} \sigma_1 & 0 \\ 0 & \sigma_2 \end{pmatrix} \, , \qquad \sigma_1 \geq \sigma_2 \geq 0 \, , \tag{30}
+      \]
+      où \(U, W \in \mathbb{C}^{2 \times 2}\) sont unitaires (\(U^{\mathsf{H}} U = W^{\mathsf{H}} W = I\)), et \(^{\mathsf{H}}\) désigne la transposée conjuguée.
+      Les colonnes \(\mathbf{w}_1, \mathbf{w}_2\) de \(W\) sont deux polarisations orthogonales du champ tangentiel : la sonde transforme \(\mathbf{w}_i\) en une tension
+      d'amplitude \(\sigma_i\). Avec la norme hermitienne \(\lVert \mathbf{x} \rVert = \sqrt{\mathbf{x}^{\mathsf{H}} \mathbf{x}}\), on a \(Q^{-1} = W \Sigma^{-1} U^{\mathsf{H}}\), d'où :
+      \[
+        \lVert Q^{-1} \mathbf{N} \rVert \leq \cfrac{\lVert \mathbf{N} \rVert}{\sigma_2} \, , \tag{31}
+      \]
+      avec égalité quand \(\mathbf{N}\) est colinéaire à la seconde colonne de \(U\). Si \(\sigma_2\) est petit, la polarisation \(\mathbf{w}_2\) est mal captée : pour la retrouver,
+      l'inversion multiplie par \(1 / \sigma_2\), et le bruit avec elle.
+    </p>
+
+    <p>
+      <b>Régularisation de Tikhonov.</b> On remplace l'inversion exacte par le problème de minimisation :
+      \[
+        \mathbf{F}_T^{\eta} = \underset{\mathbf{G} \in \mathbb{C}^2}{\operatorname{arg\,min}} \; \lVert Q \mathbf{G} - \mathbf{S}_{\text{mes}} \rVert^2 + \eta^2 \lVert \mathbf{G} \rVert^2 \, , \tag{32}
+      \]
+      où \(\eta \geq 0\) est le <b>paramètre de régularisation</b>, noté \(\eta\) pour éviter la confusion avec la longueur d'onde \(\lambda\). Le premier terme demande de reproduire
+      les mesures, le second pénalise les solutions de grande norme. Pour \(\eta > 0\), la fonction à minimiser est quadratique et strictement convexe. Sa dérivée par rapport à
+      \(\overline{\mathbf{G}}\) s'annule au minimum :
+      \[
+        \begin{aligned}
+          Q^{\mathsf{H}} (Q \mathbf{G} - \mathbf{S}_{\text{mes}}) + \eta^2 \mathbf{G} &= 0 \\
+          \iff \quad \mathbf{G} &= (Q^{\mathsf{H}} Q + \eta^2 I)^{-1} Q^{\mathsf{H}} \, \mathbf{S}_{\text{mes}} \, .
+        \end{aligned} \tag{33}
+      \]
+      Avec la décomposition en valeurs singulières, \(Q^{\mathsf{H}} Q + \eta^2 I = W (\Sigma^2 + \eta^2 I) W^{\mathsf{H}}\), d'où :
+      \[
+        \begin{aligned}
+          \mathbf{F}_T^{\eta} &= W \, (\Sigma^2 + \eta^2 I)^{-1} \, \Sigma \, U^{\mathsf{H}} \, \mathbf{S}_{\text{mes}} \\
+                              &= W \begin{pmatrix} g_\eta(\sigma_1) & 0 \\ 0 & g_\eta(\sigma_2) \end{pmatrix} U^{\mathsf{H}} \, \mathbf{S}_{\text{mes}} \, ,
+          \qquad g_\eta(\sigma) = \cfrac{\sigma}{\sigma^2 + \eta^2} \, .
+        \end{aligned} \tag{34}
+      \]
+      Chaque polarisation est multipliée par \(g_\eta(\sigma_i)\) au lieu de \(1 / \sigma_i\). Comme \(\sigma^2 + \eta^2 \geq 2 \eta \sigma\), ce gain est plafonné :
+      \[
+        g_\eta(\sigma) \leq \cfrac{1}{2 \eta} \, , \tag{35}
+      \]
+      avec égalité pour \(\sigma = \eta\). Si \(\sigma \gg \eta\), \(g_\eta(\sigma) \approx 1 / \sigma\) : l'inversion est presque exacte. Si \(\sigma \ll \eta\),
+      \(g_\eta(\sigma) \approx \sigma / \eta^2 \to 0\) : la polarisation mal captée est abandonnée plutôt qu'amplifiée. Le choix de \(\eta\) est un compromis entre biais et bruit.
+      En pratique, la matrice de correction \((Q^{\mathsf{H}} Q + \eta^2 I)^{-1} Q^{\mathsf{H}}\) est calculée une fois pour toutes, pour chaque direction et chaque fréquence,
+      puis appliquée au spectre de chaque mesure.
+    </p>
+
+
+    <h3 id="3.4">III.4 Sensibilité et zones d'ombre</h3>
+
+    <p>
+      <b>Sensibilité par direction.</b> Pour une direction \((k_x, k_y)\) et un champ tangentiel \(\mathbf{F}_T \neq 0\), on appelle <b>sensibilité</b> le rapport
+      \[
+        s(\mathbf{F}_T) = \cfrac{\lVert Q \mathbf{F}_T \rVert}{\lVert \mathbf{F}_T \rVert} = \cfrac{\lVert \mathbf{S} \rVert}{\lVert \mathbf{F}_T \rVert} \, , \tag{36}
+      \]
+      c'est-à-dire l'amplitude des tensions lues par unité d'amplitude de champ tangentiel. Elle dépend encore de la polarisation, et ses valeurs extrêmes sont les valeurs
+      singulières de \(Q\) :
+      \[
+        \sigma_2(k_x, k_y) = \min_{\mathbf{F}_T \neq 0} s(\mathbf{F}_T) \, , \qquad \sigma_1(k_x, k_y) = \max_{\mathbf{F}_T \neq 0} s(\mathbf{F}_T) \, . \tag{37}
+      \]
+      Pour une sonde idéale, \(\sigma_1 = \sigma_2 = 1\) dans toutes les directions. Une <b>zone d'ombre</b> est un ensemble de directions où \(\sigma_2\) est petit :
+      certaines ondes y sont presque invisibles pour la sonde, et la correction y amplifie le bruit d'un facteur proche de \(1 / \sigma_2\), ou les abandonne si l'on régularise.
+      Comme \(Q\), la sensibilité ne dépend pas de l'écriture choisie pour \(P\) (III.2).
+    </p>
+
+    <p>
+      <b>Remarque.</b> On pourrait vouloir empiler la ligne \(\mathbf{k}^\top\) sous \(P\) et lire les zones d'ombre sur les valeurs singulières de la matrice \(3 \times 3\) obtenue.
+      Le résultat n'est qu'approché : les coefficients de cette matrice n'ont pas la même unité (des radians par mètre pour \(\mathbf{k}\), sans dimension pour \(P\)), et la
+      décomposition en valeurs singulières mesure l'orthogonalité au sens hermitien, alors que la condition d'onde plane \(\mathbf{k}^\top \mathbf{F} = 0\) est bilinéaire.
+      Éliminer \(F_z\) d'abord, comme ci-dessus, évite ces deux difficultés.
+    </p>
+
+    <p>
+      La figure 8 illustre ces notions sur une sonde fictive à une seule voie et une seule composante, pour laquelle \(Q\) se réduit au scalaire \(P(k_x)\). La sonde capte mal
+      les ondes autour d'une direction \(k_n\) ; le gain sur le bruit, \(1 / \lvert P \rvert\) sans régularisation, y devient grand, tandis que le gain régularisé reste plafonné à
+      \(1 / (2 \eta)\).
+    </p>
+
+    {% include "signal_widget_ombre.html" %}
+
+    <p>
+      <b>Du point de vue de la source.</b> La sensibilité est d'abord une propriété des directions d'onde. Elle ne devient une propriété des positions de la source que par la
+      géométrie : une source ponctuelle placée à côté d'une sonde lui envoie une onde oblique, si bien qu'une zone d'ombre en direction devient, pour une sonde donnée,
+      un cône de positions de source mal vues. Pour l'ensemble du réseau, supposons-le infini et continu. L'égalité de Parseval, avec la convention de Fourier de III.1, donne :
+      \[
+        \begin{aligned}
+          \iint_{\mathbb{R}^2} \lVert \tilde{\mathbf{V}}(x_0, y_0) \rVert^2 \, \text{d}x_0 \, \text{d}y_0 &= \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \lVert \mathbf{S}(k_x, k_y) \rVert^2 \, \text{d}k_x \, \text{d}k_y \\
+                                                                                                         &= \cfrac{1}{4 \pi^2} \iint_{\mathbb{R}^2} \lVert Q \, \mathbf{F}_T \rVert^2 \, \text{d}k_x \, \text{d}k_y \, ,
+        \end{aligned} \tag{38}
+      \]
+      où \(\tilde{\mathbf{V}} = (\tilde{V}_1, \tilde{V}_2)^\top\). Déplacer la source de \((\Delta x, \Delta y)\) parallèlement au plan translate le champ, ce qui multiplie son spectre
+      par \(e^{j (k_x \Delta x + k_y \Delta y)}\), de module 1 : l'énergie reçue par le réseau ne change pas. Rapportée à l'énergie du champ, elle définit une
+      <b>sensibilité globale</b>
+      \[
+        \bar{s}^2 = \cfrac{\iint \lVert Q \, \mathbf{F}_T \rVert^2 \, \text{d}k_x \, \text{d}k_y}{\iint \lVert \mathbf{F}_T \rVert^2 \, \text{d}k_x \, \text{d}k_y} \, , \tag{39}
+      \]
+      moyenne de \(s^2\) sur les directions, pondérée par l'énergie \(\lVert \mathbf{F}_T \rVert^2\) que la source envoie dans chacune. Elle dépend de la hauteur et de l'orientation
+      de la source, qui fixent cette répartition, mais pas de sa position latérale. Pour un réseau fini, la dépendance en position latérale vient uniquement des bords : une source
+      proche d'un bord n'est vue que d'un côté. Enfin, un bon score global peut cacher un défaut local : certaines sondes peuvent voir la source dans une zone d'ombre, compensées
+      par d'autres qui la voient bien.
+    </p>
+
+
+    <h3 id="3.5">III.5 Obtention du diagramme et limites du modèle</h3>
+
+    <p>
+      <b>Obtention du diagramme.</b> Mesurer \(P\) directement demanderait d'envoyer sur la sonde des ondes planes parfaitement connues, dans le liquide, pour chaque direction et
+      chaque polarisation, ce qui est difficile. En pratique, on simule numériquement la sonde, en résolvant les équations de Maxwell sur sa géométrie et ses matériaux, et on la
+      simule <b>en émission</b> : on injecte un signal sur une voie et on calcule le champ qu'elle rayonne. Le <b>théorème de réciprocité</b> assure qu'une antenne a le même
+      diagramme en émission et en réception, en l'absence de matériaux non réciproques comme les ferrites aimantées : une direction où la sonde émet bien est une direction où
+      elle reçoit bien, et un seul calcul par voie donne la réponse à toutes les directions. L'amplitude du signal injecté étant arbitraire, on normalise le diagramme, par
+      exemple par \(P_{1x} = P_{2y} = 1\) en incidence normale ; l'échelle absolue est fixée par un étalonnage sur des sources de référence.
+    </p>
+
+    <p>
+      <b>Dépendance en fréquence.</b> La sonde garde la même taille, mais la longueur d'onde dans le liquide et les propriétés du liquide (\(\epsilon_r\), \(\sigma\)) changent
+      avec la fréquence. Le diagramme, la matrice \(Q\) et la matrice de correction doivent donc être déterminés pour chaque fréquence.
+    </p>
+
+    <p>
+      <b>Sondes non identiques.</b> Les sondes réelles diffèrent légèrement les unes des autres. Un étalonnage individuel préalable, qui corrige le gain et la phase de chaque voie
+      et leur mélange, ramène chaque sonde à la sonde nominale. Dans un réseau, chaque sonde est en outre influencée par ses voisines (couplage mutuel), et les sondes du bord
+      n'ont pas le même entourage que celles du centre : l'invariance par translation n'est qu'approchée.
+    </p>
+
+    <p>
+      <b>Sonde non perturbatrice.</b> Très près de la source, la sonde et la source se couplent par leur champ réactif, et des réflexions multiples peuvent apparaître. En mesure
+      d'antennes, on mesure pour cette raison à quelques longueurs d'onde de la source, où les composantes évanescentes sont devenues négligeables. Pour le DAS, la source est
+      dans l'air, derrière la coque. La composante tangentielle \((k_x, k_y)\) du vecteur d'onde se conserve à la traversée des interfaces planes, et les ondes qui se propagent
+      dans l'air vérifient \(k_x^2 + k_y^2 \leq k_0^2\), où \(k_0 = \omega / c\) est le nombre d'onde dans l'air. Or \(k_0\) est plusieurs fois plus petit que \(\lvert k \rvert\)
+      dans le liquide (environ 7 fois à 750 MHz) : l'essentiel du spectre arrive sur les sondes proche de l'incidence normale. Les directions plus obliques ne proviennent que du
+      champ proche de la source, qui décroît vite avec la distance.
+    </p>
+
 
     
 
